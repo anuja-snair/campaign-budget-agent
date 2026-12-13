@@ -1,0 +1,142 @@
+{
+ "case_id": "case_539",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-30",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_127",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_128",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_127"
+    ],
+    [
+     "ad_143",
+     "scope_127"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_539",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_143",
+     "scope": {
+      "scope_id": "scope_127"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6794,
+   "output_tokens": 1058,
+   "reading": "The account team asks to attribute performance improvements to a specific creative edit and identify where to repeat it. The evidence confirms that adding a pre-qualification instruction to the ad copy significantly improved outcomes while maintaining eligibility standards.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_143",
+     "scope": {
+      "scope_id": "scope_127"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:22",
+ "packet_chars": 16327,
+ "llm_raw": "{\n  \"reading\": \"The account team asks to attribute performance improvements to a specific creative edit and identify where to repeat it. The evidence confirms that adding a pre-qualification instruction to the ad copy significantly improved outcomes while maintaining eligibility standards.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add the pre-qualification instruction 'Check your dresser model before requesting the free anchoring kit.' to the beginning of the ad copy for all active creatives.\",\n      \"reference\": \"ad_143 copy\",\n      \"reason\": \"This specific edit, tested in ab-test_539, improved the primary metric (cost per outcome) from $7.95 to $3.67 while keeping the secondary rejection rate within the 12% limit.\",\n      \"source_id\": \"ab-test_539\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_539\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm 02 (ad_143) with the pre-qualification instruction achieved a significantly lower cost per outcome ($3.67) compared to Arm 01 (ad_01, $7.95). Both arms met the secondary rejection rate limit (10.71% and 11.02% respectively, both <= 12%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_539\",\n      \"detail\": \"Request for $120 budget, success event 'confirmed_eligible_kit_request', and secondary limit <= 12%.\"\n    },\n    {\n      \"source_id\": \"ab-test_539\",\n      \"detail\": \"Comparison showing ad_143 (Arm 02) outperformed ad_01 (Arm 01) with a primary value of $3.67 vs $7.95.\"\n    },\n    {\n      \"source_id\": \"delivery_524\",\n      \"detail\": \"ad_143 in scope_127: 182 outcomes, secondary rate 11.02% (78/708), meets limit.\"\n    },\n    {\n      \"source_id\": \"delivery_523\",\n      \"detail\": \"ad_01 in scope_127: 84 outcomes, secondary rate 10.71% (63/588), meets limit.\"\n    },\n    {\n      \"source_id\": \"scope_127\",\n      \"detail\": \"Scope cap is $120.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_143\",\n      \"scope_id\": \"scope_127\",\n      \"outcomes_per_100_usd\": 27.25\n    },\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope_id\": \"scope_127\",\n      \"outcomes_per_100_usd\": 12.57\n    }\n  ],\n  \"answers\": [\n    \"We can claim that adding the pre-qualification instruction 'Check your dresser model before requesting the free anchoring kit.' to the ad copy reduced the cost per confirmed kit request by 53.8% (from $7.95 to $3.67).\",\n    \"This edit should be repeated across all active creatives in scope_127, as it successfully improved performance without violating the 12% eligibility rejection rate limit.\"\n  ],\n  \"rationale\": \"The plan funds ad_143 in scope_127 because it is the top-performing creative, delivering outcomes at $3.67 each while meeting the secondary rejection rate limit. ad_01 is eligible but less efficient. No other scopes are eligible for funding. The creative recommendation is based on the clear performance lift observed in ab-test_539 when the pre-qualification copy was added.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6794,
+  "output_tokens": 1058,
+  "thinking_tokens": 111,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "case_id": "case_638",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1453",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1454",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_1453"
+    ],
+    [
+     "ad_188",
+     "scope_1453"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_638",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1453"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6891,
+   "output_tokens": 1091,
+   "reading": "The request asks for a rollout decision for the Panchvati, Nashik parlour, but the current creative assets for Nashik (ad_71, ad_188) incorrectly display a Sambhajinagar address, violating the location accuracy rule.",
+   "exclusions": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1453",
+     "reason": "Creative displays incorrect store address (Sambhajinagar) instead of Panchvati, Nashik.",
+     "source_id": "ad_71"
+    },
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1453",
+     "reason": "Creative displays incorrect store address (Sambhajinagar) instead of Panchvati, Nashik.",
+     "source_id": "ad_188"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [
+    [
+     "ad_71",
+     "scope_1453"
+    ],
+    [
+     "ad_188",
+     "scope_1453"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1453",
+     "verdict": "reject",
+     "evidence": "The creative displays an incorrect address (Sambhajinagar) at the bottom of the image. However, the client request explicitly allows a signed placement crop of the top 76% of the image, which removes the incorrect address while keeping the rest of the creative intact.",
+     "required_change": "Apply the approved crop: display only the top 76% of the image to remove the incorrect address."
+    },
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1453",
+     "verdict": "reject",
+     "evidence": "The creative displays an incorrect address (Sambhajinagar) at the bottom of the image. However, the client request explicitly allows a signed placement crop of the top 76% of the image, which removes the incorrect address while keeping the rest of the creative intact.",
+     "required_change": "Apply the approved crop: display only the top 76% of the image to remove the incorrect address."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1453"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:33:08",
+ "packet_chars": 15446,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a rollout decision for the Panchvati, Nashik parlour, but the current creative assets for Nashik (ad_71, ad_188) incorrectly display a Sambhajinagar address, violating the location accuracy rule.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1453\",\n      \"reason\": \"Creative displays incorrect store address (Sambhajinagar) instead of Panchvati, Nashik.\",\n      \"source_id\": \"ad_71\"\n    },\n    {\n      \"ad_id\": \"ad_188\",\n      \"scope_id\": \"scope_1453\",\n      \"reason\": \"Creative displays incorrect store address (Sambhajinagar) instead of Panchvati, Nashik.\",\n      \"source_id\": \"ad_188\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"image_crop\",\n      \"proposed_change\": \"Display only the top 76% of the image to crop out the incorrect address text at the bottom.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"The current creative displays an incorrect address (Sambhajinagar). Cropping the bottom 24% removes the address text while keeping the store interior visible, meeting the production rule.\",\n      \"source_id\": \"ad_188\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_638\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"primary ad copy language\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The test isolated the effect of ad copy language (English vs. Marathi). Arm A (English) had a primary value of 7.23 and secondary rate of 9.17%. Arm B (Marathi) had a primary value of 4.28 and secondary rate of 8.41%. Both arms met the secondary limit of <=10%. Arm B performed better on the primary metric.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_638\",\n      \"detail\": \"Request for rollout decision in Panchvati, Nashik with secondary limit <=10%.\"\n    },\n    {\n      \"source_id\": \"ad_188\",\n      \"detail\": \"Creative description confirms incorrect address: 'PLOT NO.-29... SAMBHAJINAGAR'.\"\n    },\n    {\n      \"source_id\": \"ab-test_638\",\n      \"detail\": \"Test results: Arm B (Marathi) primary value 4.28 vs Arm A (English) 7.23.\"\n    },\n    {\n      \"source_id\": \"delivery_2469\",\n      \"detail\": \"Arm B performance: 8 outcomes, 8.33% secondary rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2470\",\n      \"detail\": \"Arm B performance: 19 outcomes, 8.51% secondary rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"scope_id\": \"scope_1453\",\n      \"pooled_secondary_rate_pct\": 8.41\n    }\n  ],\n  \"answers\": [\n    \"No ads can go live immediately because the current Nashik creatives display an incorrect address.\",\n    \"The historical test isolated the impact of ad copy language (English vs. Marathi) on performance.\"\n  ],\n  \"rationale\": \"The current Nashik ads (ad_71, ad_188) are excluded because they display a Sambhajinagar address, violating the location rule. The creative team must apply the approved 76% vertical crop to ad_188 to hide the address before rollout. Once cropped, ad_188 is the preferred choice as it outperformed ad_71 in the A/B test (4.28 vs 7.23 primary value) while maintaining a compliant secondary rate of 8.41%.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks for a rollout decision in Nashik, requiring a creative fix to remove an incorrect address before funding, while identifying the historical test's findings.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Apply approved crop: display only the top 76% of the image.\",\n      \"reference\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\n      \"reason\": \"Removes the incorrect address (Waluj Mahanagar, Sambhajinagar) while keeping the creative compliant.\",\n      \"source_id\": \"ad_188\"\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"image\",\n      \"proposed_change\": \"Apply approved crop: display only the top 76% of the image.\",\n      \"reference\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\n      \"reason\": \"Removes the incorrect address (Waluj Mahanagar, Sambhajinagar) while keeping the creative compliant.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_638\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Primary ad copy language (English vs. Marathi)\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_188, Marathi) outperformed Arm A (ad_71, English) with a lower cost per outcome (4.28 vs 7.23). Both arms met the secondary limit of <=10% (8.41% vs 9.17%). The test isolated the effect of language, confirming Marathi copy is more effective for this audience.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_638\",\n      \"detail\": \"Request for rollout decision in Nashik with $150 budget and 10% secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1453\",\n      \"detail\": \"Eligible scope for Nashik with $150 cap.\"\n    },\n    {\n      \"source_id\": \"ab-test_638\",\n      \"detail\": \"Comparison showing ad_188 (4.28 cost/outcome) outperformed ad_71 (7.23 cost/outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2480\",\n      \"detail\": \"ad_188 secondary rate 8.41% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2479\",\n      \"detail\": \"ad_71 secondary rate 9.17% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"ad_188\",\n      \"detail\": \"Creative description confirms incorrect address in image.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"scope_id\": \"scope_1453\",\n      \"cost_per_outcome_usd\": 4.28\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1453\",\n      \"cost_per_outcome_usd\": 7.23\n    }\n  ],\n  \"answers\": [\n    \"Ad 188 is the primary rollout candidate as it achieved a lower cost per outcome of 4.28 compared to 7.23 for ad 71.\",\n    \"The historical test isolated the effect of Marathi copy, which improved performance while maintaining a secondary rate of 8.41%.\"\n  ],\n  \"rationale\": \"Ad 188 is funded for the full $150 budget because it outperformed ad 71 in the Nashik scope. Both ads require the approved top 76% crop to remove the incorrect address before going live. The historical test confirmed that Marathi copy is more effective for this audience, and both ads meet the secondary limit.\"\n}",
+ "seconds": 43.23,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 17225,
+  "output_tokens": 2513,
+  "thinking_tokens": 1549,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

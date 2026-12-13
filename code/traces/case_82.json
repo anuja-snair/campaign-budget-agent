@@ -1,0 +1,155 @@
+{
+ "case_id": "case_82",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-06",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1381",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1382",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_1381"
+    ],
+    [
+     "ad_136",
+     "scope_1382"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_490",
+    "ad-limit_491"
+   ],
+   "ignored": [
+    "ad-limit_489",
+    "ad-limit_492"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1381"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_1382"
+     },
+     "allocation_usd": 53
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6840,
+   "output_tokens": 649,
+   "reading": "The client asks about allocating the remaining $125 budget and testing the second variant. The default plan allocates $72 to ad_135 in scope_1381 and $53 to ad_136 in scope_1382, totaling $125. The second variant can be tested once approved.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1381"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_1382"
+     },
+     "allocation_usd": 53
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:51",
+ "packet_chars": 15924,
+ "llm_raw": "{\n  \"reading\": \"The client asks about allocating the remaining $125 budget and testing the second variant. The default plan allocates $72 to ad_135 in scope_1381 and $53 to ad_136 in scope_1382, totaling $125. The second variant can be tested once approved.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_135\", \"ad_136\"],\n      \"varied\": [\"creative and copy\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if cost per outcome improves and secondary failure rate stays at or below 12% after both arms settle\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_82\", \"detail\": \"Request budget is $125 with success event first_submitted_review_of_passing_agent_change and secondary metric first_exercise_test_failure_rate <= 12%\"},\n    {\"source_id\": \"scope_1381\", \"detail\": \"Scope cap $125, eligible=True, active ad-limit_490 for ad_135 max $72\"},\n    {\"source_id\": \"scope_1382\", \"detail\": \"Scope cap $125, eligible=True, active ad-limit_491 for ad_136 max $53\"},\n    {\"source_id\": \"delivery_2376\", \"detail\": \"ad_135 outcome-report_4988=80, secondary-report_2387=9.09%\"},\n    {\"source_id\": \"delivery_2377\", \"detail\": \"ad_136 outcome-report_4990=50, secondary-report_2388=10.47%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Next week's budget receives $125 total ($72 for ad_135 and $53 for ad_136).\",\n    \"Test the second variant later using an A/B comparison once approved against the baseline.\"\n  ],\n  \"rationale\": \"Funding ad_135 with $72 in scope_1381 and ad_136 with $53 in scope_1382 fully exhausts the $125 budget based on active limits and confirmed eligibility. Both ads meet the secondary failure rate limit of <=12%. The test for the second variant is proposed once approved.\"\n}",
+ "seconds": 0.01,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6840,
+  "output_tokens": 649,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

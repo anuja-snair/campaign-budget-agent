@@ -1,0 +1,145 @@
+{
+ "case_id": "case_251",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-08",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_235",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_236",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_127",
+     "scope_235"
+    ],
+    [
+     "ad_183",
+     "scope_235"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_251",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_183",
+     "scope": {
+      "scope_id": "scope_235"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8589,
+   "output_tokens": 878,
+   "reading": "The user asks whether the team can apply the proposed creative edit in the Northeast before the next flight based on the A/B report for retained orders containing a featured Creme Bar. The test results are complete and valid by the cutoff.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_183",
+     "scope": {
+      "scope_id": "scope_235"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 21124,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether the team can apply the proposed creative edit in the Northeast before the next flight based on the A/B report for retained orders containing a featured Creme Bar. The test results are complete and valid by the cutoff.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_251\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line of ad copy\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_127) spent $596.4 with 98 qualifying outcomes, primary value 6.09, and secondary rate 8.79% (40/455, confirmed), meeting the <=10.0% limit. Arm B (ad_183) spent $596.4 with 161 qualifying outcomes, primary value 3.70, and secondary rate 8.77% (35/399, confirmed), meeting the <=10.0% limit. Both arms isolate the copy change and meet all criteria.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_251\", \"detail\": \"Request for case_251 with objective cost_per_outcome and success event retained_order_with_featured_creme_bar.\"},\n    {\"source_id\": \"scope_235\", \"detail\": \"Eligible scope in Northeast with scope cap $160.\"},\n    {\"source_id\": \"delivery_687\", \"detail\": \"Ad_127 delivery in scope_235 with spend $596.4 and 98 outcomes.\"},\n    {\"source_id\": \"delivery_688\", \"detail\": \"Ad_183 delivery in scope_235 with spend $596.4 and 161 outcomes.\"},\n    {\"source_id\": \"outcome-report_1430\", \"detail\": \"Ad_127 outcome report of 98 outcomes.\"},\n    {\"source_id\": \"outcome-report_1432\", \"detail\": \"Ad_183 outcome report of 161 outcomes.\"},\n    {\"source_id\": \"secondary-report_784\", \"detail\": \"Ad_127 secondary report of 40/455 (8.79%).\"},\n    {\"source_id\": \"secondary-report_785\", \"detail\": \"Ad_183 secondary report of 35/399 (8.77%).\"},\n    {\"source_id\": \"ab-test_251\", \"detail\": \"Completed A/B comparison between arm_01 (ad_127) and arm_02 (ad_183).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Yes, the team can apply the proposed creative edit in Northeast before the next flight because the A/B test report (ab-test_251) confirms both arms met the secondary substitution rate limit and the treatment (ad_183) achieved a superior primary cost per outcome of $3.70.\"\n  ],\n  \"rationale\": \"Ad_183 in scope_235 meets all primary and secondary criteria with a confirmed cost per outcome of $3.70 and a substitution rate of 8.77%, which satisfies the <=10% limit. The A/B test successfully validates the creative edit, allowing rollout in the Northeast.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 17283,
+  "output_tokens": 1890,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_73",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-10",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1099",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1100",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1101",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_1100"
+    ],
+    [
+     "ad_136",
+     "scope_1100"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1100"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7009,
+   "output_tokens": 775,
+   "reading": "The question asks if a past campaign report provides a usable benchmark and where to spend for first submitted reviews. The past delivery (delivery_1988 in scope_1099) lacks a visible outcome report and secondary report by the cutoff, making it unusable as a direct performance benchmark for today's buy. We should fund scope_1100 with ad_135 up to the scope cap of $125.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1100"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 16187,
+ "llm_raw": "{\n  \"reading\": \"The question asks if a past campaign report provides a usable benchmark and where to spend for first submitted reviews. The past delivery (delivery_1988 in scope_1099) lacks a visible outcome report and secondary report by the cutoff, making it unusable as a direct performance benchmark for today's buy. We should fund scope_1100 with ad_135 up to the scope cap of $125.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_73\",\n      \"detail\": \"Request for case_73 with budget $125, success_event 'first_submitted_review_of_passing_agent_change', and secondary metric limit <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1100\",\n      \"detail\": \"Eligible scope with scope_cap $125, containing ad_135 (outcome=76, secondary=10.0%) and ad_136 (outcome=60, secondary=9.8%).\"\n    },\n    {\n      \"source_id\": \"delivery_1988\",\n      \"detail\": \"Past delivery in scope_1099 with no outcome report or secondary report visible at cutoff (spend $352.28).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4172\",\n      \"detail\": \"Ad_135 outcomes in scope_1100: 76 outcomes reported on 2026-10-03.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2050\",\n      \"detail\": \"Ad_135 secondary failure rate in scope_1100: 10.0% (16/160), meeting the <= 12% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1100\",\n      \"outcomes_per_100_usd\": 20.37\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_1100\",\n      \"outcomes_per_100_usd\": 16.08\n    }\n  ],\n  \"answers\": [\n    \"The past campaign report (delivery_1988) does not give a usable benchmark because its outcome and secondary reports are missing or not visible by the cutoff.\",\n    \"We should spend the $125 budget entirely on ad_135 in scope_1100.\"\n  ],\n  \"rationale\": \"Fund scope_1100 with ad_135 up to the $125 scope cap because it is eligible, meets the secondary limit of 10.0% <= 12%, and yields a lower cost per outcome ($4.91) than ad_136 ($6.22). Past delivery_1988 lacks required outcome and secondary reports by the cutoff and cannot be used as a benchmark.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7009,
+  "output_tokens": 775,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

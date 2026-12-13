@@ -1,0 +1,141 @@
+{
+ "case_id": "case_349",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-20",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_507",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_508",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_25",
+     "scope_507"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_507"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5847,
+   "output_tokens": 714,
+   "reading": "The acquisition lead wants to minimize the cost per confirmed intended-guide download in the US scope, subject to an audience audit rate of at least 80%. Ad_24 fails the secondary metric (77.5%), leaving ad_25 as the only eligible ad meeting the criteria.",
+   "exclusions": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_507",
+     "reason": "Secondary metric (intended audience share) of 77.5% fails the required >=80% limit.",
+     "source_id": "secondary-report_2501"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_507"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_24",
+     "scope_507"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 14390,
+ "llm_raw": "{\n  \"reading\": \"The acquisition lead wants to minimize the cost per confirmed intended-guide download in the US scope, subject to an audience audit rate of at least 80%. Ad_24 fails the secondary metric (77.5%), leaving ad_25 as the only eligible ad meeting the criteria.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_24\",\n      \"scope_id\": \"scope_507\",\n      \"reason\": \"Secondary metric (intended audience share) of 77.5% fails the required >=80% limit.\",\n      \"source_id\": \"secondary-report_2501\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_349\",\n      \"detail\": \"Request for case_349 with budget $140, success_event unique_confirmed_intended_guide_download, and secondary metric >=80%.\"\n    },\n    {\n      \"source_id\": \"scope_507\",\n      \"detail\": \"Eligible US scope with scope_cap $140.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2501\",\n      \"detail\": \"Ad_24 secondary report in scope_507 shows 93/120 = 77.5%, failing the >=80% threshold.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2502\",\n      \"detail\": \"Ad_25 secondary report in scope_507 shows 104/130 = 80.0%, meeting the >=80% threshold.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2256\",\n      \"detail\": \"Ad_24 outcome count of 126 in scope_507.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2258\",\n      \"detail\": \"Ad_25 outcome count of 90 in scope_507.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope_id\": \"scope_507\",\n      \"outcomes_per_100_usd\": 14.26\n    }\n  ],\n  \"answers\": [\n    \"Fund ad_25 in scope_507 with the full $140 budget because ad_24 fails the 80% audience audit threshold.\"\n  ],\n  \"rationale\": \"Ad_25 is funded in scope_507 with the full $140 budget as it meets the 80% secondary audience audit threshold with an 80.0% rate. Ad_24 is excluded because its secondary audit rate of 77.5% falls short of the required 80% minimum.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5847,
+  "output_tokens": 714,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

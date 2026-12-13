@@ -1,0 +1,147 @@
+{
+ "case_id": "case_03",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-11",
+   "budget": 185.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_111",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_115",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_50",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_76",
+     "eligible": 1,
+     "cap": 73.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_06",
+     "scope_76"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_06",
+     "scope": {
+      "scope_id": "scope_76"
+     },
+     "allocation_usd": 73
+    }
+   ],
+   "unallocated": 112
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 10443,
+   "output_tokens": 596,
+   "reading": "The question asks to find the maximum late orders an ad's cohort can tolerate under the limit, book a Chicago holiday pickup slot, and account for the Twin Cities balance.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_06",
+     "scope": {
+      "scope_id": "scope_76"
+     },
+     "allocation_usd": 73
+    }
+   ],
+   "unallocated": 112,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:05:40",
+ "packet_chars": 23861,
+ "llm_raw": "{\n  \"reading\": \"The question asks to find the maximum late orders an ad's cohort can tolerate under the limit, book a Chicago holiday pickup slot, and account for the Twin Cities balance.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_03\", \"detail\": \"Request parameters for case_03, objective max_confirmed_outcomes, success_event net_fulfilled_featured_apple_unit, secondary_metric late_gift_fulfillment_rate <= 6%\"},\n    {\"source_id\": \"scope_76\", \"detail\": \"Chicago Facebook feed scope, eligible=True, scope_cap=$73, delivery_36 ad_06 secondary 4.17% (1/24) meets <=6.0\"},\n    {\"source_id\": \"scope_115\", \"detail\": \"Twin Cities Facebook feed scope, eligible=True, scope_cap=$0\"},\n    {\"source_id\": \"delivery_36\", \"detail\": \"ad_06 on scope_76 spend $64, outcomes 15, secondary 4.17% (1/24)\"},\n    {\"source_id\": \"outcome-report_72\", \"detail\": \"ad_06 outcomes 15 reported on 2026-12-04\"},\n    {\"source_id\": \"secondary-report_40\", \"detail\": \"ad_06 secondary 1/24 = 4.17% reported on 2026-12-07\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_06\", \"scope_id\": \"scope_76\", \"max_tolerable_late_orders\": 1}\n  ],\n  \"answers\": [\n    \"The reviewed cohort for ad_06 in Chicago can tolerate at most 1 late order while staying at or below the 6% limit.\",\n    \"The Chicago slot for ad_06 is booked at $73, and the Twin Cities scope cap is $0.\"\n  ],\n  \"rationale\": \"Ad_06 in scope_76 is funded up to the shared scope cap of $73, meeting the primary and secondary criteria. Other ads or scopes either failed the secondary limit, were ineligible, or had a $0 cap. The reviewed cohort with 24 denominator units can tolerate 1 late order to remain at 4.17% <= 6.0%.\"\n}",
+ "seconds": 40.51,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10443,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_222",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_171",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_172",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_171"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_222",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_171"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9097,
+   "output_tokens": 1010,
+   "reading": "The question asks whether the team can apply the proposed creative edit in Northeast before the next flight. The A/B report for arm_02 (ad_159) shows that its secondary metric report is PENDING until 2026-12-23, which is past the cutoff (2026-12-19) and past the decision deadline (2026-12-22). Therefore, it cannot be funded or confirmed today.",
+   "exclusions": [
+    {
+     "ad_id": "ad_159",
+     "scope_id": "scope_171",
+     "reason": "Secondary metric report is pending and settles after the cutoff and decision deadline.",
+     "source_id": "delivery_591"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_171"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_159",
+     "scope_171"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 24815,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether the team can apply the proposed creative edit in Northeast before the next flight. The A/B report for arm_02 (ad_159) shows that its secondary metric report is PENDING until 2026-12-23, which is past the cutoff (2026-12-19) and past the decision deadline (2026-12-22). Therefore, it cannot be funded or confirmed today.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_159\",\n      \"scope_id\": \"scope_171\",\n      \"reason\": \"Secondary metric report is pending and settles after the cutoff and decision deadline.\",\n      \"source_id\": \"delivery_591\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_222\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Added opening line to the existing ad copy ('Check when the Cozy Cottage playset can arrive before ordering.')\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_50) spent $742.62, achieved 84 qualifying outcomes with a primary value of $1441.38 and a confirmed secondary rate of 7.14% (18/252), meeting the <=8.0% limit. Arm B (ad_159) spent $742.62, achieved 138 qualifying outcomes with a primary value of $2845.38, but its secondary rate report (secondary-report_682) is pending settlement until 2023-12-23 (reported 2026-12-18), making it ineligible at the cutoff of 2026-12-19.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_222\",\n      \"detail\": \"Request parameters including objective net_value, success_event retained_eligible_playset_order, budget $125, deadline 2026-12-22, and cutoff 2026-12-19.\"\n    },\n    {\n      \"source_id\": \"scope_171\",\n      \"detail\": \"Eligible scope with scope_cap $125.\"\n    },\n    {\n      \"source_id\": \"delivery_590\",\n      \"detail\": \"Ad_50 in scope_171: spend $742.62, outcomes 84, primary value $1441.38, secondary rate 7.14% (18/252) confirmed meeting <=8.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_591\",\n      \"detail\": \"Ad_159 in scope_171: spend $742.62, outcomes 138, primary value $2845.38, secondary report pending settlement on 2026-12-23.\"\n    },\n    {\n      \"source_id\": \"ab-test_222\",\n      \"detail\": \"Completed A/B comparison testing creative copy addition in Northeast.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, the team cannot apply the proposed creative edit in Northeast before the next flight because its secondary metric report remains pending until after the decision deadline.\"\n  ],\n  \"rationale\": \"Ad_50 is funded in scope_171 up to the $125 scope cap because its primary and secondary metrics are fully confirmed and meet the limit. Ad_159 is rejected because its secondary report is pending settlement until 2026-12-23, past both the cutoff and decision deadline.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 18298,
+  "output_tokens": 2041,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

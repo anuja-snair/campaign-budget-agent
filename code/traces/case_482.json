@@ -1,0 +1,143 @@
+{
+ "case_id": "case_482",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-22",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_574",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_575",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_101",
+     "scope_574"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_113"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_574"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7758,
+   "output_tokens": 864,
+   "reading": "The client is asking about creative revision due to poor performance; ad_102 has zero outcomes, warranting a test.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_574"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_113"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 18867,
+ "llm_raw": "{\n  \"reading\": \"The client is asking about creative revision due to poor performance; ad_102 has zero outcomes, warranting a test.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Creative imagery\",\n      \"proposed_change\": \"Replace the polaroid-style frame with a high-contrast, lifestyle-focused shot showing the drink in a real-world setting.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"The current creative has zero outcomes in scope_574.\",\n      \"source_id\": \"outcome-report_2484\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_102_current\",\n        \"ad_102_new\"\n      ],\n      \"varied\": [\n        \"creative imagery\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome is lower for the new creative and secondary cancellation rate remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_482\",\n      \"detail\": \"Request for campaign_22 budget allocation and creative test.\"\n    },\n    {\n      \"source_id\": \"scope_574\",\n      \"detail\": \"Scope cap is $135.\"\n    },\n    {\n      \"source_id\": \"ad_limit_113\",\n      \"detail\": \"ad_101 limit is $67.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2482\",\n      \"detail\": \"ad_101 outcomes=48.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1257\",\n      \"detail\": \"ad_101 secondary rate 5.94%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2484\",\n      \"detail\": \"ad_102 outcomes=0.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1256\",\n      \"detail\": \"ad_102 secondary rate 5.56%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_574\",\n      \"outcomes_per_$100\": 0\n    }\n  ],\n  \"answers\": [\n    \"We can commit $67 to ad_101 in scope_574, as it is the only ad with confirmed outcomes.\",\n    \"We recommend a creative test for ad_102 because it has zero fulfilled orders despite significant spend.\"\n  ],\n  \"rationale\": \"Ad_101 is the only ad with confirmed outcomes and meets the secondary metric limit, so it receives the full $67 allocation. Ad_102 has zero outcomes in scope_574 and is ineligible in scope_575, so it is not funded. A creative test is proposed for ad_102 to address the lack of performance.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7758,
+  "output_tokens": 864,
+  "thinking_tokens": 2131,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

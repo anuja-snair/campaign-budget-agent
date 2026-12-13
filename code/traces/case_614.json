@@ -1,0 +1,187 @@
+{
+ "case_id": "case_614",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-11",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1373",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1374",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_1373"
+    ],
+    [
+     "ad_23",
+     "scope_1373"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_680",
+    "ad-limit_683"
+   ],
+   "ignored": [
+    "ad-limit_679",
+    "ad-limit_681",
+    "ad-limit_682",
+    "ad-limit_684"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9110,
+   "output_tokens": 1007,
+   "reading": "The request asks to allocate a $135 budget for a new Secret Santa placement in Greater London, selecting between two ads based on production sign-off requirements and performance.",
+   "exclusions": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "reason": "The creative for ad_23 is an animated-only card, which violates the active ad-limit_683 requirement to show the physical Postal Service sign and the presenter’s purple gift message board.",
+     "source_id": "ad-limit_683"
+    }
+   ],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_1373",
+     "max_usd": 116,
+     "reason": "The active ad-limit_680 restricts spend for ad_21 to $116.",
+     "source_id": "ad-limit_680"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_1373",
+     "verdict": "uphold",
+     "evidence": "The requirement for ad-limit_683 explicitly states: 'Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut.' The creative for ad_23 is an animated graphic and does not contain the required physical Postal Service sign or the presenter with the purple gift message board.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_1373"
+     },
+     "allocation_usd": 116
+    }
+   ],
+   "unallocated": 19,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_23",
+     "scope_1373"
+    ]
+   ],
+   "cap_overrides": {
+    "ad_21|scope_1373": 116.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:18",
+ "packet_chars": 23203,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate a $135 budget for a new Secret Santa placement in Greater London, selecting between two ads based on production sign-off requirements and performance.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_23\",\n      \"scope_id\": \"scope_1373\",\n      \"reason\": \"The creative for ad_23 is an animated-only card, which violates the active ad-limit_683 requirement to show the physical Postal Service sign and the presenter’s purple gift message board.\",\n      \"source_id\": \"ad-limit_683\"\n    }\n  ],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_21\",\n      \"scope_id\": \"scope_1373\",\n      \"max_usd\": 116,\n      \"reason\": \"The active ad-limit_680 restricts spend for ad_21 to $116.\",\n      \"source_id\": \"ad-limit_680\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"video_length\",\n      \"proposed_change\": \"Create a shorter cut (approx. 3s) focusing on the high-retention segment 01:50–03:30.\",\n      \"reference\": \"01:50–03:30\",\n      \"reason\": \"This segment retains 91.68% of viewers and has a high CTA click-through rate (1.47 per 100 playbacks), making it the most effective part of the current creative.\",\n      \"source_id\": \"video-segment_464\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_614\",\n      \"detail\": \"Request for Greater London placement with $135 budget and 8% secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1373\",\n      \"detail\": \"Scope 1373 is eligible for funding.\"\n    },\n    {\n      \"source_id\": \"ad-limit_680\",\n      \"detail\": \"Active limit for ad_21 is $116, requiring physical Postal Service sign and presenter's message board.\"\n    },\n    {\n      \"source_id\": \"ad-limit_683\",\n      \"detail\": \"Active limit for ad_23 is $135, but it is excluded because it is an animated-only card.\"\n    },\n    {\n      \"source_id\": \"delivery_2363\",\n      \"detail\": \"ad_21 performance: 5.0% secondary rate (meets <=8%) and 5.35 primary cost.\"\n    },\n    {\n      \"source_id\": \"video-segment_464\",\n      \"detail\": \"Segment 01:50–03:30 of ad_21 shows 91.68% retention and 1.47 CTA clicks per 100 playbacks.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_1373\",\n      \"secondary_rate_pct\": 5.0\n    }\n  ],\n  \"answers\": [\n    \"Ad_21 is the only eligible creative that meets the production sign-off requirements for the live postal booth.\",\n    \"The shorter version should retain the 01:50–03:30 segment, which demonstrates the highest viewer retention and CTA engagement.\",\n    \"The total allocation for ad_21 is $116, leaving $19 unallocated.\"\n  ],\n  \"rationale\": \"Ad_23 is excluded because it is an animated-only creative, failing the requirement to show the physical postal booth and presenter. Ad_21 is funded up to its $116 limit, as it meets the secondary metric limit of 8% (actual 5.0%). The remaining $19 of the $135 budget remains unallocated as no other eligible ads meet the creative requirements.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to allocate budget for a new placement, but requires excluding animated creatives based on the active ad limit.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_23\",\n      \"scope_id\": \"scope_1373\",\n      \"reason\": \"Animated-only creative violates the active ad limit requirement for live-action content.\",\n      \"source_id\": \"ad-limit_683\"\n    }\n  ],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_21\",\n      \"scope_id\": \"scope_1373\",\n      \"max_usd\": 116,\n      \"reason\": \"Active ad limit for the live talent placement.\",\n      \"source_id\": \"ad-limit_680\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"video_cut\",\n      \"proposed_change\": \"Retain the 1.5s-4.8s segment\",\n      \"reference\": \"01:50–04:80\",\n      \"reason\": \"This segment maintains the highest retention (91.68% and 91.64%) and clearly displays the required physical Postal Service sign and gift message board.\",\n      \"source_id\": \"video-segment_464\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current_ad_21\",\n        \"shortened_ad_21\"\n      ],\n      \"varied\": [\n        \"duration\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary rate remains <= 8%\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_614\",\n      \"detail\": \"Request for Greater London placement with $135 budget.\"\n    },\n    {\n      \"source_id\": \"ad-limit_680\",\n      \"detail\": \"Active limit of $116 for ad_21, requiring live-action content.\"\n    },\n    {\n      \"source_id\": \"ad-limit_683\",\n      \"detail\": \"Active limit for ad_23, excluding animated-only creatives.\"\n    },\n    {\n      \"source_id\": \"delivery_2363\",\n      \"detail\": \"ad_21 performance: 144 outcomes, 5.0% secondary rate, meets <=8% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2364\",\n      \"detail\": \"ad_23 performance: 144 outcomes, 4.55% secondary rate, but excluded due to creative type.\"\n    },\n    {\n      \"source_id\": \"video-segment_464\",\n      \"detail\": \"Retention metrics for ad_21 segments 1.5s-3.3s and 3.3s-4.8s.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_1373\",\n      \"cost_per_outcome_usd\": 5.35\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_1373\",\n      \"secondary_rate_pct\": 5.0\n    }\n  ],\n  \"answers\": [\n    \"ad_21 is the only eligible creative for this placement because ad_23 is an animated-only unit, which is prohibited by the active ad limit.\",\n    \"The plan allocates $116 to ad_21, leaving $19 unallocated.\",\n    \"For a shorter version, keep the 1.5s–4.8s segment to maintain high retention while ensuring the required physical sign and message board remain visible.\"\n  ],\n  \"rationale\": \"ad_21 is funded up to its $116 limit because it is the only creative that meets the live-action requirement. ad_23 was rejected because it is an animated-only creative, violating the active ad limit. The remaining $19 of the $135 budget is unallocated as no other eligible ads are available for this scope.\"\n}",
+ "seconds": 50.18,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 32910,
+  "output_tokens": 2212,
+  "thinking_tokens": 1984,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "case_id": "case_378",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-25",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_215",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_216",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_102",
+     "scope_215"
+    ],
+    [
+     "ad_175",
+     "scope_215"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_378",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_175",
+     "scope": {
+      "scope_id": "scope_215"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8594,
+   "output_tokens": 1347,
+   "reading": "The account team credits a single creative edit (adding an opening line to the copy) for the improvement in fulfilled paid featured-drink orders. We need to analyze test ab-test_378 to verify the claim and determine what we can claim and where we can repeat it.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_175",
+     "scope": {
+      "scope_id": "scope_215"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 21204,
+ "llm_raw": "{\n  \"reading\": \"The account team credits a single creative edit (adding an opening line to the copy) for the improvement in fulfilled paid featured-drink orders. We need to analyze test ab-test_378 to verify the claim and determine what we can claim and where we can repeat it.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Use the winning opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' paired with the existing body copy.\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\",\n      \"reason\": \"A/B test ab-test_378 demonstrates that adding this opening line doubled the qualifying outcomes (from 78 to 162) and improved the primary cost per outcome from $8.17 to $3.93 while keeping the secondary cancellation rate within the 8% limit (7.41%).\",\n      \"source_id\": \"ab-test_378\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_378\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line of ad copy ('Picking up one tiramisu tea? Check which drinks your shop has available.')\"],\n      \"held_fixed\": [\"Audience eligibility\", \"Platform and placement\", \"Delivery dates\", \"Media asset\", \"Offer\", \"Original body copy\", \"CTA label\", \"Total arm spend ($637.14)\"],\n      \"finding\": \"Arm A (ad_102) spent $637.14, achieved 78 qualifying outcomes, a primary cost per outcome of $8.17, and a secondary cancellation rate of 6.6% (35/530), meeting the <=8% limit. Arm B (ad_175) spent $637.14, achieved 162 qualifying outcomes, a primary cost per outcome of $3.93, and a secondary cancellation rate of 7.41% (40/540), meeting the <=8% limit. The test isolates the single copy edit and confirms it successfully doubled outcomes and improved cost efficiency without breaching the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_378\", \"detail\": \"Request for case_378 with success_event fulfilled_paid_featured_tiramisu_drink_order and secondary limit paid_pickup_cancellation_rate <= 8%\"},\n    {\"source_id\": \"scope_215\", \"detail\": \"Scope cap of $135 for Los Angeles mobile iOS en-US 25-34\"},\n    {\"source_id\": \"delivery_657\", \"detail\": \"Arm A delivery for ad_102: spend $637.14, outcomes=78, primary=$8.17, secondary=6.6% (35/530)\"},\n    {\"source_id\": \"delivery_658\", \"detail\": \"Arm B delivery for ad_175: spend $637.14, outcomes=162, primary=$3.93, secondary=7.41% (40/540)\"},\n    {\"source_id\": \"outcome-report_1370\", \"detail\": \"Outcome report for ad_102 showing 78 fulfilled orders\"},\n    {\"source_id\": \"outcome-report_1372\", \"detail\": \"Outcome report for ad_175 showing 162 fulfilled orders\"},\n    {\"source_id\": \"secondary-report_752\", \"detail\": \"Secondary cancellation report for ad_102 showing 35/530 (6.6%)\"},\n    {\"source_id\": \"secondary-report_753\", \"detail\": \"Secondary cancellation report for ad_175 showing 40/540 (7.41%)\"},\n    {\"source_id\": \"ab-test_378\", \"detail\": \"Completed A/B comparison isolating the opening line copy edit in Los Angeles\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_175\", \"scope_id\": \"scope_215\", \"outcomes_per_100_usd\": 25.43},\n    {\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_215\", \"outcomes_per_100_usd\": 12.24}\n  ],\n  \"answers\": [\n    \"We can claim that adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' improved cost per outcome from $8.17 to $3.93 and doubled fulfilled orders from 78 to 162 while keeping cancellation at 7.41% (below the 8% limit).\",\n    \"We can repeat this creative edit in eligible pickup-range markets such as Los Angeles (scope_215).\"\n  ],\n  \"rationale\": \"A/B test ab-test_378 confirms that adding the opening line to ad_175 significantly improved performance over control ad_102 in Los Angeles (scope_215), achieving a lower cost per outcome ($3.93 vs $8.17) while maintaining a compliant secondary cancellation rate (7.41% <= 8%). We fund ad_175 up to the scope cap of $135 in scope_215. Other scopes like scope_216 are ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8594,
+  "output_tokens": 1347,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

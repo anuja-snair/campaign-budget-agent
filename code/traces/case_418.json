@@ -1,0 +1,145 @@
+{
+ "case_id": "case_418",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-19",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_542",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_543",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_542"
+    ],
+    [
+     "ad_71",
+     "scope_543"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_109"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_542"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5387,
+   "output_tokens": 856,
+   "reading": "The request asks to allocate $150 to drive verified in-store purchases, requiring at least 8 confirmed outcomes for any unproven option. The default plan is already optimal as it prioritizes the highest-performing, proven scope.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_543",
+     "max_usd": 75,
+     "reason": "Active ad limit restricts spend to $75.",
+     "source_id": "ad-limit_109"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_542"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_71|scope_543": 75.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 11381,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $150 to drive verified in-store purchases, requiring at least 8 confirmed outcomes for any unproven option. The default plan is already optimal as it prioritizes the highest-performing, proven scope.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_543\",\n      \"max_usd\": 75,\n      \"reason\": \"Active ad limit restricts spend to $75.\",\n      \"source_id\": \"ad-limit_109\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_418\",\n      \"detail\": \"Request for $150 allocation with success event 'verified_eligible_in_store_purchase' and secondary limit <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_542\",\n      \"detail\": \"Scope 542 (ad_72) has 19 confirmed outcomes and 7.56% secondary rate, meeting all criteria.\"\n    },\n    {\n      \"source_id\": \"scope_543\",\n      \"detail\": \"Scope 543 (ad_71) has 10 confirmed outcomes and 7.96% secondary rate, meeting all criteria.\"\n    },\n    {\n      \"source_id\": \"ad-limit_109\",\n      \"detail\": \"Active ad limit of $75 on ad_71 in scope_543.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2377\",\n      \"detail\": \"19 confirmed outcomes for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1208\",\n      \"detail\": \"7.56% secondary rate for ad_72 in scope_542.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2375\",\n      \"detail\": \"10 confirmed outcomes for ad_71 in scope_543.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1209\",\n      \"detail\": \"7.96% secondary rate for ad_71 in scope_543.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_542\",\n      \"outcomes_per_100_usd\": 26.45\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_543\",\n      \"outcomes_per_100_usd\": 13.92\n    }\n  ],\n  \"answers\": [\n    \"The $150 budget is fully allocated to ad_72 in scope_542 because it is the highest-performing eligible option with 26.45 outcomes per $100, compared to 13.92 for ad_71.\"\n  ],\n  \"rationale\": \"Ad_72 in scope_542 is the most efficient performer and meets all eligibility criteria. Ad_71 in scope_543 is also eligible but is capped at $75 and performs less efficiently. No unproven options meet the 8-outcome threshold, so all funds are directed to the proven leader.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5387,
+  "output_tokens": 856,
+  "thinking_tokens": 109,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "case_id": "case_134",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-12",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_142",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_143",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_142"
+    ],
+    [
+     "ad_148",
+     "scope_142"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_134",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_148",
+     "scope": {
+      "scope_id": "scope_142"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8921,
+   "output_tokens": 929,
+   "reading": "The account team attributes an improvement in confirmed free-gift claims to a creative edit. We must evaluate what can be claimed from the completed A/B comparison and where it can be repeated.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_148",
+     "scope": {
+      "scope_id": "scope_142"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 23372,
+ "llm_raw": "{\n  \"reading\": \"The account team attributes an improvement in confirmed free-gift claims to a creative edit. We must evaluate what can be claimed from the completed A/B comparison and where it can be repeated.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_134\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"opening line of copy\", \"CTA button text\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_21) spent $506.16, achieved 66 outcomes with a primary value of 7.67 and a secondary rate of 7.27% (48/660), meeting the <=8% limit. Arm B (ad_148) spent $506.16, achieved 150 outcomes with a primary value of 3.37 and a secondary rate of 6.54% (42/642), meeting the <=8% limit. Both arms meet the limit, and Arm B significantly improves the primary outcome (cost per confirmed claim drops from $7.67 to $3.37).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_134\", \"detail\": \"Request parameters: budget $135, success event confirmed_eligible_gift_claim, secondary metric rejected_eligible_area_claim_rate <= 8%\"},\n    {\"source_id\": \"scope_142\", \"detail\": \"Scope 142 is eligible with a scope cap of $135\"},\n    {\"source_id\": \"delivery_546\", \"detail\": \"Ad 21 spend $506.16, 66 outcomes, secondary 7.27% (48/660)\"},\n    {\"source_id\": \"delivery_547\", \"detail\": \"Ad 148 spend $506.16, 150 outcomes, secondary 6.54% (42/642)\"},\n    {\"source_id\": \"outcome-report_1148\", \"detail\": \"66 confirmed claims for ad_21\"},\n    {\"source_id\": \"outcome-report_1150\", \"detail\": \"150 confirmed claims for ad_148\"},\n    {\"source_id\": \"secondary-report_636\", \"detail\": \"Secondary rate 48/660 (7.27%) for ad_21\"},\n    {\"source_id\": \"secondary-report_637\", \"detail\": \"Secondary rate 42/642 (6.54%) for ad_148\"},\n    {\"source_id\": \"ab-test_134\", \"detail\": \"Completed A/B test isolating the copy edit and CTA change in Greater London\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can claim that adding an explicit opening instruction (\\\"Find a participating Secret Santa poster to start your gift claim.\\\") and changing the CTA from \\\"Learn More\\\" to \\\"See Details\\\" lowered the cost per confirmed gift claim from $7.67 to $3.37 while keeping the secondary rejection rate at a compliant 6.54%.\",\n    \"We can repeat this winning creative (ad_148) in eligible scopes such as Greater London (scope_142).\"\n  ],\n  \"rationale\": \"Ad_148 in scope_142 is funded up to the $135 budget cap because it is eligible, has confirmed outcomes, meets the secondary limit of <=8%, and delivers a superior cost per outcome of $3.37 compared to the control's $7.67.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8921,
+  "output_tokens": 929,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

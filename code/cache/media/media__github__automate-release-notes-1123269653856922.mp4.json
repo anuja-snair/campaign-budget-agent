@@ -1,0 +1,42 @@
+{
+ "summary": "An ad for the GitHub Copilot App demonstrating how to automate repetitive workflows like creating release notes.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "A cursor hovers over the 'New automation' button on the GitHub Copilot App interface.",
+   "on_screen_text": "GITHUB COPILOT APP\nPut repetitive work on\nNew automation"
+  },
+  {
+   "start": "00:02",
+   "end": "00:06",
+   "visual": "The 'New automation' modal appears, showing fields for name, trigger time, and prompt.",
+   "on_screen_text": "New automation"
+  },
+  {
+   "start": "00:06",
+   "end": "00:12",
+   "visual": "The app interface displays the generated release notes draft based on the automated prompt.",
+   "on_screen_text": "Release notes draft - August 17-21, 2026"
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one computer screen showing the GitHub Copilot App interface"
+ ],
+ "setting": "A clean, light-mode desktop app interface against a subtle gradient purple and green background.",
+ "text_in_creative": "GITHUB COPILOT APP\nPut repetitive work on\nPut repetitive work on auto-repeat.\nNew automation\nSet up automations\nIssue Triage\nChangelog draft\nRepo audit\nTelemetry review\nRelease notes draft - August 17-21, 2026\nHighlights",
+ "cta_on_screen": "New automation",
+ "notable_details": "Screencast style UI demonstration showing software features for workflow automation.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 13589,
+  "output_tokens": 452,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/github/automate-release-notes-1123269653856922.mp4",
+ "kind": "video",
+ "duration_s": 11.97
+}

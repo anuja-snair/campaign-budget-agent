@@ -1,0 +1,134 @@
+{
+ "case_id": "case_422",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-27",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_547",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_547"
+    ],
+    [
+     "ad_05",
+     "scope_547"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_111"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_547"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5585,
+   "output_tokens": 680,
+   "reading": "The request asks to allocate $120 to drive confirmed kit requests, subject to a 12% rejection rate limit and a requirement of 9+ outcomes for new ads. The default plan is correct as only ad_01 and ad_05 have delivery and meet the secondary metric limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_547"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 13040,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $120 to drive confirmed kit requests, subject to a 12% rejection rate limit and a requirement of 9+ outcomes for new ads. The default plan is correct as only ad_01 and ad_05 have delivery and meet the secondary metric limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_422\", \"detail\": \"Request for $120 budget allocation with success_event=confirmed_eligible_kit_request and secondary_metric=kit_eligibility_rejection_rate <= 12%.\"},\n    {\"source_id\": \"scope_547\", \"detail\": \"Scope is eligible; ad_01 and ad_05 are the only ads with delivery.\"},\n    {\"source_id\": \"delivery_1146\", \"detail\": \"ad_01 has 20 outcomes and 9.52% rejection rate (secondary-report_1215), meeting the <=12% limit.\"},\n    {\"source_id\": \"delivery_1147\", \"detail\": \"ad_05 has 11 outcomes and 9.88% rejection rate (secondary-report_1216), meeting the <=12% limit.\"},\n    {\"source_id\": \"ad-limit_111\", \"detail\": \"ad_05 is capped at $60 in scope_547.\"},\n    {\"source_id\": \"campaign_01\", \"detail\": \"Total budget is $600; $120 is available for this request.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_547\", \"outcomes_per_100_usd\": 23.94},\n    {\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_547\", \"outcomes_per_100_usd\": 13.17}\n  ],\n  \"answers\": [\n    \"Yes, the $120 can be committed to scope_547.\",\n    \"ad_01 is the most efficient performer with 23.94 outcomes per $100 and will receive the remaining budget after ad_05 hits its $60 cap.\"\n  ],\n  \"rationale\": \"Both ad_01 and ad_05 meet the secondary metric limit of 12%. ad_05 is capped at $60 by ad-limit_111. ad_01 is more efficient (23.94 outcomes/$100 vs 13.17) and will receive the remaining $60 of the $120 budget. No unproven options are funded as they lack the required 9 confirmed outcomes.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5585,
+  "output_tokens": 680,
+  "thinking_tokens": 110,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

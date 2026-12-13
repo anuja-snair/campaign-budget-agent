@@ -1,0 +1,153 @@
+{
+ "case_id": "case_574",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-14",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1027",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1028",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_1027"
+    ],
+    [
+     "ad_34",
+     "scope_1028"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_447",
+    "ad-limit_449"
+   ],
+   "ignored": [
+    "ad-limit_446",
+    "ad-limit_448"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1027"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11903,
+   "output_tokens": 439,
+   "reading": "The total budget of $150 is fully allocated to the most efficient ad, ad_33, leaving no additional spend available for this campaign.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1027"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:06",
+ "packet_chars": 33298,
+ "llm_raw": "{\n  \"reading\": \"The total budget of $150 is fully allocated to the most efficient ad, ad_33, leaving no additional spend available for this campaign.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_574\", \"detail\": \"Request budget is $150.\"},\n    {\"source_id\": \"scope_1027\", \"detail\": \"Scope cap is $150; ad_33 active limit is $150 (ad-limit_447).\"},\n    {\"source_id\": \"scope_1028\", \"detail\": \"Scope cap is $150; ad_34 active limit is $75 (ad-limit_449).\"},\n    {\"source_id\": \"ad_33\", \"detail\": \"Confirmed primary metric 4.55, secondary 5.71% (meets <=10%).\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Confirmed primary metric 7.03, secondary 7.14% (meets <=10%).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"There is no additional spend available as the total budget of $150 is fully allocated to the most efficient ad, ad_33 in scope_1027.\"\n  ],\n  \"rationale\": \"The budget is fully exhausted by ad_33 in scope_1027, which is the most efficient ad with a cost per outcome of 4.55. While ad_34 in scope_1028 is eligible and meets the secondary metric limit, it is less efficient (7.03 cost per outcome) and cannot be funded within the current $150 budget constraint.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11903,
+  "output_tokens": 439,
+  "thinking_tokens": 1293,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

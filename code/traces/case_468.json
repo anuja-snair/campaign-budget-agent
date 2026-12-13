@@ -1,0 +1,171 @@
+{
+ "case_id": "case_468",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-18",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_947",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_948",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_947"
+    ],
+    [
+     "ad_124",
+     "scope_948"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_365",
+    "ad-limit_367"
+   ],
+   "ignored": [
+    "ad-limit_364",
+    "ad-limit_366"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_947"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5683,
+   "output_tokens": 715,
+   "reading": "The request asks for additional spend capacity, but the budget is already fully allocated to the only eligible, high-performing scope (scope_947) that meets the return rate limit.",
+   "exclusions": [
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_948",
+     "reason": "The budget of $155 is fully consumed by the higher-performing scope_947; scope_948 remains unfunded due to budget exhaustion.",
+     "source_id": "case_468"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_124",
+     "scope_948"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_124",
+     "scope_id": "scope_948",
+     "verdict": "reject",
+     "evidence": "The exclusion is based on historical budget consumption, which is not a valid reason to exclude an ad. Ad limits only cap new spend for the upcoming booking, and ad_124 has an approved limit of $77 for this scope.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_947"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:32",
+ "packet_chars": 12788,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity, but the budget is already fully allocated to the only eligible, high-performing scope (scope_947) that meets the return rate limit.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_124\",\n      \"scope_id\": \"scope_948\",\n      \"reason\": \"The budget of $155 is fully consumed by the higher-performing scope_947; scope_948 remains unfunded due to budget exhaustion.\",\n      \"source_id\": \"case_468\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_468\",\n      \"detail\": \"Total budget is $155; objective is net_value with secondary metric return rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_947\",\n      \"detail\": \"Scope 947 is eligible with ad_123; secondary metric 4.76% (16/336) meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_365\",\n      \"detail\": \"Active ad limit for ad_123 in scope_947 is $155.\"\n    },\n    {\n      \"source_id\": \"scope_948\",\n      \"detail\": \"Scope 948 is eligible with ad_124; secondary metric 4.35% (11/253) meets the <= 8% limit, but budget is exhausted.\"\n    },\n    {\n      \"source_id\": \"ad-limit_367\",\n      \"detail\": \"Active ad limit for ad_124 in scope_948 is $77.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_947\",\n      \"outcomes_per_100_usd\": 31.46\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_948\",\n      \"outcomes_per_100_usd\": 23.26\n    }\n  ],\n  \"answers\": [\n    \"There is no additional spend capacity available as the $155 budget is fully allocated to the highest-performing eligible scope (scope_947).\"\n  ],\n  \"rationale\": \"The budget is fully committed to scope_947, which delivers 31.46 outcomes per $100, outperforming scope_948 at 23.26 outcomes per $100. Both scopes meet the return rate limit of 8%. No further funds are available to allocate to scope_948.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks for additional spend allocation for the Coastal Collection, but the budget is fully exhausted by the existing, high-performing ad_123 in scope_947, and the reviewer-overturned exclusion of ad_124 in scope_948 cannot be funded due to the $155 total budget constraint.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_468\", \"detail\": \"Request budget is $155; success event is retained_eligible_coastal_collection_order; secondary metric is coastal_collection_return_rate <= 8%.\"},\n    {\"source_id\": \"scope_947\", \"detail\": \"ad_123 is eligible with active limit $155; secondary rate 4.76% meets <= 8% limit.\"},\n    {\"source_id\": \"scope_948\", \"detail\": \"ad_124 is eligible with active limit $77; secondary rate 4.35% meets <= 8% limit.\"},\n    {\"source_id\": \"delivery_1764\", \"detail\": \"ad_123 spend $804.1, outcomes 253, secondary 4.76%.\"},\n    {\"source_id\": \"delivery_1765\", \"detail\": \"ad_124 spend $804.1, outcomes 187, secondary 4.35%.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_947\", \"outcomes_per_100_usd\": 31.46},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_948\", \"outcomes_per_100_usd\": 23.26}\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the total budget of $155 is fully allocated to the highest-performing ad, ad_123 in scope_947.\"\n  ],\n  \"rationale\": \"The budget is fully consumed by ad_123 in scope_947, which delivers 31.46 outcomes per $100 compared to 23.26 for ad_124. While ad_124 in scope_948 is eligible and meets the secondary return rate limit, the total budget of $155 is insufficient to fund both scopes. No additional spend can be allocated.\"\n}",
+ "seconds": 37.69,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 18935,
+  "output_tokens": 1434,
+  "thinking_tokens": 319,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

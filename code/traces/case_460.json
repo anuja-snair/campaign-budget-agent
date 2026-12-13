@@ -1,0 +1,157 @@
+{
+ "case_id": "case_460",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-20",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_935",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_936",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_937",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_935"
+    ],
+    [
+     "ad_124",
+     "scope_935"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_935"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6818,
+   "output_tokens": 741,
+   "reading": "The request asks for the most efficient delivery, but the highest-performing scope (scope_936) is unavailable due to a $0 cap, leaving scope_935 as the only viable option.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_936",
+     "reason": "Scope cap is $0",
+     "source_id": "scope_936"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_937",
+     "reason": "Scope is ineligible for this campaign",
+     "source_id": "scope_937"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_935"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_936",
+    "scope_937"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "candidate_metrics",
+    "candidate_metrics"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:26:55",
+ "packet_chars": 15099,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient delivery, but the highest-performing scope (scope_936) is unavailable due to a $0 cap, leaving scope_935 as the only viable option.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_936\",\n      \"reason\": \"Scope cap is $0\",\n      \"source_id\": \"scope_936\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_937\",\n      \"reason\": \"Scope is ineligible for this campaign\",\n      \"source_id\": \"scope_937\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_935\",\n      \"detail\": \"Scope 935 is eligible with a cap of $155.\"\n    },\n    {\n      \"source_id\": \"scope_936\",\n      \"detail\": \"Scope 936 has a cap of $0, rendering it unavailable.\"\n    },\n    {\n      \"source_id\": \"scope_937\",\n      \"detail\": \"Scope 937 is marked eligible=False.\"\n    },\n    {\n      \"source_id\": \"candidate_metrics\",\n      \"detail\": \"ad_123 in scope_935 yields 22.81 outcomes per $100 with a 5.77% return rate (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"candidate_metrics\",\n      \"detail\": \"ad_124 in scope_935 yields 14.51 outcomes per $100 with a 4.41% return rate (meets <=8%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_935\",\n      \"outcomes_per_100_usd\": 22.81\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_935\",\n      \"outcomes_per_100_usd\": 14.51\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_123 in scope_935, which delivers 22.81 outcomes per $100 spent.\",\n    \"Scope 936 is excluded because its cap is $0.\"\n  ],\n  \"rationale\": \"Scope 936 is excluded due to a $0 cap. Within the eligible scope 935, ad_123 is the most efficient choice, yielding 22.81 outcomes per $100 compared to 14.51 for ad_124. Both ads in scope 935 meet the secondary return rate limit of 8%.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6818,
+  "output_tokens": 741,
+  "thinking_tokens": 1434,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

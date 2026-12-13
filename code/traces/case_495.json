@@ -1,0 +1,153 @@
+{
+ "case_id": "case_495",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-25",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1433",
+     "eligible": 1,
+     "cap": 105.0
+    },
+    {
+     "scope_id": "scope_1434",
+     "eligible": 1,
+     "cap": 85.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_1433"
+    ],
+    [
+     "ad_132",
+     "scope_1434"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_590",
+    "ad-limit_591"
+   ],
+   "ignored": [
+    "ad-limit_589",
+    "ad-limit_592"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1433"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1434"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4831,
+   "output_tokens": 841,
+   "reading": "The client asks for the allocation of a $120 budget and a test design for the draft-to-publish creative sequence. The budget is fully allocated to existing high-performing ads, leaving no room for additional spend next week.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1433"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1434"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:46",
+ "packet_chars": 9885,
+ "llm_raw": "{\n  \"reading\": \"The client asks for the allocation of a $120 budget and a test design for the draft-to-publish creative sequence. The budget is fully allocated to existing high-performing ads, leaving no room for additional spend next week.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Reorder the sequence to present the 'draft-to-publish' step before the 'high-level benefit' statement.\",\n      \"reference\": \"ad_184 copy\",\n      \"reason\": \"To test if clarifying the functional sandbox step first improves conversion rates compared to the current benefit-led messaging.\",\n      \"source_id\": \"case_495\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Benefit-first)\",\n        \"Test (Draft-to-publish-first)\"\n      ],\n      \"varied\": [\n        \"copy sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary metric (cost per verified first campaign published) improves and secondary metric (failure rate) remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_495\",\n      \"detail\": \"Request budget of $120 fully allocated to ad_131 ($70) and ad_132 ($50).\"\n    },\n    {\n      \"source_id\": \"scope_1433\",\n      \"detail\": \"ad_131 eligible with primary 6.5 and secondary 8.33% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"scope_1434\",\n      \"detail\": \"ad_132 eligible with primary 9.1 and secondary 6.94% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_590\",\n      \"detail\": \"ad_131 active limit $70 effective 2026-08-24.\"\n    },\n    {\n      \"source_id\": \"ad-limit_591\",\n      \"detail\": \"ad_132 active limit $50 effective 2026-08-24.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Zero dollars can be allocated to next week's budget as the current $120 is fully committed to existing verified campaigns.\",\n    \"The current rollout allocates $70 to ad_131 in scope_1433 and $50 to ad_132 in scope_1434.\",\n    \"To test the draft-to-publish sequence, run a controlled A/B test comparing the current copy against a variant that leads with the functional sandbox steps.\"\n  ],\n  \"rationale\": \"The budget is fully exhausted by the two highest-performing ads, ad_131 and ad_132, which both meet secondary metric requirements. No additional capacity exists for next week without reallocating from these active, verified campaigns. The proposed test addresses the client's question about creative sequencing by isolating the copy structure while holding all other variables constant.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4831,
+  "output_tokens": 841,
+  "thinking_tokens": 145,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

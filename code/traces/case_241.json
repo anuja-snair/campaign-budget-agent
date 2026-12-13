@@ -1,0 +1,146 @@
+{
+ "case_id": "case_241",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-20",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1186",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1187",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_211",
+     "scope_1186"
+    ],
+    [
+     "ad_210",
+     "scope_1186"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_880",
+    "ad-limit_879"
+   ],
+   "ignored": [
+    "ad-limit_877",
+    "ad-limit_878",
+    "ad-limit_875",
+    "ad-limit_876"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_241",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1186"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7338,
+   "output_tokens": 1287,
+   "reading": "Postman needs one guide placement for its US engineering audience under scope_1186 with a budget of $140. The question asks to inspect covers, active handoff, explain the completed comparison (ab-test_241), and propose a clean audience-message test.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1186"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:02",
+ "packet_chars": 19720,
+ "llm_raw": "{\n  \"reading\": \"Postman needs one guide placement for its US engineering audience under scope_1186 with a budget of $140. The question asks to inspect covers, active handoff, explain the completed comparison (ab-test_241), and propose a clean audience-message test.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"element\": \"cover_edition\",\n      \"proposed_change\": \"Test the general engineering guide cover against an audience-targeted variation while keeping copy and CTA fixed.\",\n      \"reference\": \"media/postman/api-platform-guide-908447204974668.jpg\",\n      \"reason\": \"To evaluate if tailoring the cover specifically to engineering leads improves conversion rates compared to general engineering messaging.\",\n      \"source_id\": \"delivery_2107\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_241\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Advertised PDF edition and cover (ad_211 uses the general engineering guide, ad_210 uses the financial-services guide)\"],\n      \"held_fixed\": [\"Eligible randomized audience (scope_1186)\", \"Placement\", \"Delivery dates\", \"Qualifying cohort\"],\n      \"finding\": \"Arm_01 (ad_211) spent $558.46, achieved 68 qualifying outcomes with a primary value of 8.21 and a secondary failure rate of 5.56% (20/360), meeting the <=8.0% limit. Arm_02 (ad_210) spent $558.46, achieved 92 qualifying outcomes with a primary value of 6.07 and a secondary failure rate of 5.88% (17/289), also meeting the <=8.0% limit. Arm_02 performed better on cost per outcome (6.07 vs 8.21).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"general_cover_arm\", \"targeted_cover_arm\"],\n      \"varied\": [\"Guide cover variant\"],\n      \"held_fixed\": [\"Audience (scope_1186)\", \"Placement (linkedin_feed mobile iOS)\", \"Copy\", \"CTA ('Download')\", \"Spend per arm\", \"Dates\"],\n      \"decision_rule\": \"Switch to the variant with the lower cost per unique confirmed guide download if secondary failure rate remains <=8.0% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_241\",\n      \"detail\": \"Request parameters including budget $140, success event unique_confirmed_intended_guide_download, and secondary limit <=8%.\"\n    },\n    {\n      \"source_id\": \"scope_1186\",\n      \"detail\": \"Eligible scope for US engineering audience with scope cap $140 and active ad limits for ad_210 and ad_211.\"\n    },\n    {\n      \"source_id\": \"ad-limit_880\",\n      \"detail\": \"Active ad limit for ad_210 specifying max $140 and general engineering PDF requirement for this flight.\"\n    },\n    {\n      \"source_id\": \"ad-limit_879\",\n      \"detail\": \"Active ad limit for ad_211 specifying max $140 and general engineering PDF requirement for this flight.\"\n    },\n    {\n      \"source_id\": \"delivery_2107\",\n      \"detail\": \"Delivery for ad_211 with spend $558.46, outcomes=68, secondary rate 5.56%.\"\n    },\n    {\n      \"source_id\": \"delivery_2108\",\n      \"detail\": \"Delivery for ad_210 with spend $558.46, outcomes=92, secondary rate 5.88%.\"\n    },\n    {\n      \"source_id\": \"ab-test_241\",\n      \"detail\": \"Completed A/B comparison between arm_01 (ad_211) and arm_02 (ad_210).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_210 is funded for $140 in scope_1186 based on its superior primary value of 6.07 compared to ad_211's 8.21.\",\n    \"The completed comparison ab-test_241 evaluated ad_211 (general guide) and ad_210 (FinServ guide), showing ad_210 achieved a lower cost per outcome (6.07 vs 8.21) while both met the secondary failure rate limit of <=8.0%.\"\n  ],\n  \"rationale\": \"Ad_210 is funded for $140 in scope_1186 because it achieved a better cost per outcome (6.07) than ad_211 (8.21) while satisfying the secondary failure rate limit. Ad_211 was rejected due to its higher cost per outcome. The proposed A/B test will evaluate creative variations under fixed conditions.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7338,
+  "output_tokens": 1287,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_164",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_400",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_401",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_400"
+    ],
+    [
+     "ad_05",
+     "scope_400"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_400"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6044,
+   "output_tokens": 517,
+   "reading": "IKEA has $120 left for eligible New York City anchoring kit requests. The default plan funds ad_01 in scope_400 based on confirmed outcomes by the cutoff.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_400"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:55",
+ "packet_chars": 14426,
+ "llm_raw": "{\n  \"reading\": \"IKEA has $120 left for eligible New York City anchoring kit requests. The default plan funds ad_01 in scope_400 based on confirmed outcomes by the cutoff.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_164\",\n      \"detail\": \"Request budget of $120 for New York City anchoring kit requests with success event confirmed_eligible_kit_request.\"\n    },\n    {\n      \"source_id\": \"scope_400\",\n      \"detail\": \"Eligible scope in New York City with scope cap $120.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1881\",\n      \"detail\": \"Signed seven-day reconciliation reporting 17 outcomes for ad_05 on 2026-01-26.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5212\",\n      \"detail\": \"Operational dashboard export reporting 27 outcomes for ad_01 on 2026-01-29.\"\n    },\n    {\n      \"source_id\": \"secondary-report_992\",\n      \"detail\": \"Secondary rejection rate for ad_01 at 9.3% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_993\",\n      \"detail\": \"Secondary rejection rate for ad_05 at 9.62% (meets <=12%).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_01 should get the money.\",\n    \"The plan is supported by outcome-report_5212 reporting 27 confirmed requests and secondary-report_992 confirming a 9.3% rejection rate.\"\n  ],\n  \"rationale\": \"Ad_01 in scope_400 is funded with the remaining $120 budget because it has the lowest cost per outcome among eligible ads with confirmed metrics meeting the secondary limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6044,
+  "output_tokens": 517,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

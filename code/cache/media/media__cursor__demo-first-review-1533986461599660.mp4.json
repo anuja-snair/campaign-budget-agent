@@ -1,0 +1,52 @@
+{
+ "summary": "A man is sitting at a desk with a laptop in a room with a chalkboard and framed pictures on the wall, talking directly to the camera. The video ends with the Cursor logo.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:03",
+   "visual": "A man sitting at a wooden desk behind a closed laptop, talking to the camera.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:03",
+   "end": "00:22",
+   "visual": "A closer shot of the man talking and gesturing.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:22",
+   "end": "00:26",
+   "visual": "Animation of the Cursor logo on a white background.",
+   "on_screen_text": "CURSOR"
+  }
+ ],
+ "product_first_visible": null,
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "presenter or reviewer",
+   "action": "sitting at a desk, talking, and gesturing"
+  }
+ ],
+ "objects": [
+  {
+   "count": "one laptop",
+   "count_num": 1,
+   "description": "dark laptop closed on the desk"
+  }
+ ],
+ "setting": "An indoor office or room with a chalkboard covered in diagrams, framed pictures on a white wall, and a plant.",
+ "text_in_creative": "CURSOR",
+ "cta_on_screen": null,
+ "notable_details": "Forward-facing framing, creator-style talking head video ending with a brand logo.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 28933,
+  "output_tokens": 420,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/cursor/demo-first-review-1533986461599660.mp4",
+ "kind": "video",
+ "duration_s": 26.37
+}

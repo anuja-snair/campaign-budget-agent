@@ -1,0 +1,23 @@
+{
+ "summary": "This static ad promotes a guide by Postman titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'. It features a clean gradient background with promotional text and an orange CTA button.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one guide book graphic"
+ ],
+ "setting": "Plain gradient background transitioning from white to orange.",
+ "text_in_creative": "POSTMAN, A faster way to tame API sprawl., Platform engineering tips for a growing API footprint., Read the guide, Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+ "cta_on_screen": "Read the guide",
+ "notable_details": "Postman logo in the top left and on the guide cover; orange and white color scheme; clean B2B software marketing design.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1511,
+  "output_tokens": 211,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+ "kind": "image",
+ "duration_s": null
+}

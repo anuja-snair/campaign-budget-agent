@@ -1,0 +1,123 @@
+{
+ "case_id": "case_569",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1444",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 125
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7894,
+   "output_tokens": 616,
+   "reading": "The request asks to maximize net contribution for a $125 budget block by comparing the net value of ad_50 and ad_51, which requires applying the provided signed contribution values to the existing outcome rates.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_50": 18,
+    "ad_51": 25
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1444"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_50": 18.0,
+    "ad_51": 25.0
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 21507,
+ "llm_raw": "{\n  \"reading\": \"The request asks to maximize net contribution for a $125 budget block by comparing the net value of ad_50 and ad_51, which requires applying the provided signed contribution values to the existing outcome rates.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_50\": 18,\n    \"ad_51\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_569\",\n      \"detail\": \"Request for $125 budget allocation and signed contribution values of $18 for ad_50 and $25 for ad_51.\"\n    },\n    {\n      \"source_id\": \"scope_1444\",\n      \"detail\": \"Scope cap is $125; both ad_50 and ad_51 are eligible.\"\n    },\n    {\n      \"source_id\": \"delivery_2454\",\n      \"detail\": \"ad_50 performance: 28.23 outcomes per $100; secondary rate 4.29% (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"delivery_2455\",\n      \"detail\": \"ad_51 performance: 22.58 outcomes per $100; secondary rate 4.84% (meets <=8%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1444\",\n      \"net_value_per_100_usd\": 508.14\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1444\",\n      \"net_value_per_100_usd\": 564.50\n    }\n  ],\n  \"answers\": [\n    \"The Calico Critters Country Home playset (ad_51) should lead the campaign as it generates a higher net contribution per dollar.\"\n  ],\n  \"rationale\": \"ad_51 is selected because it yields a higher net contribution per $100 of media spend ($564.50) compared to ad_50 ($508.14). Both ads meet the secondary delivery limit of 8%. The full $125 budget block is allocated to ad_51 within scope_1444 to maximize the campaign's net value.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to maximize net contribution for a $125 budget block, using specific signed contribution values per unit ($18 for ad_50, $25 for ad_51) to rank the ads.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_50\": 18,\n    \"ad_51\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_569\",\n      \"detail\": \"Request specifies $125 budget, success_event 'retained_eligible_playset_order', and secondary_metric 'late_gift_delivery_rate' <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1444\",\n      \"detail\": \"Scope cap is $125; ad_50 and ad_51 are eligible.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5144\",\n      \"detail\": \"ad_50 outcome count: 260.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5146\",\n      \"detail\": \"ad_51 outcome count: 208.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2465\",\n      \"detail\": \"ad_50 secondary rate: 4.29% (meets <= 8%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2466\",\n      \"detail\": \"ad_51 secondary rate: 4.84% (meets <= 8%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1444\",\n      \"net_contribution_usd\": 4680\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1444\",\n      \"net_contribution_usd\": 5200\n    }\n  ],\n  \"answers\": [\n    \"The ad_51 product should lead because it generates a higher net contribution per unit ($25 vs $18).\",\n    \"Allocating the $125 block to ad_51 maximizes the total net contribution.\"\n  ],\n  \"rationale\": \"Both ads meet the secondary delivery limit. Ad_51 is selected because its signed contribution of $25 per unit outperforms ad_50's $18 per unit. With 208 outcomes for ad_51, the total potential contribution is higher than ad_50's 260 outcomes at the lower rate. The entire $125 budget is allocated to ad_51.\"\n}",
+ "seconds": 22.33,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 15957,
+  "output_tokens": 1306,
+  "thinking_tokens": 1234,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

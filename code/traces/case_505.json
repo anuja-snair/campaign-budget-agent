@@ -1,0 +1,161 @@
+{
+ "case_id": "case_505",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-15",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_975",
+     "eligible": 1,
+     "cap": 75.0
+    },
+    {
+     "scope_id": "scope_976",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_118",
+     "scope_975"
+    ],
+    [
+     "ad_117",
+     "scope_975"
+    ],
+    [
+     "ad_118",
+     "scope_976"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_397",
+    "ad-limit_396"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_975"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_976"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13481,
+   "output_tokens": 646,
+   "reading": "The request asks to prioritize the creative with the best performance for retained orders. Ad_117 is the most efficient performer in scope_975, while ad_118 is the only eligible option in scope_976.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_975"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_976"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 36660,
+ "llm_raw": "{\n  \"reading\": \"The request asks to prioritize the creative with the best performance for retained orders. Ad_117 is the most efficient performer in scope_975, while ad_118 is the only eligible option in scope_976.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_505\", \"detail\": \"Request for retained Soundgear Clips orders with secondary return rate <= 10%.\"},\n    {\"source_id\": \"delivery_1801\", \"detail\": \"ad_117 in scope_975: 162 outcomes, $3.62 cost per outcome, 7.59% return rate.\"},\n    {\"source_id\": \"delivery_1800\", \"detail\": \"ad_118 in scope_975: 108 outcomes, $5.44 cost per outcome, 6.67% return rate.\"},\n    {\"source_id\": \"delivery_1802\", \"detail\": \"ad_118 in scope_976: 81 outcomes, $7.70 cost per outcome, 7.28% return rate.\"},\n    {\"source_id\": \"scope_975\", \"detail\": \"Scope cap of $75 shared by all ads.\"},\n    {\"source_id\": \"scope_976\", \"detail\": \"Scope cap of $35 shared by all ads.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_975\", \"cost_per_retained_order_usd\": 3.62},\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_975\", \"cost_per_retained_order_usd\": 5.44},\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_976\", \"cost_per_retained_order_usd\": 7.70}\n  ],\n  \"answers\": [\n    \"Fund ad_117 in scope_975 with $75 and ad_118 in scope_976 with $35.\"\n  ],\n  \"rationale\": \"Ad_117 is the most efficient performer in scope_975 and is prioritized up to the scope cap. Ad_118 is funded in scope_976 as it is the only eligible ad for that market. Ad_118 cannot be funded in scope_975 because the scope cap is fully utilized by ad_117.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13481,
+  "output_tokens": 646,
+  "thinking_tokens": 1366,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

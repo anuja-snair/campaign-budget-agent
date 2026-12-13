@@ -1,0 +1,135 @@
+{
+ "case_id": "case_155",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-19",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_398",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_399",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_398"
+    ],
+    [
+     "ad_124",
+     "scope_398"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_398"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5821,
+   "output_tokens": 746,
+   "reading": "The client asks why placed orders differ from final fulfilled/retained results due to returns and timing. We fund the top eligible ad (ad_123) in scope_398.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_398"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "outcome-report_1875"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 12939,
+ "llm_raw": "{\n  \"reading\": \"The client asks why placed orders differ from final fulfilled/retained results due to returns and timing. We fund the top eligible ad (ad_123) in scope_398.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_155\", \"detail\": \"Request for $155 budget allocation for net_value objective with success event retained_eligible_coastal_collection_order and secondary limit <= 8% return rate.\"},\n    {\"source_id\": \"scope_398\", \"detail\": \"Eligible scope in US New York with scope cap $155 containing ad_123 and ad_124.\"},\n    {\"source_id\": \"delivery_920\", \"detail\": \"ad_123 delivery on 2026-06-05 with 488 orders placed and outcome-report_1872 reporting 160 retained orders on 2026-06-16.\"},\n    {\"source_id\": \"delivery_921\", \"detail\": \"ad_124 delivery on 2026-06-05 with 190 orders placed and outcome-report_1874 reporting 112 retained orders on 2026-06-16.\"},\n    {\"source_id\": \"secondary-report_989\", \"detail\": \"ad_123 secondary return rate 5.74% (28/488), meeting the <=8% limit.\"},\n    {\"source_id\": \"secondary-report_990\", \"detail\": \"ad_124 secondary return rate 6.32% (12/190), meeting the <=8% limit.\"},\n    {\"source_id\": \"outcome-report_1875\", \"detail\": \"Pending report for ad_123 reporting 80 orders on 2026-06-20 (after cutoff, unusable today).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_398\", \"outcomes_per_100_usd\": 18.67},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_398\", \"outcomes_per_100_usd\": 13.07}\n  ],\n  \"answers\": [\n    \"Placed orders exceed final results because initial orders include subsequent returns and unfulfilled items, tracked separately before final retention is settled.\",\n    \"The next $155 should go to ad_123 in scope_398, yielding the highest outcomes per dollar.\"\n  ],\n  \"rationale\": \"Fund ad_123 in scope_398 with the full $155 budget because it achieves a higher outcome rate (18.67 per $100) than ad_124 while safely meeting the return rate limit. Alternative ad_124 is ranked lower, and pending reports after the cutoff are excluded.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5821,
+  "output_tokens": 746,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

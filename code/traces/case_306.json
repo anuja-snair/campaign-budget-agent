@@ -1,0 +1,138 @@
+{
+ "case_id": "case_306",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-19",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1231",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1232",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1233",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_1232"
+    ],
+    [
+     "ad_64",
+     "scope_1232"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1232"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6022,
+   "output_tokens": 583,
+   "reading": "The request asks whether delivery_2172 gives a usable benchmark for this client and where to spend for eligible attributed first app opens. delivery_2172 has no outcome or secondary report visible, so it is not a usable benchmark.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1232"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 13302,
+ "llm_raw": "{\n  \"reading\": \"The request asks whether delivery_2172 gives a usable benchmark for this client and where to spend for eligible attributed first app opens. delivery_2172 has no outcome or secondary report visible, so it is not a usable benchmark.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_306\", \"detail\": \"Request for case_306 with budget $140 and success event eligible_attributed_first_app_open.\"},\n    {\"source_id\": \"scope_1232\", \"detail\": \"Eligible scope with scope cap $140 containing ad_63 and ad_64.\"},\n    {\"source_id\": \"delivery_2172\", \"detail\": \"Reference extract delivery with spend $1220.52 and no outcome or secondary report visible at cutoff.\"},\n    {\"source_id\": \"outcome-report_4556\", \"detail\": \"Outcome report for ad_63 in scope_1232 showing 266 outcomes.\"},\n    {\"source_id\": \"secondary-report_2209\", \"detail\": \"Secondary report for ad_63 in scope_1232 showing 2.56% rejection rate.\"},\n    {\"source_id\": \"outcome-report_4558\", \"detail\": \"Outcome report for ad_64 in scope_1232 showing 210 outcomes.\"},\n    {\"source_id\": \"secondary-report_2210\", \"detail\": \"Secondary report for ad_64 in scope_1232 showing 2.08% rejection rate.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2172 does not give a usable benchmark because it lacks outcome and secondary reports.\",\n    \"Spend the $140 budget entirely on ad_63 in scope_1232, which achieves a lower cost per outcome of 4.86 compared to ad_64's 6.15.\"\n  ],\n  \"rationale\": \"Fund ad_63 in scope_1232 with the full $140 budget because it has a lower cost per outcome (4.86) than ad_64 (6.15) and meets the secondary limit. delivery_2172 is unusable as a benchmark since it has no outcome or secondary report visible.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6022,
+  "output_tokens": 583,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

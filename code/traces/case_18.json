@@ -1,0 +1,171 @@
+{
+ "case_id": "case_18",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-13",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_12",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_122",
+     "eligible": 1,
+     "cap": 68.0
+    },
+    {
+     "scope_id": "scope_16",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_20",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_80",
+     "scope_12"
+    ],
+    [
+     "ad_79",
+     "scope_12"
+    ],
+    [
+     "ad_76",
+     "scope_12"
+    ],
+    [
+     "ad_79",
+     "scope_122"
+    ],
+    [
+     "ad_75",
+     "scope_122"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 1
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_12"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_122"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 54
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 9031,
+   "output_tokens": 634,
+   "reading": "The request asks to fund media reservations for attended Kangoo E-Tech drives in Greater London and West Midlands using approved reports, translating no-show counts into attendance rates and crediting dealers. The default plan allocates $78 to ad_76 in scope_12 and $68 to ad_75 in scope_122.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_12"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_122"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 54,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:36",
+ "packet_chars": 19927,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund media reservations for attended Kangoo E-Tech drives in Greater London and West Midlands using approved reports, translating no-show counts into attendance rates and crediting dealers. The default plan allocates $78 to ad_76 in scope_12 and $68 to ad_75 in scope_122.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_18\", \"detail\": \"Request for Renault Kangoo E-Tech drives with budget $200.0 and success event attended_eligible_kangoo_e_tech_test_drive.\"},\n    {\"source_id\": \"campaign_17\", \"detail\": \"Campaign brief for Renault specifying objective, target audience, and scope caps.\"},\n    {\"source_id\": \"scope_12\", \"detail\": \"Scope cap of $78 for West Midlands Android feed.\"},\n    {\"source_id\": \"scope_122\", \"detail\": \"Scope cap of $68 for Greater London iOS feed.\"},\n    {\"source_id\": \"delivery_294\", \"detail\": \"ad_76 in scope_12 spent $50, primary outcome cost $3.85, secondary no-show rate 7.14% (1/14).\"},\n    {\"source_id\": \"delivery_286\", \"detail\": \"ad_75 in scope_122 spent $71, primary outcome cost $5.92, secondary no-show rate 7.69% (1/13).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_12\", \"attendance_rate_pct\": 92.86},\n    {\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_122\", \"attendance_rate_pct\": 92.31}\n  ],\n  \"answers\": [\n    \"The attendance rate for ad_76 in West Midlands is 92.86% (no-show rate 7.14%).\",\n    \"The attendance rate for ad_75 in Greater London is 92.31% (no-show rate 7.69%).\"\n  ],\n  \"rationale\": \"Funded ad_76 in scope_12 ($78 cap) and ad_75 in scope_122 ($68 cap) based on confirmed primary costs and secondary no-show rates meeting the <=18% limit. Other ads were rejected due to failing the secondary limit or having pending reports.\"\n}",
+ "seconds": 21.93,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9031,
+  "output_tokens": 634,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

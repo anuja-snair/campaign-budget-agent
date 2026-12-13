@@ -1,0 +1,150 @@
+{
+ "case_id": "case_376",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-23",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1263",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1264",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_205",
+     "scope_1263"
+    ],
+    [
+     "ad_204",
+     "scope_1263"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_844",
+    "ad-limit_843"
+   ],
+   "ignored": [
+    "ad-limit_841",
+    "ad-limit_842",
+    "ad-limit_839",
+    "ad-limit_840"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_376",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_205",
+     "scope": {
+      "scope_id": "scope_1263"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 14874,
+   "output_tokens": 1835,
+   "reading": "The question asks to fund one US Eastern Payment Link placement, compare video viewers with account clearance, separate the A/B test results from single elements, propose a follow-up test, and cite exact timestamps/copy/images. The default plan funds ad_205 for $140 in scope_1263.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_205",
+     "scope": {
+      "scope_id": "scope_1263"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 44048,
+ "llm_raw": "{\n  \"reading\": \"The question asks to fund one US Eastern Payment Link placement, compare video viewers with account clearance, separate the A/B test results from single elements, propose a follow-up test, and cite exact timestamps/copy/images. The default plan funds ad_205 for $140 in scope_1263.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"CTA and visual presentation\",\n      \"proposed_change\": \"Test a vector-animation interface style (like ad_208/ad_108) combined with the 'Sign Up' CTA while keeping the talking-head creator structure fixed.\",\n      \"reference\": \"00:06–00:08\",\n      \"reason\": \"Arm_02 (ad_205) achieved a lower cost per outcome ($7.87 vs $10.65) than ad_204, but the A/B test changed both presentation style and CTA simultaneously.\",\n      \"source_id\": \"ab-test_376\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_376\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"presentation format (vector animation vs split-screen creator UI)\",\n        \"CTA ('Learn More' vs 'Sign Up')\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Arm_01 (ad_204) spent $362.20, achieved 34 outcomes, primary value 10.65, secondary rate 0.0% (0/275), meets limit. Arm_02 (ad_205) spent $362.20, achieved 46 outcomes, primary value 7.87, secondary rate 0.0% (0/220), meets limit. Both arms meet the <=2.0% secondary limit. The test compares whole ads rather than a single isolated element because both the visual format and CTA differ.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"arm_A_vector_cta_signup\",\n        \"arm_B_vector_cta_learn_more\"\n      ],\n      \"varied\": [\n        \"CTA text ('Sign Up' vs 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"audience (scope_1263)\",\n        \"placement (linkedin_feed desktop web)\",\n        \"copy\",\n        \"destination\",\n        \"spend per arm ($70)\",\n        \"delivery dates\"\n      ],\n      \"decision_rule\": \"Switch if primary value (cost per outcome) improves and secondary rate stays <=2.0% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_376\",\n      \"detail\": \"Request parameters: budget $140, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout, secondary_metric live_nic_misrouting_rate <= 2%\"\n    },\n    {\n      \"source_id\": \"scope_1263\",\n      \"detail\": \"Eligible scope in US Eastern with scope_cap=$140\"\n    },\n    {\n      \"source_id\": \"ad-limit_844\",\n      \"detail\": \"Active ad limit for ad_204: max $140\"\n    },\n    {\n      \"source_id\": \"ad-limit_843\",\n      \"detail\": \"Active ad limit for ad_205: max $140\"\n    },\n    {\n      \"source_id\": \"ab-test_376\",\n      \"detail\": \"Completed A/B test comparing arm_01 (ad_204) and arm_02 (ad_205)\"\n    },\n    {\n      \"source_id\": \"delivery_2212\",\n      \"detail\": \"ad_205 delivery: spend $362.2, outcomes 46, primary 7.87, secondary 0.0% (0/220)\"\n    },\n    {\n      \"source_id\": \"delivery_2213\",\n      \"detail\": \"ad_204 delivery: spend $362.2, outcomes 34, primary 10.65, secondary 0.0% (0/275)\"\n    },\n    {\n      \"source_id\": \"video-segment_582\",\n      \"detail\": \"ad_205 segment 21.0s-22.5s: 5150 playbacks retained, cta_clicks=15\"\n    },\n    {\n      \"source_id\": \"video-segment_579\",\n      \"detail\": \"ad_204 segment 20.7s-21.9s: 4292 playbacks retained, cta_clicks=15\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"scope_id\": \"scope_1263\",\n      \"outcomes_per_100_usd\": 12.7\n    },\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"scope_id\": \"scope_1263\",\n      \"outcomes_per_100_usd\": 9.39\n    }\n  ],\n  \"answers\": [\n    {\n      \"sub_question\": \"Compare the video viewers received with current account clearance\",\n      \"answer\": \"Both delivered ads (ad_204 and ad_205) met the secondary misrouting rate limit of 0.0% (0/275 and 0/220 respectively), fully satisfying account clearance requirements.\"\n    },\n    {\n      \"sub_question\": \"Separate A/B result from single element effect\",\n      \"answer\": \"The completed test (ab-test_376) varied both the presentation style (vector vs creator split-screen) and CTA ('Learn More' vs 'Sign Up'), so it compares whole ads rather than isolating a single element.\"\n    },\n    {\n      \"sub_question\": \"Give a controlled follow-up for approved version and credit first completed checkout\",\n      \"answer\": \"We propose testing CTA text ('Sign Up' vs 'Learn More') while keeping the vector creative and audience fixed, crediting the merchant's first completed test checkout.\"\n    },\n    {\n      \"sub_question\": \"Decide what goes live today with specific timestamp, image detail, or copy\",\n      \"answer\": \"Ad_205 goes live today in scope_1263 funded at $140, utilizing the creator video featuring the interface walkthrough at timestamp 00:06-00:08 and copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'\"\n    }\n  ],\n  \"rationale\": \"Fund ad_205 in scope_1263 for $140 because it achieved a superior primary value ($7.87 cost per outcome vs $10.65 for ad_204) while meeting the secondary limit at 0.0%. Ad_204 was rejected due to higher cost per outcome. The deterministic plan allocation of $140 to ad_205 is maintained.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14874,
+  "output_tokens": 1835,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

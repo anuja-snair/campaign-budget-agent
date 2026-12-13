@@ -1,0 +1,141 @@
+{
+ "case_id": "case_32",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-12",
+   "budget": 40.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_123",
+     "eligible": 1,
+     "cap": 40.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_102",
+     "scope_123"
+    ],
+    [
+     "ad_101",
+     "scope_123"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_32",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_123"
+     },
+     "allocation_usd": 40
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 7692,
+   "output_tokens": 1277,
+   "reading": "The request asks to recover the observed difference in fulfilled pickups between the single-cup and multi-cup/flavor ads from the completed test, decide which ad to fund for the $40 budget, and propose a follow-up test to isolate the single-cup framing claim.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_123"
+     },
+     "allocation_usd": 40
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:09:21",
+ "packet_chars": 18710,
+ "llm_raw": "{\n  \"reading\": \"The request asks to recover the observed difference in fulfilled pickups between the single-cup and multi-cup/flavor ads from the completed test, decide which ad to fund for the $40 budget, and propose a follow-up test to isolate the single-cup framing claim.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Product framing\",\n      \"proposed_change\": \"Create a test variant using ad_102's single-cup visual framing combined with ad_101's matcha flavor, holding everything else fixed.\",\n      \"reference\": \"ad_102 vs ad_101\",\n      \"reason\": \"The finished test compared ads that differed in both cup composition (single vs double/multiple) and featured flavor (Da Hong Pao vs Matcha), confounding the single-cup framing claim.\",\n      \"source_id\": \"ab-test_32\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_32\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Product image cup composition and featured flavor\"],\n      \"held_fixed\": [\"Audience\", \"Placement\", \"Caption\", \"Total arm spend\"],\n      \"finding\": \"Arm 01 (ad_102) achieved 18 qualifying outcomes at $36 spend ($2.00 cost per outcome) with a 2.0% secondary cancellation rate. Arm 02 (ad_101) achieved 12 qualifying outcomes at $36 spend ($3.00 cost per outcome) with a 3.0% secondary cancellation rate. Both arms meet the <=8.0% secondary limit, but the test does not isolate the single-cup framing because flavor also varied.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Single-Cup Matcha\", \"Multi-Cup Matcha\"],\n      \"varied\": [\"Cup composition framing (single cup vs two cups)\"],\n      \"held_fixed\": [\"Audience (scope_123)\", \"Placement (Facebook feed)\", \"Copy\", \"CTA\", \"Offer\", \"$36 spend per arm\"],\n      \"decision_rule\": \"Switch to the single-cup framing if cost per outcome is lower and the secondary cancellation rate remains <=8.0% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_32\", \"detail\": \"Request parameters including $40 budget, success event, and secondary metric limit.\"},\n    {\"source_id\": \"scope_123\", \"detail\": \"Eligible scope with $40 scope cap.\"},\n    {\"source_id\": \"delivery_517\", \"detail\": \"ad_102 delivery with $36 spend, 18 outcomes, and 2.0% secondary rate.\"},\n    {\"source_id\": \"delivery_518\", \"detail\": \"ad_101 delivery with $36 spend, 12 outcomes, and 3.0% secondary rate.\"},\n    {\"source_id\": \"outcome-report_1034\", \"detail\": \"ad_102 outcome report showing 18 fulfilled orders.\"},\n    {\"source_id\": \"outcome-report_1036\", \"detail\": \"ad_101 outcome report showing 12 fulfilled orders.\"},\n    {\"source_id\": \"secondary-report_578\", \"detail\": \"ad_102 secondary cancellation rate of 2.0%.\"},\n    {\"source_id\": \"secondary-report_579\", \"detail\": \"ad_101 secondary cancellation rate of 3.0%.\"},\n    {\"source_id\": \"ab-test_32\", \"detail\": \"Completed A/B comparison details showing confounded variables between arms.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_123\", \"cost_per_outcome_usd\": 2.00},\n    {\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_123\", \"cost_per_outcome_usd\": 3.00}\n  ],\n  \"answers\": [\n    \"The observed difference in fulfilled pickups is 6 more orders for ad_102 (18 orders at $2.00 each) compared to ad_101 (12 orders at $3.00 each) at equal $36 spend.\",\n    \"Fund ad_102 for the existing $40 budget as it delivers a lower cost per outcome ($2.00 vs $3.00) while meeting the cancellation rate limit (2.0% <= 8%).\",\n    \"Isolate the framing claim by running a follow-up test comparing single-cup versus multi-cup visuals while keeping the featured flavor and all other variables fixed.\"\n  ],\n  \"rationale\": \"Fund ad_102 in scope_123 with the $40 budget because it achieved a lower cost per outcome ($2.00) than ad_101 ($3.00) while safely meeting the secondary cancellation limit at 2.0%. Ad_101 is rejected due to higher cost per outcome. The completed test confounds cup composition with flavor, so a controlled follow-up test is specified to isolate the framing claim.\"\n}",
+ "seconds": 23.67,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7692,
+  "output_tokens": 1277,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "case_id": "case_438",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-10",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_179",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_180",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_179"
+    ],
+    [
+     "ad_163",
+     "scope_179"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_438",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_163",
+     "scope": {
+      "scope_id": "scope_179"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4717,
+   "output_tokens": 1081,
+   "reading": "The account team is asking to attribute performance gains to a specific creative edit and identify where to repeat it. The primary driver of success is ad_163, which outperformed ad_58 in the US Eastern scope.",
+   "exclusions": [
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_180",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_180"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_163",
+     "scope": {
+      "scope_id": "scope_179"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_61",
+     "scope_180"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:30",
+ "packet_chars": 8428,
+ "llm_raw": "{\n  \"reading\": \"The account team is asking to attribute performance gains to a specific creative edit and identify where to repeat it. The primary driver of success is ad_163, which outperformed ad_58 in the US Eastern scope.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_61\",\n      \"scope_id\": \"scope_180\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_180\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"element\": \"Copy and CTA\",\n      \"proposed_change\": \"Retain the opening line 'Open the preview and check both publishing destinations.' and the 'Learn More' CTA.\",\n      \"reference\": \"ab-test_438/arm_02\",\n      \"reason\": \"This combination significantly improved outcomes (156 vs 72) and lowered cost per outcome (3.83 vs 8.3) compared to the control.\",\n      \"source_id\": \"ab-test_438\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_438\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Spend\"\n      ],\n      \"finding\": \"Arm 02 (ad_163) achieved 156 outcomes at a cost of 3.83 per outcome with a 10.81% failure rate, while Arm 01 (ad_58) achieved 72 outcomes at 8.3 per outcome with an 11.24% failure rate. Both arms met the secondary limit of <=12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_438\",\n      \"detail\": \"Request budget of $135, success event 'first_confirmed_two_channel_cross_post', and secondary limit of 12%.\"\n    },\n    {\n      \"source_id\": \"scope_179\",\n      \"detail\": \"Scope cap is $135; ad_163 and ad_58 are eligible.\"\n    },\n    {\n      \"source_id\": \"ab-test_438\",\n      \"detail\": \"Comparison shows ad_163 (arm_02) outperformed ad_58 (arm_01) in outcomes (156 vs 72) and cost efficiency (3.83 vs 8.3).\"\n    },\n    {\n      \"source_id\": \"delivery_603\",\n      \"detail\": \"ad_163 confirmed primary value 3.83 and secondary rate 10.81%.\"\n    },\n    {\n      \"source_id\": \"delivery_602\",\n      \"detail\": \"ad_58 confirmed primary value 8.3 and secondary rate 11.24%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope_id\": \"scope_179\",\n      \"outcomes_per_100_usd\": 26.09\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_179\",\n      \"outcomes_per_100_usd\": 12.04\n    }\n  ],\n  \"answers\": [\n    \"The improvement is attributed to the combination of the instructional opening line and the 'Learn More' CTA, which more than doubled the outcomes compared to the control.\",\n    \"We can repeat this creative strategy in any eligible US Eastern market where the audience is small marketing teams writing their first cross-post.\"\n  ],\n  \"rationale\": \"ad_163 is the clear winner, delivering 156 outcomes at a cost of 3.83 each, compared to ad_58's 72 outcomes at 8.3 each. Both ads met the secondary failure rate limit of 12%. We are allocating the full $135 budget to ad_163 in scope_179 to maximize outcomes.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4717,
+  "output_tokens": 1081,
+  "thinking_tokens": 123,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

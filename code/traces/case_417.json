@@ -1,0 +1,144 @@
+{
+ "case_id": "case_417",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-22",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_540",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_541",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_540"
+    ],
+    [
+     "ad_25",
+     "scope_540"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_540"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5722,
+   "output_tokens": 667,
+   "reading": "The request asks to allocate $140 to the best-performing ad in the eligible US scope (scope_540) based on cost per confirmed download, while respecting the 8% failed delivery rate cap.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_541",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_541"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_540"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_541"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 13840,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $140 to the best-performing ad in the eligible US scope (scope_540) based on cost per confirmed download, while respecting the 8% failed delivery rate cap.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_541\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_541\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_417\",\n      \"detail\": \"Request for $140 budget, success_event=unique_confirmed_intended_guide_download, secondary_metric=failed_guide_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_540\",\n      \"detail\": \"Scope 540 is eligible; ad_24 (primary=4.0, secondary=8.0%) and ad_25 (primary=5.25, secondary=6.0%) both qualify.\"\n    },\n    {\n      \"source_id\": \"delivery_1136\",\n      \"detail\": \"ad_24 performance: 84 outcomes, 8.0% failed delivery rate (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"delivery_1137\",\n      \"detail\": \"ad_25 performance: 64 outcomes, 6.0% failed delivery rate (meets <=8%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_540\",\n      \"cost_per_outcome_usd\": 4.0\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope_id\": \"scope_540\",\n      \"cost_per_outcome_usd\": 5.25\n    }\n  ],\n  \"answers\": [\n    \"Ad_24 earns the next $140 because it has a lower cost per confirmed download ($4.00) compared to ad_25 ($5.25) while meeting the 8% failed delivery rate cap.\"\n  ],\n  \"rationale\": \"Ad_24 is the most efficient performer in the eligible US scope (scope_540) with a cost per outcome of $4.00, which is lower than ad_25's $5.25. Both ads meet the secondary metric requirement of a failed delivery rate <= 8%. Therefore, the entire $140 budget is allocated to ad_24.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5722,
+  "output_tokens": 667,
+  "thinking_tokens": 134,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_413",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-09",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1283",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1284",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1285",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_127",
+     "scope_1284"
+    ],
+    [
+     "ad_128",
+     "scope_1284"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1284"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7974,
+   "output_tokens": 671,
+   "reading": "The past campaign report delivery_2244 is unusable as a benchmark because it lacks both outcome and secondary metric reports. The plan prioritizes the most efficient eligible ad in the Northeast market.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1284"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:02",
+ "packet_chars": 19223,
+ "llm_raw": "{\n  \"reading\": \"The past campaign report delivery_2244 is unusable as a benchmark because it lacks both outcome and secondary metric reports. The plan prioritizes the most efficient eligible ad in the Northeast market.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_413\", \"detail\": \"Request for retained orders with featured Creme Bar, secondary limit <= 10%.\"},\n    {\"source_id\": \"delivery_2244\", \"detail\": \"Report for ad_127 in scope_1283; lacks outcome and secondary metric data, rendering it unusable as a benchmark.\"},\n    {\"source_id\": \"scope_1284\", \"detail\": \"Eligible scope with $160 cap; contains ad_127 and ad_128.\"},\n    {\"source_id\": \"outcome-report_4709\", \"detail\": \"ad_127 in scope_1284 outcome count: 198.\"},\n    {\"source_id\": \"secondary-report_2269\", \"detail\": \"ad_127 in scope_1284 secondary rate: 8.11% (meets <= 10%).\"},\n    {\"source_id\": \"outcome-report_4711\", \"detail\": \"ad_128 in scope_1284 outcome count: 162.\"},\n    {\"source_id\": \"secondary-report_2270\", \"detail\": \"ad_128 in scope_1284 secondary rate: 7.81% (meets <= 10%).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1284\", \"cost_per_outcome_usd\": 4.66},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1284\", \"cost_per_outcome_usd\": 5.70}\n  ],\n  \"answers\": [\n    \"The report delivery_2244 is not a usable benchmark because it contains no outcome or secondary metric data.\",\n    \"Spend the entire $160 budget on ad_127 in scope_1284, which is the most efficient eligible option at $4.66 per outcome.\"\n  ],\n  \"rationale\": \"delivery_2244 is excluded from benchmarking due to missing performance data. Within scope_1284, ad_127 is the most efficient performer ($4.66 cost per outcome) compared to ad_128 ($5.70). Both ads meet the secondary metric limit of 10%. The full budget is allocated to ad_127 to maximize outcomes.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7974,
+  "output_tokens": 671,
+  "thinking_tokens": 1417,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

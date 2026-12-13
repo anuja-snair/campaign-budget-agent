@@ -1,0 +1,180 @@
+{
+ "case_id": "case_598",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-13",
+   "budget": 207.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_303",
+     "eligible": 1,
+     "cap": 106.0
+    },
+    {
+     "scope_id": "scope_304",
+     "eligible": 1,
+     "cap": 82.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_303"
+    ],
+    [
+     "ad_34",
+     "scope_304"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_34"
+   ],
+   "ignored": [
+    "ad-limit_33",
+    "ad-limit_35"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_303"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_304"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12204,
+   "output_tokens": 908,
+   "reading": "The request requires funding rollout placements in Mumbai and Delhi NCR while assessing a compatibility-focused A/B test in Mumbai. The primary constraint is the 10% return rate limit, which disqualifies ad_34 in Mumbai.",
+   "exclusions": [
+    {
+     "ad_id": "ad_34",
+     "scope_id": "scope_303",
+     "reason": "Secondary metric (12.73%) exceeds the 10% limit.",
+     "source_id": "secondary-report_845"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_303"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_304"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_34",
+     "scope_303"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_34"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:31:39",
+ "packet_chars": 34187,
+ "llm_raw": "{\n  \"reading\": \"The request requires funding rollout placements in Mumbai and Delhi NCR while assessing a compatibility-focused A/B test in Mumbai. The primary constraint is the 10% return rate limit, which disqualifies ad_34 in Mumbai.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_34\",\n      \"scope_id\": \"scope_303\",\n      \"reason\": \"Secondary metric (12.73%) exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_845\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Use the explicit compatibility-first headline: 'Check your iPhone model before choosing a Stack Leatherette color.'\",\n      \"reference\": \"ad_153 copy\",\n      \"reason\": \"Tests whether leading with compatibility reduces returns by ensuring better customer alignment.\",\n      \"source_id\": \"ad_153\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_153\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to ad_153 if cost per retained eligible case order improves and return rate remains <= 10% after both arms settle.\",\n      \"estimated_cost_usd\": 56,\n      \"available_for_test_usd\": 65,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_598\",\n      \"detail\": \"Request for rollout in Mumbai and Delhi NCR with 10% return rate limit.\"\n    },\n    {\n      \"source_id\": \"delivery_774\",\n      \"detail\": \"ad_33 in scope_303: $100 spend, 20 outcomes, 6.38% return rate (meets limit).\"\n    },\n    {\n      \"source_id\": \"delivery_776\",\n      \"detail\": \"ad_34 in scope_303: 12.73% return rate (fails limit).\"\n    },\n    {\n      \"source_id\": \"delivery_775\",\n      \"detail\": \"ad_34 in scope_304: $100 spend, 14 outcomes, 6.82% return rate (meets limit).\"\n    },\n    {\n      \"source_id\": \"ad_limit_34\",\n      \"detail\": \"ad_33 in scope_303 capped at $60.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Funded ad_33 in Mumbai ($60) and ad_34 in Delhi NCR ($82).\",\n    \"The proposed test compares ad_33 (control) against ad_153 (compatibility-focused) in Mumbai.\",\n    \"The $56 test cost is fully supported by the $65 remaining budget.\"\n  ],\n  \"rationale\": \"Ad_33 and ad_34 are funded in their respective scopes as they meet the 10% return rate limit. Ad_34 is excluded from Mumbai due to a 12.73% return rate. The compatibility test is feasible within the $65 unallocated budget, leaving $9 for future adjustments.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12204,
+  "output_tokens": 908,
+  "thinking_tokens": 1410,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

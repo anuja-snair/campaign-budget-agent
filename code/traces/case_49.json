@@ -1,0 +1,143 @@
+{
+ "case_id": "case_49",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_666",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_667",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_668",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_669",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_666"
+    ],
+    [
+     "ad_71",
+     "scope_668"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_666"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6069,
+   "output_tokens": 685,
+   "reading": "The request asks where the next spend of $150 should be backed for receipt-verified eligible in-store purchases under campaign_16, considering eligible scopes and the secondary invalid campaign code rate limit of <=10%.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_666"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 12897,
+ "llm_raw": "{\n  \"reading\": \"The request asks where the next spend of $150 should be backed for receipt-verified eligible in-store purchases under campaign_16, considering eligible scopes and the secondary invalid campaign code rate limit of <=10%.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_49\", \"detail\": \"Request for budget $150, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10%\"},\n    {\"source_id\": \"scope_666\", \"detail\": \"Eligible scope in Parbhani with ad_72, primary cost 5.98, secondary 7.59% meeting <=10%, cap $150\"},\n    {\"source_id\": \"scope_668\", \"detail\": \"Eligible scope in Nashik with ad_71, primary cost 8.70, secondary 6.76% meeting <=10%, cap $150\"},\n    {\"source_id\": \"delivery_1335\", \"detail\": \"ad_72 delivery on scope_666 with spend $382.88, outcome-report_2811=64, secondary-report_1404=24/316=7.59%\"},\n    {\"source_id\": \"delivery_1337\", \"detail\": \"ad_71 delivery on scope_668 with spend $382.88, outcome-report_2815=44, secondary-report_1406=20/296=6.76%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_666\", \"outcomes_per_100_usd\": 16.72},\n    {\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_668\", \"outcomes_per_100_usd\": 11.49}\n  ],\n  \"answers\": [\n    \"The next spend should be backed in scope_666 (Parbhani) with ad_72, which achieves the most efficient qualified delivery at a cost of 5.98 per verified in-store purchase.\"\n  ],\n  \"rationale\": \"Scope_666 (Parbhani, ad_72) is funded because it is eligible, meets the secondary invalid campaign code rate limit of 7.59% (<=10%), and offers the lowest cost per outcome at 5.98 compared to scope_668 at 8.70. Scope_667 and scope_669 are ineligible. The $150 budget is fully allocated to scope_666.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6069,
+  "output_tokens": 685,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "summary": "This static ad creative promotes a Garmin Fenix smartwatch offer featuring a discount of $250. The smartwatch is presented over a bright yellow gift tag against a festive blue background with holiday ornaments.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "Garmin Fenix smartwatch with black silicone strap",
+  "yellow price/gift tag shape",
+  "two yellow paper honeycomb holiday ornaments"
+ ],
+ "setting": "solid royal blue studio background textured with line-art holiday party hats/icons",
+ "text_in_creative": [
+  "Save $250",
+  "100%",
+  "FĒNIX",
+  "10 10",
+  "GARMIN"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Features holiday-themed paper ornaments at the top right, a large yellow price tag graphic behind the watch, and high-contrast 'Save $250' text in the upper left corner. The watch face display is active and clearly legible.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1513,
+  "output_tokens": 261,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+ "kind": "image",
+ "duration_s": null
+}

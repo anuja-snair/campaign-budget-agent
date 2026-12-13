@@ -1,0 +1,129 @@
+{
+ "case_id": "case_637",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_328",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_328"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_70"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_328"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 30
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 6668,
+   "output_tokens": 678,
+   "reading": "Finance requests full booking of the Northeast Copilot rollout up to the signed cap before any copy experiments, comparing mature workflow results while protecting the verification limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_328"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 30,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:09:59",
+ "packet_chars": 16541,
+ "llm_raw": "{\n  \"reading\": \"Finance requests full booking of the Northeast Copilot rollout up to the signed cap before any copy experiments, comparing mature workflow results while protecting the verification limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_637\", \"detail\": \"Request for case_637 with budget $150, success event first_verified_assigned_workflow_after_install, secondary metric workflow_verification_failure_rate <= 6.0%.\"},\n    {\"source_id\": \"scope_328\", \"detail\": \"Scope 328 is eligible with scope cap $150.\"},\n    {\"source_id\": \"ad-limit_70\", \"detail\": \"Active ad limit for ad_139 sets max $120 based on signed Northeast rollout clearance.\"},\n    {\"source_id\": \"delivery_812\", \"detail\": \"ad_139 delivery on 2026-11-13 with spend $80, outcomes 19, and secondary rate 5.0% (1/20), meeting <=6.0%.\"},\n    {\"source_id\": \"delivery_813\", \"detail\": \"ad_142 delivery on 2026-11-13 with spend $80, outcomes 22, and secondary rate 8.33% (2/24), failing the <=6.0% verification limit.\"},\n    {\"source_id\": \"outcome-report_1624\", \"detail\": \"Confirmed 19 first assigned workflows completed after new install for ad_139.\"},\n    {\"source_id\": \"secondary-report_881\", \"detail\": \"Confirmed verification failure rate for ad_139 is 5.0% (1/20).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 139 is fully booked up to its $120 cap in scope 328.\",\n    \"Ad 142 is excluded due to failing the verification failure rate limit of 8.33% against the 6.0% threshold.\",\n    \"The unallocated budget is $30, which leaves a $20 shortfall against the $50 minimum required for a two-arm test at $25 per arm.\"\n  ],\n  \"rationale\": \"Fund ad_139 in scope_328 up to its $120 ad limit because its primary result is confirmed and its secondary verification failure rate of 5.0% meets the 6.0% limit. Ad_142 is rejected for exceeding the secondary failure rate limit (8.33%). The remaining $30 unallocated budget is insufficient to cover the $50 minimum required for a two-arm test at $25 per arm, resulting in a $20 shortfall.\"\n}",
+ "seconds": 21.5,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6668,
+  "output_tokens": 678,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

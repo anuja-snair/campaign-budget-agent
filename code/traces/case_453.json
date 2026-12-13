@@ -1,0 +1,150 @@
+{
+ "case_id": "case_453",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-18",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_558",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_559",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_98",
+     "scope_558"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_558"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4820,
+   "output_tokens": 701,
+   "reading": "The request asks to allocate $130 to the best-performing creative for fulfilled first app orders while maintaining a 10% uninstall rate cap. Only one ad, ad_98, qualifies in an eligible scope.",
+   "exclusions": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_558",
+     "reason": "Secondary metric (11.0%) exceeds the 10% limit.",
+     "source_id": "secondary-report_1232"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_559",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_559"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_558"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_559",
+    [
+     "ad_97",
+     "scope_558"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:26:30",
+ "packet_chars": 9589,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $130 to the best-performing creative for fulfilled first app orders while maintaining a 10% uninstall rate cap. Only one ad, ad_98, qualifies in an eligible scope.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_97\",\n      \"scope_id\": \"scope_558\",\n      \"reason\": \"Secondary metric (11.0%) exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_1232\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_559\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_559\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_453\",\n      \"detail\": \"Request for $130 budget allocation with success event 'fulfilled_first_app_order_from_new_install' and secondary limit <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_558\",\n      \"detail\": \"Scope 558 is eligible; ad_98 meets secondary limit (8.0% <= 10%), while ad_97 fails (11.0% > 10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1232\",\n      \"detail\": \"ad_97 secondary metric reported as 11.0% (66/600), failing the 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1233\",\n      \"detail\": \"ad_98 secondary metric reported as 8.0% (46/575), meeting the 10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2433\",\n      \"detail\": \"ad_98 primary outcome count is 128.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_558\",\n      \"cushion_to_limit_pp\": 2.0\n    }\n  ],\n  \"answers\": [\n    \"Ad_98 is the only eligible creative that meets the 10% uninstall rate cap, earning the full $130 allocation.\"\n  ],\n  \"rationale\": \"Ad_98 is the only ad in an eligible scope that satisfies the secondary metric limit of 10%. Ad_97 was excluded because its 11% uninstall rate exceeds the limit. Consequently, the entire $130 budget is allocated to ad_98 in scope_558.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4820,
+  "output_tokens": 701,
+  "thinking_tokens": 106,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

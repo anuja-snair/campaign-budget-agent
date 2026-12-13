@@ -1,0 +1,168 @@
+{
+ "case_id": "case_517",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-17",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1327",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1328",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1329",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_1328"
+    ],
+    [
+     "ad_34",
+     "scope_1328"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1328"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12225,
+   "output_tokens": 803,
+   "reading": "The request asks for a benchmark from a past campaign and an allocation plan for the current budget. The past campaign (delivery_2304) is not a valid benchmark because it lacks reported outcomes and secondary metrics, and the current campaign's eligible scope is limited to Mumbai (scope_1328).",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1327",
+     "reason": "Scope is not eligible for this campaign.",
+     "source_id": "scope_1327"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1329",
+     "reason": "Scope is not eligible for this campaign.",
+     "source_id": "scope_1329"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1328"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1327",
+    "scope_1329"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:31",
+ "packet_chars": 34022,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from a past campaign and an allocation plan for the current budget. The past campaign (delivery_2304) is not a valid benchmark because it lacks reported outcomes and secondary metrics, and the current campaign's eligible scope is limited to Mumbai (scope_1328).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1327\",\n      \"reason\": \"Scope is not eligible for this campaign.\",\n      \"source_id\": \"scope_1327\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1329\",\n      \"reason\": \"Scope is not eligible for this campaign.\",\n      \"source_id\": \"scope_1329\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_517\",\n      \"detail\": \"Request defines success as retained eligible stack case orders with a return rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1328\",\n      \"detail\": \"Only scope_1328 is eligible (eligible=True) with a $150 cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2301\",\n      \"detail\": \"ad_33 in scope_1328 has a confirmed primary cost of 3.66 and secondary return rate of 6.06%.\"\n    },\n    {\n      \"source_id\": \"delivery_2302\",\n      \"detail\": \"ad_34 in scope_1328 has a confirmed primary cost of 4.57 and secondary return rate of 6.82%.\"\n    },\n    {\n      \"source_id\": \"delivery_2304\",\n      \"detail\": \"delivery_2304 (ad_33) has no outcome or secondary report visible at cutoff, making it unusable as a benchmark.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope_id\": \"scope_1328\",\n      \"cost_per_outcome_usd\": 3.66\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope_id\": \"scope_1328\",\n      \"cost_per_outcome_usd\": 4.57\n    }\n  ],\n  \"answers\": [\n    \"The past campaign report (delivery_2304) is not a usable benchmark because it lacks outcome and secondary metric data.\",\n    \"You should spend the entire $150 budget on ad_33 in scope_1328, as it has the lowest cost per outcome ($3.66) and meets the return rate limit.\"\n  ],\n  \"rationale\": \"Only scope_1328 is eligible for this campaign. Within this scope, ad_33 is the most efficient performer with a cost per outcome of $3.66 compared to $4.57 for ad_34. Both ads meet the secondary return rate limit of 10%. The budget is fully allocated to the top-performing ad_33.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12225,
+  "output_tokens": 803,
+  "thinking_tokens": 117,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

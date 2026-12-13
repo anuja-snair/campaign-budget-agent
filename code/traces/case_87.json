@@ -1,0 +1,128 @@
+{
+ "case_id": "case_87",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-02",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_360",
+     "eligible": 1,
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_12",
+     "scope_360"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_77"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_360"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10644,
+   "output_tokens": 590,
+   "reading": "The user asks if the remaining $130 can be committed today. The deterministic engine allocates $65 to ad_12 in scope_360, leaving $65 unallocated because ad_13 has a pending primary outcome report.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_360"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:52",
+ "packet_chars": 27991,
+ "llm_raw": "{\n  \"reading\": \"The user asks if the remaining $130 can be committed today. The deterministic engine allocates $65 to ad_12 in scope_360, leaving $65 unallocated because ad_13 has a pending primary outcome report.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_87\",\n      \"detail\": \"Request for committing the last $130 with success event first_fulfilled_attributed_app_order and secondary metric seven_day_uninstall_rate <= 10% as of 2026-06-02.\"\n    },\n    {\n      \"source_id\": \"scope_360\",\n      \"detail\": \"Scope cap of $130 with active ad limit of $65 for ad_12.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1737\",\n      \"detail\": \"Ad_12 achieved 13 outcomes (reported 2026-05-26).\"\n    },\n    {\n      \"source_id\": \"secondary-report_931\",\n      \"detail\": \"Ad_12 secondary metric seven_day_uninstall_rate is 7.84% (8/102), meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1738\",\n      \"detail\": \"Ad_13 outcome report is PENDING (reported 2026-05-30, settles 2026-06-05), making it ineligible for funding today.\"\n    },\n    {\n      \"source_id\": \"secondary-report_930\",\n      \"detail\": \"Ad_13 secondary metric seven_day_uninstall_rate is 7.38% (9/122).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we cannot commit the full $130 today because ad_13 lacks a confirmed primary outcome report by the cutoff date.\"\n  ],\n  \"rationale\": \"We fund ad_12 in scope_360 up to its active limit of $65 because its primary and secondary metrics are confirmed and meet the criteria. Ad_13 cannot be funded today because its outcome report is pending settlement. The remaining $65 stays unallocated.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10644,
+  "output_tokens": 590,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_414",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-23",
+   "budget": 184.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_321",
+     "eligible": 1,
+     "cap": 91.0
+    },
+    {
+     "scope_id": "scope_322",
+     "eligible": 1,
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_92",
+     "scope_321"
+    ],
+    [
+     "ad_93",
+     "scope_322"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_61"
+   ],
+   "ignored": [
+    "ad-limit_60",
+    "ad-limit_62"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_321"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_322"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 41
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5632,
+   "output_tokens": 951,
+   "reading": "The request asks to fund the rollout of eligible ads in California and New York and to propose a test for early size cues using the remaining budget. The rollout plan is constrained by scope caps and ad-specific limits.",
+   "exclusions": [
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_321",
+     "reason": "Secondary metric (13.11%) exceeds the 10% limit.",
+     "source_id": "delivery_803"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_321"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_322"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 41,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_93",
+     "scope_321"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:02",
+ "packet_chars": 11937,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the rollout of eligible ads in California and New York and to propose a test for early size cues using the remaining budget. The rollout plan is constrained by scope caps and ad-specific limits.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_93\",\n      \"scope_id\": \"scope_321\",\n      \"reason\": \"Secondary metric (13.11%) exceeds the 10% limit.\",\n      \"source_id\": \"delivery_803\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"CTA and Copy\",\n      \"proposed_change\": \"Update CTA to 'Check Sizes' and add copy 'See available sizes before ordering' to the primary text.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"The client requested a test to provide size cues earlier in the user journey to improve retention.\",\n      \"source_id\": \"case_414\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Ad)\",\n        \"Test (Early Size Cue)\"\n      ],\n      \"varied\": [\n        \"CTA and early size cue copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to the test variant if the primary metric (cost per retained order) improves and the secondary metric (return rate) remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_414\",\n      \"detail\": \"Budget is $184. Rollout allocations: $73 for ad_92 in scope_321 and $70 for ad_93 in scope_322. Remaining budget: $41.\"\n    },\n    {\n      \"source_id\": \"delivery_801\",\n      \"detail\": \"ad_92 in scope_321 meets secondary limit (7.55% <= 10%) and is eligible for $73 funding.\"\n    },\n    {\n      \"source_id\": \"delivery_802\",\n      \"detail\": \"ad_93 in scope_322 meets secondary limit (8.16% <= 10%) and is eligible for $70 funding.\"\n    },\n    {\n      \"source_id\": \"delivery_803\",\n      \"detail\": \"ad_93 in scope_321 rejected due to secondary metric 13.11% > 10%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_321\",\n      \"estimated_cost_usd\": 60,\n      \"available_for_test_usd\": 41,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"answers\": [\n    \"The rollout plan funds ad_92 in California ($73) and ad_93 in New York ($70).\",\n    \"The proposed test compares the current ad against a variant with an early size cue, requiring $60 total ($27 per arm + $6 setup fee).\",\n    \"The remaining budget of $41 is insufficient to cover the $60 test cost, resulting in a $19 shortfall.\"\n  ],\n  \"rationale\": \"The rollout plan prioritizes eligible ads that meet the 10% return rate limit. ad_92 qualifies in California, and ad_93 qualifies in New York. The test proposal requires $60, but only $41 remains unallocated after the rollout, meaning the test cannot be funded under the current budget constraints.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11443,
+  "output_tokens": 1979,
+  "thinking_tokens": 236,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

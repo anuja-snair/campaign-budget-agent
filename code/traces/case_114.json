@@ -1,0 +1,130 @@
+{
+ "case_id": "case_114",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-01",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_372",
+     "eligible": 1,
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_372"
+    ],
+    [
+     "ad_82",
+     "scope_372"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_80"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_372"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7751,
+   "output_tokens": 727,
+   "reading": "The request asks whether we can commit the remaining $160 today for fulfilled first grocery orders, respecting the substitution rate limit of <=10%. The deterministic plan allocates the entire $160 to ad_81 in scope_372, which meets all criteria.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_372"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 20854,
+ "llm_raw": "{\n  \"reading\": \"The request asks whether we can commit the remaining $160 today for fulfilled first grocery orders, respecting the substitution rate limit of <=10%. The deterministic plan allocates the entire $160 to ad_81 in scope_372, which meets all criteria.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_114\",\n      \"detail\": \"Requested budget of $160 for success event fulfilled_eligible_first_grocery_order with secondary metric substitution_rate <= 10% as of 2026-07-01.\"\n    },\n    {\n      \"source_id\": \"scope_372\",\n      \"detail\": \"Eligible scope with scope_cap=$160, containing active ad_82 (max $80) and ad_81.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1783\",\n      \"detail\": \"ad_81 delivered 21 confirmed qualifying outcomes reported on 2026-07-01.\"\n    },\n    {\n      \"source_id\": \"secondary-report_949\",\n      \"detail\": \"ad_81 achieved a 7.89% substitution rate (6/76), meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1781\",\n      \"detail\": \"ad_82 delivered 12 confirmed qualifying outcomes reported on 2026-06-24.\"\n    },\n    {\n      \"source_id\": \"secondary-report_950\",\n      \"detail\": \"ad_82 achieved a 7.53% substitution rate (7/93), meeting the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope_id\": \"scope_372\",\n      \"outcomes_per_100_usd\": 18.41\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope_id\": \"scope_372\",\n      \"outcomes_per_100_usd\": 10.52\n    }\n  ],\n  \"answers\": [\n    \"Yes, we can commit the last $160 today to ad_81 in scope_372, as it has 21 confirmed outcomes and meets the substitution rate limit of 7.89%.\"\n  ],\n  \"rationale\": \"Fund ad_81 in scope_372 with the full $160 budget because it delivers the lowest cost per outcome ($5.43) with a confirmed substitution rate of 7.89%, which satisfies the <=10% limit. ad_82 is constrained by its $80 active limit and higher cost per outcome ($9.51).\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7751,
+  "output_tokens": 727,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

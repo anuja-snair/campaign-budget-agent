@@ -1,0 +1,171 @@
+{
+ "case_id": "case_449",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-26",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_206",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_207",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_92",
+     "scope_206"
+    ],
+    [
+     "ad_173",
+     "scope_206"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_449",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_173",
+     "scope": {
+      "scope_id": "scope_206"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6512,
+   "output_tokens": 1065,
+   "reading": "The request asks to select the winning ad for California based on the completed A/B test and to propose a follow-up strategy to further mitigate return risk.",
+   "exclusions": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_206",
+     "reason": "Underperforms ad_173 in cost per outcome ($9.83 vs $5.32) while maintaining a higher return rate.",
+     "source_id": "ab-test_449"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_206",
+     "verdict": "uphold",
+     "evidence": "The client request mandates using the completed comparison to decide what goes live. Ad_173 outperforms ad_92 in cost per outcome ($5.32 vs $9.83) and has a lower return rate (9.17% vs 9.35%). Ad_173 also includes the specific 'Check available Air Monarch IV sizes before ordering' copy, which directly addresses the client's goal of reducing return risk via a size message change.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_173",
+     "scope": {
+      "scope_id": "scope_206"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_92",
+     "scope_206"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:42",
+ "packet_chars": 14322,
+ "llm_raw": "{\n  \"reading\": \"The request asks to select the winning ad for California based on the completed A/B test and to propose a follow-up strategy to further mitigate return risk.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_92\",\n      \"scope_id\": \"scope_206\",\n      \"reason\": \"Underperforms ad_173 in cost per outcome ($9.83 vs $5.32) while maintaining a higher return rate.\",\n      \"source_id\": \"ab-test_449\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"CTA/Copy\",\n      \"proposed_change\": \"Add 'View our size guide' link to the caption.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"To further reduce return risk by providing a direct tool for users to confirm fit before purchase, building on the success of the size-check prompt.\",\n      \"source_id\": \"ad_173\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption text\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"market\",\n        \"channel\",\n        \"dates\"\n      ],\n      \"finding\": \"Arm 02 (ad_173) significantly outperformed Arm 01 (ad_92) with a primary value of $5.32 vs $9.83. Both arms met the secondary return rate limit of <=10% (9.17% for ad_173 vs 9.35% for ad_92).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_449\",\n      \"detail\": \"Request for California budget allocation of $125.\"\n    },\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Comparison confirms ad_173 (Arm 02) is superior to ad_92 (Arm 01) in cost per outcome ($5.32 vs $9.83).\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"ad_173 return rate is 9.09% (30/330) in delivery_644, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_739\",\n      \"detail\": \"ad_173 return rate is 9.3% (20/215) in delivery_645, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_737\",\n      \"detail\": \"ad_92 return rate is 9.35% (50/535) in delivery_643, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"scope_206\",\n      \"detail\": \"Scope cap is $125, which is fully allocated to ad_173.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope_id\": \"scope_206\",\n      \"return_rate_pct\": 9.17\n    }\n  ],\n  \"answers\": [\n    \"Ad_173 is the winner for California, delivering outcomes at $5.32 each with a 9.17% return rate.\",\n    \"To reduce return risk further, I propose adding a direct link to a size guide in the ad copy.\"\n  ],\n  \"rationale\": \"Ad_173 is the clear winner, delivering outcomes at $5.32 vs $9.83 for ad_92, while maintaining a lower return rate of 9.17%. Both ads meet the 10% return limit. The full $125 budget is allocated to ad_173. To further reduce return risk, I propose testing a direct link to a size guide in the ad copy.\"\n}",
+ "seconds": 20.32,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 16145,
+  "output_tokens": 2150,
+  "thinking_tokens": 2598,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

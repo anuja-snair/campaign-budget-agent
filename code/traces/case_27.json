@@ -1,0 +1,160 @@
+{
+ "case_id": "case_27",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-27",
+   "budget": 197.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_07",
+     "eligible": 1,
+     "cap": 86.0
+    },
+    {
+     "scope_id": "scope_120",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_26",
+     "eligible": 1,
+     "cap": 84.0
+    },
+    {
+     "scope_id": "scope_49",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_07"
+    ],
+    [
+     "ad_124",
+     "scope_26"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_26"
+     },
+     "allocation_usd": 84
+    },
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_07"
+     },
+     "allocation_usd": 86
+    }
+   ],
+   "unallocated": 27
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 10973,
+   "output_tokens": 667,
+   "reading": "The question asks to justify Coastal Collection reservations after returns for the funded New York and Massachusetts variants, compute their net contribution at the unit value ($42), and show the dollar impact of reversing one credited order per historical cohort.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_26"
+     },
+     "allocation_usd": 84
+    },
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_07"
+     },
+     "allocation_usd": 86
+    }
+   ],
+   "unallocated": 27,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_124 @ scope_26",
+    "ad_123 @ scope_07"
+   ]
+  }
+ ],
+ "started": "2026-12-12T19:08:43",
+ "packet_chars": 24433,
+ "llm_raw": "{\n  \"reading\": \"The question asks to justify Coastal Collection reservations after returns for the funded New York and Massachusetts variants, compute their net contribution at the unit value ($42), and show the dollar impact of reversing one credited order per historical cohort.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_27\", \"detail\": \"Request parameters including budget $197, objective net_value, outcome_value_usd $42, secondary_limit_pct 7%\"},\n    {\"source_id\": \"scope_26\", \"detail\": \"New York scope cap $84, eligible ad_124 funded at $84\"},\n    {\"source_id\": \"scope_07\", \"detail\": \"Massachusetts scope cap $86, eligible ad_123 funded at $86\"},\n    {\"source_id\": \"ad_124 @ scope_26\", \"detail\": \"spend $52, outcomes=16, primary=620.0, secondary=5.88% (1/17)\"},\n    {\"source_id\": \"ad_123 @ scope_07\", \"detail\": \"spend $52, outcomes=14, primary=536.0, secondary=6.67% (1/15)\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_26\", \"observed_net_contribution_usd\": 620.0, \"cost_if_one_outcome_reversed\": 3.47},\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_07\", \"observed_net_contribution_usd\": 536.0, \"cost_if_one_outcome_reversed\": 4.0}\n  ],\n  \"answers\": [\n    \"The funded New York variant is ad_124 with an observed net contribution of $620.0 at $42 per unit, and reversing one credited order impacts the cohort by $3.47.\",\n    \"The funded Massachusetts variant is ad_123 with an observed net contribution of $536.0 at $42 per unit, and reversing one credited order impacts the cohort by $4.00.\"\n  ],\n  \"rationale\": \"Ad_124 in New York (scope_26) and ad_123 in Massachusetts (scope_07) are funded because they meet eligibility, confirm primary outcomes, and stay within the 7% return rate limit. Their net contributions are $620.0 and $536.0 respectively, and reversing one credited order impacts each cohort by $3.47 and $4.00.\"\n}",
+ "seconds": 22.0,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10973,
+  "output_tokens": 667,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

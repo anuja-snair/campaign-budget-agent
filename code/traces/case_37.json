@@ -1,0 +1,157 @@
+{
+ "case_id": "case_37",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_655",
+     "eligible": 1,
+     "cap": 65.0
+    },
+    {
+     "scope_id": "scope_656",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_98",
+     "scope_655"
+    ],
+    [
+     "ad_97",
+     "scope_655"
+    ],
+    [
+     "ad_98",
+     "scope_656"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_132",
+    "ad-limit_131"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_655"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_656"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4979,
+   "output_tokens": 425,
+   "reading": "The request asks which creative version to fund, where, and how much based on fulfilled first app orders. The stakeholder deck incorrectly credited outcomes, but our decision follows the confirmed primary and secondary metrics.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_655"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_656"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 10020,
+ "llm_raw": "{\n  \"reading\": \"The request asks which creative version to fund, where, and how much based on fulfilled first app orders. The stakeholder deck incorrectly credited outcomes, but our decision follows the confirmed primary and secondary metrics.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_37\", \"detail\": \"Request budget $130, objective cost_per_outcome, success event fulfilled_first_app_order_from_new_install, secondary metric seven_day_uninstall_rate <= 10%\"},\n    {\"source_id\": \"scope_655\", \"detail\": \"Scope cap $65, ad_98 funded at $65 with primary 6.79 and secondary 7.91%\"},\n    {\"source_id\": \"scope_656\", \"detail\": \"Scope cap $35, ad_98 funded at $35 with primary 20.19 and secondary 6.25%\"},\n    {\"source_id\": \"ad_98\", \"detail\": \"Winning creative variant showing a young woman with a smartphone in a studio\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_98 in scope_655 (Colorado) for $65 and scope_656 (Texas) for $35.\"\n  ],\n  \"rationale\": \"Ad_98 is funded in Colorado (scope_655) up to its $65 limit and in Texas (scope_656) for $35 because it meets all eligibility and secondary metric criteria with the lowest cost per outcome. Ad_97 is less efficient in scope_655 and not funded further. Unallocated budget is $30.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4979,
+  "output_tokens": 425,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

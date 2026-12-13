@@ -1,0 +1,138 @@
+{
+ "case_id": "case_518",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-07",
+   "budget": 160.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_594",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_595",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_764",
+    "ad-limit_766"
+   ],
+   "ignored": [
+    "ad-limit_765"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 160
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8071,
+   "output_tokens": 618,
+   "reading": "The request asks to rank two ad options (ad_127 and ad_128) by net contribution per retained order, accounting for substitution rates and reservation costs. Both ads are eligible in scope_594.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_127": 7.45,
+    "ad_128": 5.4
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_594"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_127": 7.45,
+    "ad_128": 5.4
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": [
+    "ad_limit_764",
+    "ad_limit_766"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:28:31",
+ "packet_chars": 20058,
+ "llm_raw": "{\n  \"reading\": \"The request asks to rank two ad options (ad_127 and ad_128) by net contribution per retained order, accounting for substitution rates and reservation costs. Both ads are eligible in scope_594.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_127\": 7.45,\n    \"ad_128\": 5.40\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_518\", \"detail\": \"Request specifies $160 budget, $0.70 incentive, and 10% substitution limit.\"},\n    {\"source_id\": \"scope_594\", \"detail\": \"Scope cap is $160. ad_127 contribution $8.15, ad_128 contribution $6.10.\"},\n    {\"source_id\": \"delivery_1218\", \"detail\": \"ad_127 historical outcomes per $100: 20.0. Secondary rate 7.69% (meets <=10%).\"},\n    {\"source_id\": \"delivery_1219\", \"detail\": \"ad_128 historical outcomes per $100: 24.44. Secondary rate 7.46% (meets <=10%).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_594\", \"projected_outcomes\": 32, \"net_contribution_per_order_usd\": 7.45},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_594\", \"projected_outcomes\": 39, \"net_contribution_per_order_usd\": 5.40}\n  ],\n  \"answers\": [\n    \"Ad_127 offers the larger positive contribution per retained order at $7.45, compared to $5.40 for ad_128.\"\n  ],\n  \"rationale\": \"Ad_127 is the superior choice because it yields a higher net contribution per retained order ($7.45 vs $5.40). We calculated projected outcomes by multiplying the $160 reservation price by historical outcomes per dollar (20.0 for ad_127, 24.44 for ad_128), then subtracted the $0.70 incentive and the reservation price from the signed contribution. Both ads meet the substitution rate limit of 10%.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to identify the higher net value option between two eligible ads for a $160 reservation, using provided recomputed net values.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_128\",\n      \"scope_id\": \"scope_594\",\n      \"reason\": \"ad_127 offers a higher net value ($308.56) compared to ad_128 ($201.46), and the request limits the plan to one reservation.\",\n      \"source_id\": \"case_518\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_518\",\n      \"detail\": \"Request for net value maximization with $160 budget.\"\n    },\n    {\n      \"source_id\": \"scope_594\",\n      \"detail\": \"Scope cap is $160.\"\n    },\n    {\n      \"source_id\": \"ad_limit_764\",\n      \"detail\": \"ad_127 limit is $160.\"\n    },\n    {\n      \"source_id\": \"ad_limit_766\",\n      \"detail\": \"ad_128 limit is $160.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1287\",\n      \"detail\": \"ad_127 secondary rate: 7.69% (meets <= 10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1288\",\n      \"detail\": \"ad_128 secondary rate: 7.46% (meets <= 10%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope_id\": \"scope_594\",\n      \"net_value_usd\": 308.56\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope_id\": \"scope_594\",\n      \"net_value_usd\": 201.46\n    }\n  ],\n  \"answers\": [\n    \"ad_127 offers the larger positive contribution on retained baskets with a net value of $308.56 compared to $201.46 for ad_128.\",\n    \"Both ads meet the secondary substitution rate limit of 10%.\",\n    \"The $160 budget is fully allocated to ad_127.\"\n  ],\n  \"rationale\": \"ad_127 is selected because it yields a higher net value of $308.56 compared to $201.46 for ad_128. Both ads are eligible, meeting the secondary substitution rate limit of 10%. The full $160 budget is allocated to ad_127, and ad_128 is excluded as we are limited to one reservation.\"\n}",
+ "seconds": 15.03,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16309,
+  "output_tokens": 1358,
+  "thinking_tokens": 2965,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

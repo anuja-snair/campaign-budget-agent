@@ -1,0 +1,23 @@
+{
+ "summary": "An image of a red plastic waist twisting disc fitness board with textured foot patterns and magnetic nodules on a white background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one red plastic waist twisting disc"
+ ],
+ "setting": "Plain solid white background",
+ "text_in_creative": [],
+ "cta_on_screen": null,
+ "notable_details": "Product shot on a plain background, top-down angled view, red color with textured surface and magnetic dots.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1528,
+  "output_tokens": 142,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+ "kind": "image",
+ "duration_s": null
+}

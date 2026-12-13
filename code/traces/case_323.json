@@ -1,0 +1,140 @@
+{
+ "case_id": "case_323",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_490",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_491",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_490"
+    ],
+    [
+     "ad_05",
+     "scope_490"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_490"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5987,
+   "output_tokens": 604,
+   "reading": "The request asks to allocate $120 for eligible New York City anchoring kit requests, funding the best-performing creative based on confirmed outcomes.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_490"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 14257,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $120 for eligible New York City anchoring kit requests, funding the best-performing creative based on confirmed outcomes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_323\",\n      \"detail\": \"Budget is $120 for eligible New York City anchoring kit requests with objective cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"scope_490\",\n      \"detail\": \"New York City scope_490 has a scope cap of $120 and contains deliveries for ad_01 and ad_05.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5211\",\n      \"detail\": \"ad_01 yielded 27 outcomes reported on 2026-01-29.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2199\",\n      \"detail\": \"ad_05 yielded 17 outcomes reported on 2026-01-26.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1130\",\n      \"detail\": \"ad_01 secondary rejection rate is 9.3% (12/129), meeting the <=12% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1131\",\n      \"detail\": \"ad_05 secondary rejection rate is 9.62% (10/104), meeting the <=12% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_01 should get the $120 budget because it achieved a lower cost per confirmed outcome ($4.14) than ad_05 ($6.58) in scope_490.\",\n    \"Outcome report outcome-report_5211 (27 outcomes) and secondary report secondary-report_1130 (9.3% rejection rate) support ad_01.\"\n  ],\n  \"rationale\": \"Ad_01 gets the full $120 budget in scope_490 because it has a lower cost per outcome ($4.14) compared to ad_05 ($6.58), while both meet the secondary rejection rate limit. Ad_05 and out-of-market scopes are rejected due to higher costs or ineligible locations.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5987,
+  "output_tokens": 604,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

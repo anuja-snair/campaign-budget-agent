@@ -1,0 +1,33 @@
+{
+ "summary": "An ad image for Chagee showcasing two variations of the tea'ramisu Matcha Latte, highlighting the ingredients and layered structure of the drinks.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "two plastic cups of iced tea'ramisu Matcha Latte with branding on the cups"
+ ],
+ "setting": "A styled product shot on a textured light grey background with a dark brown inner frame.",
+ "text_in_creative": [
+  "CHAGEE",
+  "1 tea'ramisu Matcha Latte (earthy, creamy, smooth)",
+  "2 tea'ramisu Matcha Latte with Cap (layered, creamy, indulgent)",
+  "tiramisu base",
+  "Matcha tea base",
+  "silky cap",
+  "1",
+  "2",
+  "CHAGEE"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Polaroid-style photo frame layout with handwritten-style annotations pointing to specific parts of the two drinks, including the tiramisu base, matcha tea base, and silky cap.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1499,
+  "output_tokens": 271,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+ "kind": "image",
+ "duration_s": null
+}

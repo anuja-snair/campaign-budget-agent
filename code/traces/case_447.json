@@ -1,0 +1,161 @@
+{
+ "case_id": "case_447",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-30",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_929",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_930",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_931",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_930"
+    ],
+    [
+     "ad_05",
+     "scope_930"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_930"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6895,
+   "output_tokens": 775,
+   "reading": "The request asks for the most efficient delivery for eligible kit requests, but only one scope (scope_930) is eligible for funding. The default plan correctly identifies this scope and the best-performing ad within it.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_929",
+     "reason": "Scope is not eligible for funding.",
+     "source_id": "scope_929"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_931",
+     "reason": "Scope is not eligible for funding.",
+     "source_id": "scope_931"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_930"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_929",
+    "scope_931"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_05 @ scope_930",
+    "ad_01 @ scope_930"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:25:42",
+ "packet_chars": 15948,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient delivery for eligible kit requests, but only one scope (scope_930) is eligible for funding. The default plan correctly identifies this scope and the best-performing ad within it.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_929\",\n      \"reason\": \"Scope is not eligible for funding.\",\n      \"source_id\": \"scope_929\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_931\",\n      \"reason\": \"Scope is not eligible for funding.\",\n      \"source_id\": \"scope_931\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_447\",\n      \"detail\": \"Request budget is $120; success event is confirmed_eligible_kit_request; secondary metric is kit_eligibility_rejection_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_930\",\n      \"detail\": \"Only scope_930 is eligible for funding (eligible=True).\"\n    },\n    {\n      \"source_id\": \"ad_05 @ scope_930\",\n      \"detail\": \"Ad_05 in scope_930 has a primary cost of 3.09 per outcome and a secondary rate of 10.47%, which meets the <=12% limit.\"\n    },\n    {\n      \"source_id\": \"ad_01 @ scope_930\",\n      \"detail\": \"Ad_01 in scope_930 has a primary cost of 8.12 per outcome and a secondary rate of 9.88%, which meets the <=12% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope_id\": \"scope_930\",\n      \"outcomes_per_100_usd\": 32.32\n    },\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope_id\": \"scope_930\",\n      \"outcomes_per_100_usd\": 12.31\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_05 in scope_930, as it delivers the most efficient cost per outcome (3.09) while maintaining a compliant rejection rate of 10.47%.\",\n    \"The breakdown that matters is the eligibility status of the scope, as only scope_930 is marked eligible for this campaign.\"\n  ],\n  \"rationale\": \"Only scope_930 is eligible for funding. Within this scope, ad_05 is significantly more efficient than ad_01, delivering 32.32 outcomes per $100 compared to 12.31. Both ads meet the secondary metric limit of 12% rejection rate. The entire $120 budget is allocated to ad_05 in scope_930.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6895,
+  "output_tokens": 775,
+  "thinking_tokens": 106,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

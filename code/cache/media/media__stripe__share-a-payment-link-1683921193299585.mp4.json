@@ -1,0 +1,104 @@
+{
+ "summary": "A creator speaks directly to the camera while demonstrating how to use Stripe to create payment links and buttons, highlighting payment methods and dashboard analytics.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:06",
+   "visual": "A man wearing a cap and glasses speaks to the camera in an indoor setting.",
+   "on_screen_text": "COUNTLESS BUSINESS, ACTUALLY"
+  },
+  {
+   "start": "00:06",
+   "end": "00:08",
+   "visual": "Stripe payment link creation interface shown above the creator.",
+   "on_screen_text": "PAYMENT"
+  },
+  {
+   "start": "00:08",
+   "end": "00:10",
+   "visual": "Stripe interface showing product details and pricing setup.",
+   "on_screen_text": "30"
+  },
+  {
+   "start": "00:10",
+   "end": "00:12",
+   "visual": "Stripe interface showing pricing configuration.",
+   "on_screen_text": "SEND IT"
+  },
+  {
+   "start": "00:12",
+   "end": "00:14",
+   "visual": "Stripe test payment link overview page.",
+   "on_screen_text": "INSTANTLY."
+  },
+  {
+   "start": "00:14",
+   "end": "00:18",
+   "visual": "Stripe buy button code embedding interface.",
+   "on_screen_text": "DISCOVERED. ANYWHERE"
+  },
+  {
+   "start": "00:18",
+   "end": "00:20",
+   "visual": "Stripe checkout page showing multiple currency options and card input fields.",
+   "on_screen_text": "EVEN"
+  },
+  {
+   "start": "00:20",
+   "end": "00:22",
+   "visual": "Stripe checkout page showing payment methods including card and WeChat.",
+   "on_screen_text": "CAN PAY"
+  },
+  {
+   "start": "00:22",
+   "end": "00:24",
+   "visual": "Stripe checkout page showing direct debit and Alipay options.",
+   "on_screen_text": "PREFER"
+  },
+  {
+   "start": "00:24",
+   "end": "00:26",
+   "visual": "Stripe checkout page focusing on Alipay continue button.",
+   "on_screen_text": "PAYMENT"
+  },
+  {
+   "start": "00:26",
+   "end": "00:32",
+   "visual": "Stripe analytics dashboard showing overview and metrics.",
+   "on_screen_text": "EVERYTHING WHEN SECURITY"
+  },
+  {
+   "start": "00:32",
+   "end": "00:46",
+   "visual": "The man speaks directly to the camera in an indoor setting.",
+   "on_screen_text": "I WENT RECEIVING PAYMENTS SAME ONE. TOOLS, TO BE."
+  }
+ ],
+ "product_first_visible": "00:06",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "Content creator / host",
+   "action": "Speaks to the camera and demonstrates a software dashboard."
+  }
+ ],
+ "objects": [
+  "one computer screen showing Stripe interface",
+  "one cap",
+  "one pair of glasses"
+ ],
+ "setting": "An indoor room with a shelf in the background containing books and other items.",
+ "text_in_creative": "Create a payment link, Select type, Product, Options, Add a product, Consulting Session - 60 Minutes, Preview, Unit quantity, Subtotal, Tax, Total, Buy button, COPY CODE TO YOUR SITE, CONFIGURATIONS, Card, Button, Language, Change button text, Digital Bond Marketing sandbox, Choose a currency, Payment method, Card information, Cardholder name, Country or region, Save my information for faster checkout, Pay, AU BECS Direct Debit, BSB number, Account number, Name on account, WeChat, Alipay, Generate QR code, Continue with Alipay, Powered by stripe, Terms, Privacy, Your overview, Gross volume, Net volume from sales, Failed payments, New customers, Top customers by spend, Api keys",
+ "cta_on_screen": null,
+ "notable_details": "Vertical video format with split screen showing software UI demonstrations in the top half and a talking-head creator in the bottom half. Captions appear word-by-word on screen.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 25900,
+  "output_tokens": 1124,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/stripe/share-a-payment-link-1683921193299585.mp4",
+ "kind": "video",
+ "duration_s": 46.32
+}

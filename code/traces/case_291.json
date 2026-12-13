@@ -1,0 +1,133 @@
+{
+ "case_id": "case_291",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-07",
+   "budget": 160.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_475",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_476",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_761",
+    "ad-limit_763"
+   ],
+   "ignored": [
+    "ad-limit_762"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 160
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8123,
+   "output_tokens": 738,
+   "reading": "The request asks to choose between ad_127 and ad_128 in scope_475 to reserve a full-budget ($160) placement based on net value, using specific financial terms, historical outcomes per dollar, and incentive costs.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_127": 5.2,
+    "ad_128": 7.55
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_475"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_127": 5.2,
+    "ad_128": 7.55
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:55",
+ "packet_chars": 20069,
+ "llm_raw": "{\n  \"reading\": \"The request asks to choose between ad_127 and ad_128 in scope_475 to reserve a full-budget ($160) placement based on net value, using specific financial terms, historical outcomes per dollar, and incentive costs.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_127\": 5.20,\n    \"ad_128\": 7.55\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_291\", \"detail\": \"Request for case_291 with budget $160, objective net_value, success_event retained_order_with_featured_creme_bar, secondary_metric featured_bar_substitution_rate <= 10%\"},\n    {\"source_id\": \"scope_475\", \"detail\": \"Scope 475 is eligible with scope cap $160\"},\n    {\"source_id\": \"ad-limit_761\", \"detail\": \"ad_127 active limit max $160, contribution $5.20 per qualifying order before incentive\"},\n    {\"source_id\": \"ad-limit_763\", \"detail\": \"ad_128 active limit max $160, contribution $7.55 per qualifying order before incentive\"},\n    {\"source_id\": \"delivery_1037\", \"detail\": \"ad_127 delivery in scope 475: spend $1059.52, 308 outcomes, secondary rate 7.69% (75/975)\"},\n    {\"source_id\": \"delivery_1038\", \"detail\": \"ad_128 delivery in scope 475: spend $1059.52, 242 outcomes, secondary rate 7.46% (55/737)\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_475\", \"net_value_usd\": 15.39},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_475\", \"net_value_usd\": 13.92}\n  ],\n  \"answers\": [\n    \"Reserve ad_127 as it yields a higher net value of $15.39 compared to $13.92 for ad_128.\",\n    \"Both ads meet the secondary limit with substitution rates of 7.69% and 7.46% respectively against the 10% limit.\"\n  ],\n  \"rationale\": \"Ad_127 in scope_475 is funded because it generates positive net value ($15.39) when projecting outcomes at 29.07 per $100 with a $5.20 contribution and $0.65 incentive, meeting the substitution rate limit. Ad_128 provides a lower net value ($13.92). Both meet eligibility and secondary limits.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to select the optimal ad for a $160 reservation in scope_475 based on net value, using historical performance and provided finance terms.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_127\": 542.08,\n    \"ad_128\": 767.58\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_291\", \"detail\": \"Request for net_value optimization with $160 budget and $0.65 incentive.\"},\n    {\"source_id\": \"ad-limit_761\", \"detail\": \"Ad_127 contribution terms: $5.20 per qualifying order.\"},\n    {\"source_id\": \"ad-limit_763\", \"detail\": \"Ad_128 contribution terms: $7.55 per qualifying order.\"},\n    {\"source_id\": \"delivery_1037\", \"detail\": \"Ad_127 historical performance: 308 outcomes, 29.07 outcomes per $100.\"},\n    {\"source_id\": \"delivery_1038\", \"detail\": \"Ad_128 historical performance: 242 outcomes, 22.84 outcomes per $100.\"},\n    {\"source_id\": \"secondary-report_1106\", \"detail\": \"Ad_127 secondary rate 7.69% (<=10% limit).\"},\n    {\"source_id\": \"secondary-report_1107\", \"detail\": \"Ad_128 secondary rate 7.46% (<=10% limit).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_475\", \"net_value_usd\": 542.08},\n    {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_475\", \"net_value_usd\": 767.58}\n  ],\n  \"answers\": [\n    \"Ad_128 is the optimal reservation for the $160 budget, yielding a net value of $767.58 compared to $542.08 for ad_127.\"\n  ],\n  \"rationale\": \"Ad_128 is selected because it provides the highest net value ($767.58) for the $160 reservation in scope_475, based on its superior contribution terms ($7.55 per order) and historical performance. Ad_127 was rejected as the secondary option due to its lower net value ($542.08). Both ads met the secondary metric limit of <=10% substitution rate.\"\n}",
+ "seconds": 52.45,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16413,
+  "output_tokens": 1411,
+  "thinking_tokens": 17279,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

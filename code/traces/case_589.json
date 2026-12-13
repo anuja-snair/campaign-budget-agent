@@ -1,0 +1,142 @@
+{
+ "case_id": "case_589",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1037",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1038",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_1037"
+    ],
+    [
+     "ad_51",
+     "scope_1038"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_461",
+    "ad-limit_463"
+   ],
+   "ignored": [
+    "ad-limit_460",
+    "ad-limit_462"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1037"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8186,
+   "output_tokens": 519,
+   "reading": "The requested budget of $125 is fully allocated to the most efficient ad, ad_50, leaving no additional spend available for this case.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1037"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_461",
+    "ad_limit_463"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:31:30",
+ "packet_chars": 22187,
+ "llm_raw": "{\n  \"reading\": \"The requested budget of $125 is fully allocated to the most efficient ad, ad_50, leaving no additional spend available for this case.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_589\", \"detail\": \"Request budget is $125.\"},\n    {\"source_id\": \"scope_1037\", \"detail\": \"Scope cap is $125.\"},\n    {\"source_id\": \"scope_1038\", \"detail\": \"Scope cap is $125.\"},\n    {\"source_id\": \"ad_limit_461\", \"detail\": \"ad_50 active limit is $125.\"},\n    {\"source_id\": \"ad_limit_463\", \"detail\": \"ad_51 active limit is $62.\"},\n    {\"source_id\": \"delivery_1888\", \"detail\": \"ad_50 performance: 21.37 outcomes per $100.\"},\n    {\"source_id\": \"delivery_1889\", \"detail\": \"ad_51 performance: 15.54 outcomes per $100.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1037\", \"outcomes_per_100_usd\": 21.37},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1038\", \"outcomes_per_100_usd\": 15.54}\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the $125 budget is fully allocated to the most efficient ad, ad_50.\"\n  ],\n  \"rationale\": \"The budget is fully exhausted by ad_50, which demonstrates higher efficiency (21.37 outcomes per $100) compared to ad_51 (15.54 outcomes per $100). No further capacity exists within the current budget constraints.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8186,
+  "output_tokens": 519,
+  "thinking_tokens": 1794,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

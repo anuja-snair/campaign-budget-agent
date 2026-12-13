@@ -1,0 +1,129 @@
+{
+ "case_id": "case_36",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1379",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 125
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5341,
+   "output_tokens": 664,
+   "reading": "The question asks to allocate a $125 block for scope_1379 to maximize net value using signed contributions ($22 for ad_09, $25 for ad_11) while respecting the secondary limit (late gift fulfillment rate <= 6%).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_09": 22,
+    "ad_11": 25
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_1379"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_09": 22.0,
+    "ad_11": 25.0
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 11870,
+ "llm_raw": "{\n  \"reading\": \"The question asks to allocate a $125 block for scope_1379 to maximize net value using signed contributions ($22 for ad_09, $25 for ad_11) while respecting the secondary limit (late gift fulfillment rate <= 6%).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\"ad_09\": 22, \"ad_11\": 25},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_36\", \"detail\": \"Request for $125 budget on scope_1379 with objective net_value and secondary limit <=6%\"},\n    {\"source_id\": \"scope_1379\", \"detail\": \"Scope cap $125, eligible=True for ad_09 and ad_11\"},\n    {\"source_id\": \"outcome-report_4980\", \"detail\": \"ad_09 outcomes = 280\"},\n    {\"source_id\": \"secondary-report_2383\", \"detail\": \"ad_09 secondary rate = 3.61% (42/1162), meeting <=6%\"},\n    {\"source_id\": \"outcome-report_4982\", \"detail\": \"ad_11 outcomes = 224\"},\n    {\"source_id\": \"secondary-report_2384\", \"detail\": \"ad_11 secondary rate = 3.85% (28/728), meeting <=6%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_1379\", \"outcomes_per_100_usd\": 20.89, \"net_value_per_100_usd\": 459.58},\n    {\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_1379\", \"outcomes_per_100_usd\": 16.71, \"net_value_per_100_usd\": 417.75}\n  ],\n  \"answers\": [\n    \"ad_09 should lead because it yields a higher net value per $100 spent ($459.58 vs $417.75).\"\n  ],\n  \"rationale\": \"Ad_09 delivers 20.89 outcomes per $100 with a $22 contribution ($459.58 per $100), outperforming ad_11 which yields 16.71 outcomes per $100 with a $25 contribution ($417.75 per $100). Both ads meet the secondary limit of <=6%.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to maximize net value for an additional $125 block in scope_1379, factoring in the signed contributions of $22 for ad_09 and $25 for ad_11. The trap is to look only at per-unit contribution rather than total return per dollar spent.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_09\": 22,\n    \"ad_11\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_36\",\n      \"detail\": \"Request for case_36 with budget $125, objective net_value, success_event net_fulfilled_featured_apple_unit, secondary_metric late_gift_fulfillment_rate <= 6%\"\n    },\n    {\n      \"source_id\": \"scope_1379\",\n      \"detail\": \"Eligible scope scope_1379 with scope cap $125\"\n    },\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"ad_09 outcome report showing 280 outcomes for scope_1379\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"ad_09 secondary report showing 42/1162 (3.61%) late fulfillment rate, meeting <=6%\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"ad_11 outcome report showing 224 outcomes for scope_1379\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"ad_11 secondary report showing 28/728 (3.85%) late fulfillment rate, meeting <=6%\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1379\",\n      \"net_value_per_100_usd\": 3855.49\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1379\",\n      \"net_value_per_100_usd\": 3178.63\n    }\n  ],\n  \"answers\": [\n    \"Product ad_09 should lead the $125 block based on higher net value return per dollar.\"\n  ],\n  \"rationale\": \"Ad_09 is funded for the $125 block in scope_1379 because its higher outcome rate (20.89 per $100 vs 16.71 for ad_11) outweighs ad_11's higher per-unit contribution, yielding a superior net value return. Ad_11 is rejected as it delivers lower net value per dollar within the budget cap. Both ads meet the secondary limit of <=6% late fulfillment.\",\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125\n    }\n  ],\n  \"unallocated_budget_usd\": 0\n}",
+ "seconds": 2.47,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 10851,
+  "output_tokens": 1492,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

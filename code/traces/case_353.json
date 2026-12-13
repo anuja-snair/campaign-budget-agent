@@ -1,0 +1,161 @@
+{
+ "case_id": "case_353",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-22",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_867",
+     "eligible": 1,
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_868",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_867"
+    ],
+    [
+     "ad_108",
+     "scope_867"
+    ],
+    [
+     "ad_108",
+     "scope_868"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_290",
+    "ad-limit_291"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_867"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_868"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12912,
+   "output_tokens": 742,
+   "reading": "The request asks to fund the creative credited in the latest performance deck for first completed test checkouts. However, the packet shows ad_107 has a lower cost per outcome ($6.36) than ad_108 ($10.17 in scope_867 and $15.43 in scope_868), and the performance deck's claim regarding ad_108 is just context or a mistaken premise, while the objective is cost_per_outcome.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_867"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_868"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 37559,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the creative credited in the latest performance deck for first completed test checkouts. However, the packet shows ad_107 has a lower cost per outcome ($6.36) than ad_108 ($10.17 in scope_867 and $15.43 in scope_868), and the performance deck's claim regarding ad_108 is just context or a mistaken premise, while the objective is cost_per_outcome.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_353\", \"detail\": \"Request for case_353 with budget $140, objective cost_per_outcome, success_event first_completed_assigned_test_mode_checkout\"},\n    {\"source_id\": \"scope_867\", \"detail\": \"Scope 867 scope_cap=$70, eligible=True, ad_107 and ad_108 active limits\"},\n    {\"source_id\": \"scope_868\", \"detail\": \"Scope 868 scope_cap=$35, eligible=True, ad_108 active limit None\"},\n    {\"source_id\": \"ad-limit_290\", \"detail\": \"Ad limit for ad_107 in scope_867 max $70\"},\n    {\"source_id\": \"ad-limit_291\", \"detail\": \"Ad limit for ad_108 in scope_867 max $70\"},\n    {\"source_id\": \"delivery_1645\", \"detail\": \"ad_107 delivery in scope_867: spend $305.07, outcomes 48, secondary 0% over 3d\"},\n    {\"source_id\": \"delivery_1646\", \"detail\": \"ad_108 delivery in scope_867: spend $305.07, outcomes 30, planning_deck_credited_outcomes=48\"},\n    {\"source_id\": \"delivery_1647\", \"detail\": \"ad_108 delivery in scope_868: spend $324.12, outcomes 21, secondary 0% over 3d\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_107 in scope_867 up to $70 and ad_108 in scope_868 up to $35, leaving $35 unallocated from the $140 budget.\"\n  ],\n    \"rationale\": \"Ad_107 is funded in scope_867 up to its $70 cap because it yields a lower cost per outcome ($6.36) than ad_108 ($10.17). Ad_108 is funded in scope_868 up to $35 using available room. The deck's attribution of outcomes to ad_108 does not override the cost efficiency objective. The remaining $35 of the $140 budget stays unallocated due to scope caps.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12912,
+  "output_tokens": 742,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

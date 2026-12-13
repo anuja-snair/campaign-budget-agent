@@ -1,0 +1,156 @@
+{
+ "case_id": "case_01",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-05",
+   "budget": 180.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_110",
+     "eligible": 1,
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_29",
+     "eligible": 1,
+     "cap": 110.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_12",
+     "scope_110"
+    ],
+    [
+     "ad_13",
+     "scope_29"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_01"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_01",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_29"
+     },
+     "allocation_usd": 110
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_110"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 15
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 12385,
+   "output_tokens": 1366,
+   "reading": "The question asks to divide the $180 budget using Boston's completed comparison and Seattle's reports visible at cutoff, explain why the pending Seattle text result cannot change today's booking, and propose a single opening-shot test with a timestamp.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_29"
+     },
+     "allocation_usd": 110
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_110"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 15,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:05:40",
+ "packet_chars": 32670,
+ "llm_raw": "{\n  \"reading\": \"The question asks to divide the $180 budget using Boston's completed comparison and Seattle's reports visible at cutoff, explain why the pending Seattle text result cannot change today's booking, and propose a single opening-shot test with a timestamp.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening shot\",\n      \"proposed_change\": \"Test an alternative opening hook or visual in the first 3 seconds (e.g., highlighting the scheduled pickup feature directly instead of the introductory woman holding an iced beverage) to improve early retention.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Video segment metrics show playbacks drop from 1180 to 690 in the 0.0s-3.0s window (retained 58.47%), indicating a sharp initial drop-off before picking up in subsequent segments.\",\n      \"source_id\": \"video-segment_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_01\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"attachment type (video vs text only)\"],\n      \"held_fixed\": [\"copy\", \"CTA label\", \"offer\", \"audience\", \"placement\", \"delivery dates\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_13, video) spent $72 with 12 qualifying outcomes, a primary value of 6.0, and a secondary rate of 12.0% (3/25), which fails the <=10.0% limit. Arm B (ad_12, text only) spent $72 with 8 qualifying outcomes, a primary value of 9.0, and a secondary rate of 4.0% (1/25), which meets the limit. Thus, the text ad qualifies in Boston while the video ad fails.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"Control (ad_13 original opening)\", \"Variant (ad_13 modified opening)\"],\n      \"varied\": [\"opening shot (0.0s-3.0s)\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"copy\", \"CTA\", \"offer\", \"spend per arm ($90)\", \"dates\"],\n      \"decision_rule\": \"Switch to the variant if primary cost per outcome improves and secondary uninstall rate stays within <=10.0% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_01\", \"detail\": \"Request parameters: $180 budget, success_event=first_fulfilled_attributed_app_order, secondary_metric=seven_day_uninstall_rate <= 10.0%.\"},\n    {\"source_id\": \"scope_110\", \"detail\": \"Boston scope cap is $70, with active ad-limit_01 capping ad_12 at $55.\"},\n    {\"source_id\": \"scope_29\", \"detail\": \"Seattle scope cap is $110, with ad_13 qualifying (spend $90, outcomes=15, primary=6.0, secondary=3.33%).\"},\n    {\"source_id\": \"delivery_01\", \"detail\": \"Boston ad_13 spend $72, outcomes=12, primary=6.0, secondary=12.0% (fails limit).\"},\n    {\"source_id\": \"delivery_02\", \"detail\": \"Boston ad_12 spend $72, outcomes=8, primary=9.0, secondary=4.0% (meets limit).\"},\n    {\"source_id\": \"delivery_03\", \"detail\": \"Seattle ad_13 spend $90, outcomes=15, primary=6.0, secondary=3.33% (meets limit).\"},\n    {\"source_id\": \"delivery_04\", \"detail\": \"Seattle ad_12 spend $90, outcomes=28 denominator, secondary is PENDING as of cutoff (reported 2026-06-05, settles 2026-06-08).\"},\n    {\"source_id\": \"ab-test_01\", \"detail\": \"Completed A/B test comparing video ad_13 and text ad_12 in Boston.\"},\n    {\"source_id\": \"video-segment_01\", \"detail\": \"Video segment 0.0s-3.0s for ad_13 showing playbacks drop from 1180 to 690 (retained 58.47%).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The $180 budget is allocated with $110 to Seattle (ad_13) and $55 to Boston (ad_12), leaving $15 unallocated.\",\n    \"The pending Seattle text result (secondary-report_04) cannot change today's booking because it was reported on 2026-06-05 (settling 2026-06-08) and violates the cutoff rule.\",\n    \"A single opening-shot test for ad_13 is proposed targeting the 00:00–00:03 video segment to improve retention.\"\n  ],\n  \"rationale\": \"The deterministic engine allocates $110 to Seattle ad_13 and $55 to Boston ad_12 based on eligible scopes, confirmed primary metrics, and confirmed secondary metrics meeting the <=10.0% uninstall rate limit. Seattle ad_12's secondary metric is pending after the cutoff and cannot be used. Unallocated budget remains $15.\"\n}",
+ "seconds": 11.61,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12385,
+  "output_tokens": 1366,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

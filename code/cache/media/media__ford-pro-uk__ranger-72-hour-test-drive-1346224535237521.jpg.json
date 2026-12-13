@@ -1,0 +1,31 @@
+{
+ "summary": "An ad image showing an orange Ford Ranger pickup truck parked in front of a mountainous landscape with a dark bottom half featuring bold blue and white text encouraging users to book a test drive.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one orange pickup truck"
+ ],
+ "setting": "Outdoor mountainous landscape with a wet ground or puddle reflecting the vehicle, against a cloudy sky.",
+ "text_in_creative": [
+  "2026 Ford Ranger PHEV",
+  "WHAT CAR? VAN OF THE YEAR AWARDS 2026",
+  "BEST PICK-UP TRUCK FORD RANGER",
+  "DO MORE. BOOK A 72HR TEST DRIVE.",
+  "FORD RANGER PLUG-IN HYBRID",
+  "Colour coded door handles not UK specification",
+  "READY SET Ford"
+ ],
+ "cta_on_screen": "DO MORE. BOOK A 72HR TEST DRIVE.",
+ "notable_details": "Side-on angled view of an orange Ford Ranger pickup truck in the upper half. The lower half is a solid black block containing blue and white promotional text and disclaimers.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1527,
+  "output_tokens": 283,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+ "kind": "image",
+ "duration_s": null
+}

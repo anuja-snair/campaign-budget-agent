@@ -1,0 +1,165 @@
+{
+ "case_id": "case_582",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-23",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1346",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1347",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1348",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1349",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_1347"
+    ],
+    [
+     "ad_71",
+     "scope_1348"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1347"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5915,
+   "output_tokens": 762,
+   "reading": "The request asks for a benchmark from a past campaign (delivery_2331) and a funding plan for in-store purchases. Delivery_2331 (scope_1346) has no outcome or secondary metric reports, making it unusable as a benchmark.",
+   "exclusions": [
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1346",
+     "reason": "No outcome or secondary metric reports available for this delivery.",
+     "source_id": "delivery_2331"
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1349",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1349"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1347"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_71",
+     "scope_1349"
+    ],
+    [
+     "ad_72",
+     "scope_1346"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:45",
+ "packet_chars": 12667,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from a past campaign (delivery_2331) and a funding plan for in-store purchases. Delivery_2331 (scope_1346) has no outcome or secondary metric reports, making it unusable as a benchmark.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_72\",\n      \"scope_id\": \"scope_1346\",\n      \"reason\": \"No outcome or secondary metric reports available for this delivery.\",\n      \"source_id\": \"delivery_2331\"\n    },\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1349\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1349\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_582\",\n      \"detail\": \"Request for verified in-store purchase campaign with $150 budget and 10% secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2331\",\n      \"detail\": \"Reference delivery for scope_1346 has no outcome or secondary metric reports, rendering it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1347\",\n      \"detail\": \"Eligible scope with ad_72: 60 outcomes, 7.5% invalid rate (meets <=10%), $337.76 spend.\"\n    },\n    {\n      \"source_id\": \"scope_1348\",\n      \"detail\": \"Eligible scope with ad_71: 44 outcomes, 7.69% invalid rate (meets <=10%), $337.76 spend.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_1347\",\n      \"outcomes_per_100_usd\": 17.76\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1348\",\n      \"outcomes_per_100_usd\": 13.03\n    }\n  ],\n  \"answers\": [\n    \"Delivery_2331 cannot serve as a benchmark because it lacks outcome and secondary metric reports.\",\n    \"You should fund scope_1347 (ad_72) as it has the highest efficiency at 17.76 outcomes per $100.\"\n  ],\n  \"rationale\": \"Scope_1347 (ad_72) is the most efficient eligible option with 17.76 outcomes per $100, compared to 13.03 for scope_1348 (ad_71). Both meet the secondary metric limit of 10%. The budget of $150 is fully allocated to the highest-performing scope, scope_1347.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5915,
+  "output_tokens": 762,
+  "thinking_tokens": 135,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

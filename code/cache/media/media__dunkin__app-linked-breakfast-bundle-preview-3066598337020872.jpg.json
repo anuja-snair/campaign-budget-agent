@@ -1,0 +1,33 @@
+{
+ "summary": "A young man holds a Dunkin' breakfast sandwich in a wrapper and an iced coffee with an orange straw while looking down at the food.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "customer or reviewer",
+   "action": "holding a Dunkin' sandwich and iced coffee, looking down at the food"
+  }
+ ],
+ "objects": [
+  "one breakfast sandwich in a Dunkin' branded paper bag",
+  "one iced coffee in a plastic cup with an orange straw and Dunkin' logo"
+ ],
+ "setting": "outdoor urban setting with a beige wall and doorway in the background",
+ "text_in_creative": [
+  "trying Dunkin's $6 Meal Deal",
+  "DUNKIN'"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "forward-facing vertical image, user-generated content style, brand logos visible on bag and cup",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1488,
+  "output_tokens": 250,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+ "kind": "image",
+ "duration_s": null
+}

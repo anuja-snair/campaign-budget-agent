@@ -1,0 +1,39 @@
+{
+ "summary": "An announcement ad for a new Amul Parlour store opening in Parbhani, Maharashtra. The image shows the red branded storefront with staff inside against a light blue sky graphic backdrop.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "store worker",
+   "action": "standing behind the counter wearing a red cap and shirt"
+  },
+  {
+   "count": 1,
+   "apparent_role": "store worker",
+   "action": "standing behind the counter wearing a red shirt"
+  }
+ ],
+ "objects": [
+  "Amul store kiosk",
+  "display refrigerator",
+  "glass counter with dairy/ice cream products",
+  "shelves with packaged foods",
+  "red location pin icon",
+  "Amul girl mascot illustration"
+ ],
+ "setting": "An illustrated/graphic outdoor backdrop with blue sky and light clouds, housing a physical red Amul Parlour kiosk.",
+ "text_in_creative": "ALL OF AMUL.\nALL IN ONE PLACE.\nAmul\nAmul Milk\nAMUL PARLOUR NOW OPEN AT\nVIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401",
+ "cta_on_screen": null,
+ "notable_details": "Features the signature Amul brand colors (red and white) with a red polka-dot pattern at the bottom border. Includes location announcement text and pin icon.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1510,
+  "output_tokens": 369,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/amul/parbhani-parlour-1705825387657865.jpg",
+ "kind": "image",
+ "duration_s": null
+}

@@ -1,0 +1,161 @@
+{
+ "case_id": "case_319",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-04",
+   "budget": 155.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_08",
+   "chars": 701
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1405",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1406",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_37",
+     "scope_1405"
+    ],
+    [
+     "ad_38",
+     "scope_1406"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_534",
+    "ad-limit_535"
+   ],
+   "ignored": [
+    "ad-limit_533",
+    "ad-limit_536"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ],
+   "described": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1405"
+     },
+     "allocation_usd": 92
+    },
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_1406"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5601,
+   "output_tokens": 810,
+   "reading": "The request asks to split $155 across the two approved markets (scope_1405 and scope_1406) for first completed eligible trade-in estimates and clarify if a proposed creative test affects today's spend. The test is awaiting approval and should not affect today's spend.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_37",
+     "scope": {
+      "scope_id": "scope_1405"
+     },
+     "allocation_usd": 92
+    },
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_1406"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 12997,
+ "llm_raw": "{\n  \"reading\": \"The request asks to split $155 across the two approved markets (scope_1405 and scope_1406) for first completed eligible trade-in estimates and clarify if a proposed creative test affects today's spend. The test is awaiting approval and should not affect today's spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_319\",\n      \"detail\": \"Request for case_319 with $155 total budget, objective cost_per_outcome, success event first_completed_eligible_trade_in_estimate, and secondary metric invalid_estimate_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_1405\",\n      \"detail\": \"Scope 1405 (California) is eligible with a scope cap of $155; ad_37 qualifies with spend $1084.09, primary 8.15, secondary 6.25% <= 8%, and active limit $92\"\n    },\n    {\n      \"source_id\": \"scope_1406\",\n      \"detail\": \"Scope 1406 (New York) is eligible with no scope cap; ad_38 qualifies with spend $1084.09, primary 12.91, secondary 5.59% <= 8%, and active limit $88\"\n    },\n    {\n      \"source_id\": \"ad-limit_534\",\n      \"detail\": \"Active ad limit for ad_37 in scope_1405 is max $92\"\n    },\n    {\n      \"source_id\": \"ad-limit_535\",\n      \"detail\": \"Active ad limit for ad_38 in scope_1406 is max $88\"\n    },\n    {\n      \"source_id\": \"delivery_2407\",\n      \"detail\": \"ad_37 delivery record with outcome-report_5050=133 and secondary-report_2418=6.25%\"\n    },\n    {\n      \"source_id\": \"delivery_2408\",\n      \"detail\": \"ad_38 delivery record with outcome-report_5052=84 and secondary-report_2419=5.59%\"\n    },\n    {\n      \"source_id\": \"delivery_2409\",\n      \"detail\": \"ad_154 delivery record failing secondary metric with 13.4% invalid estimate rate\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The current rollout allocation is $92 to ad_37 in California (scope_1405) and $63 to ad_38 in New York (scope_1406).\",\n    \"The proposed creative comparison is awaiting approval and does not affect today's spend.\"\n  ],\n    \"rationale\": \"We fund ad_37 in scope_1405 ($92 cap) and ad_38 in scope_1406 ($63 remaining to reach the $155 total budget) because both meet secondary limits and eligibility criteria. Ad_154 is excluded due to failing the secondary invalid estimate rate. The unapproved creative test does not alter current allocations.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11344,
+  "output_tokens": 1535,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "case_id": "case_392",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-18",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1421",
+     "eligible": 1,
+     "cap": 115.0
+    },
+    {
+     "scope_id": "scope_1422",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_1421"
+    ],
+    [
+     "ad_25",
+     "scope_1422"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_566",
+    "ad-limit_567"
+   ],
+   "ignored": [
+    "ad-limit_565",
+    "ad-limit_568"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_1421"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_1422"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5787,
+   "output_tokens": 1062,
+   "reading": "The client has a $140 budget, but a shared cap of $125 effective 2026-02-17 limits the combined spend for ad_24 and ad_25, leaving $15 unallocated.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_1422",
+     "max_usd": 45,
+     "reason": "Shared cap of $125 with ad_24 ($80) effective 2026-02-17 limits total spend to $125.",
+     "source_id": "case_392"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_1421"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_1422"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 15,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_25|scope_1422": 45.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_566",
+    "ad_limit_567"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:23:58",
+ "packet_chars": 14228,
+ "llm_raw": "{\n  \"reading\": \"The client has a $140 budget, but a shared cap of $125 effective 2026-02-17 limits the combined spend for ad_24 and ad_25, leaving $15 unallocated.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_25\",\n      \"scope_id\": \"scope_1422\",\n      \"max_usd\": 45,\n      \"reason\": \"Shared cap of $125 with ad_24 ($80) effective 2026-02-17 limits total spend to $125.\",\n      \"source_id\": \"case_392\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_angle\",\n      \"proposed_change\": \"Test the finance-specific guide creative (ad_25) against the general guide creative (ad_24) within the same audience (US) to isolate the impact of the finance-specific messaging.\",\n      \"reference\": \"creative description of ad_25 vs ad_24\",\n      \"reason\": \"To determine if finance-specific examples improve recognition and conversion rates as hypothesized.\",\n      \"source_id\": \"case_392\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24_general\",\n        \"ad_25_finance\"\n      ],\n      \"varied\": [\n        \"creative_copy_and_guide_version\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"Switch to the finance-specific creative if the primary outcome rate increases and the secondary metric (failed delivery rate) remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_392\",\n      \"detail\": \"Shared cap of $125 effective 2026-02-17 limits total spend for ad_24 and ad_25.\"\n    },\n    {\n      \"source_id\": \"scope_1421\",\n      \"detail\": \"ad_24 active limit is $80; primary outcome rate is 17.56 per $100.\"\n    },\n    {\n      \"source_id\": \"scope_1422\",\n      \"detail\": \"ad_25 active limit is $60; primary outcome rate is 12.29 per $100.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2437\",\n      \"detail\": \"ad_24 secondary metric 4.6% meets <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2438\",\n      \"detail\": \"ad_25 secondary metric 5.68% meets <= 8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_1421\",\n      \"outcomes_per_100_usd\": 17.56\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope_id\": \"scope_1422\",\n      \"outcomes_per_100_usd\": 12.29\n    }\n  ],\n  \"answers\": [\n    \"A total of $125 can be allocated to next week's budget, with $80 for ad_24 and $45 for ad_25.\",\n    \"To test the finance-specific variant, run a controlled A/B test comparing the general guide creative (ad_24) against the finance-specific creative (ad_25) within the same audience to isolate the creative impact.\"\n  ],\n  \"rationale\": \"The plan prioritizes the more efficient ad_24 up to its $80 limit. The remaining $45 is allocated to ad_25, respecting the $125 shared cap. The $15 balance remains unallocated. A controlled test is recommended to isolate the finance-specific creative's performance against the general guide.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The client has $140 total, but a shared cap of $125 for ad_24 and ad_25 limits the total spend on these ads, leaving $15 unallocated.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_25\",\n      \"scope_id\": \"scope_1422\",\n      \"max_usd\": 45,\n      \"reason\": \"Shared cap of $125 for ad_24 and ad_25 requires reducing ad_25 allocation to $45 to accommodate ad_24's $80 limit.\",\n      \"source_id\": \"case_392\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_angle\",\n      \"proposed_change\": \"Test finance-specific creative (ad_25) against general creative (ad_24) to determine if industry-specific messaging improves download conversion.\",\n      \"reference\": \"ad_25 creative description\",\n      \"reason\": \"The client specifically asked if finance-specific examples make the guide easier to recognize.\",\n      \"source_id\": \"case_392\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"varied\": [\n        \"creative_angle\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend_per_arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to the variant with the higher confirmed download rate if the secondary metric (failed delivery rate) remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_392\",\n      \"detail\": \"Total budget is $140; shared cap for ad_24 and ad_25 is $125 effective 2026-02-17.\"\n    },\n    {\n      \"source_id\": \"ad_limit_566\",\n      \"detail\": \"ad_24 active limit is $80.\"\n    },\n    {\n      \"source_id\": \"ad_limit_567\",\n      \"detail\": \"ad_25 active limit is $60.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5088\",\n      \"detail\": \"ad_24 confirmed 140 downloads.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2437\",\n      \"detail\": \"ad_24 secondary metric is 4.6% (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5090\",\n      \"detail\": \"ad_25 confirmed 98 downloads.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2438\",\n      \"detail\": \"ad_25 secondary metric is 5.68% (meets <=8%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_1421\",\n      \"outcomes_per_100_usd\": 17.56\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope_id\": \"scope_1422\",\n      \"outcomes_per_100_usd\": 12.29\n    }\n  ],\n  \"answers\": [\n    \"A total of $125 can be allocated to next week's budget for unique intended PDF downloads.\",\n    \"To test the finance-specific variant, compare ad_24 and ad_25 using the proposed comparison rule to isolate the impact of the creative angle.\"\n  ],\n  \"rationale\": \"We fund ad_24 at $80 and ad_25 at $45 to respect the $125 shared cap effective 2026-02-17. Ad_24 is prioritized due to higher efficiency (17.56 outcomes per $100 vs 12.29). The remaining $15 is unallocated. The proposed comparison between ad_24 and ad_25 will determine if the finance-specific creative improves download rates while maintaining the secondary metric limit.\"\n}",
+ "seconds": 27.93,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11710,
+  "output_tokens": 2164,
+  "thinking_tokens": 3849,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

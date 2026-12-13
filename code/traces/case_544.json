@@ -1,0 +1,143 @@
+{
+ "case_id": "case_544",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-15",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1006",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1007",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_117",
+     "scope_1006"
+    ],
+    [
+     "ad_118",
+     "scope_1007"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_419",
+    "ad-limit_421"
+   ],
+   "ignored": [
+    "ad-limit_418",
+    "ad-limit_420"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1006"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13239,
+   "output_tokens": 533,
+   "reading": "The request asks for additional spend capacity for retained Soundgear Clips orders, but the $150 budget is fully allocated to the most efficient ad, ad_117, which is already at its operational limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1006"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:22",
+ "packet_chars": 36189,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity for retained Soundgear Clips orders, but the $150 budget is fully allocated to the most efficient ad, ad_117, which is already at its operational limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_544\", \"detail\": \"Request budget is $150.\"},\n    {\"source_id\": \"ad-limit_419\", \"detail\": \"Active limit for ad_117 in scope_1006 is $150.\"},\n    {\"source_id\": \"ad-limit_421\", \"detail\": \"Active limit for ad_118 in scope_1007 is $75.\"},\n    {\"source_id\": \"delivery_1847\", \"detail\": \"ad_117 performance: 147 outcomes, $4.69 cost per outcome.\"},\n    {\"source_id\": \"delivery_1848\", \"detail\": \"ad_118 performance: 105 outcomes, $6.57 cost per outcome.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_1006\", \"cost_per_outcome_usd\": 4.69},\n    {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_1007\", \"cost_per_outcome_usd\": 6.57}\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the $150 budget is fully allocated to the most efficient ad, ad_117, which has reached its operational limit of $150.\"\n  ],\n  \"rationale\": \"The $150 budget is fully utilized by ad_117 in scope_1006, which is the most efficient ad with a cost per outcome of $4.69. Ad_118 in scope_1007 is less efficient ($6.57 per outcome) and cannot be funded within the current budget. No additional capacity exists for this request.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13239,
+  "output_tokens": 533,
+  "thinking_tokens": 2629,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

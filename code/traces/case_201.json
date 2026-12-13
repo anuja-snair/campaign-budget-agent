@@ -1,0 +1,159 @@
+{
+ "case_id": "case_201",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-25",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_760",
+     "eligible": 1,
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_761",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_760"
+    ],
+    [
+     "ad_42",
+     "scope_760"
+    ],
+    [
+     "ad_42",
+     "scope_761"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_208",
+    "ad-limit_209"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_760"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_761"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 45
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11388,
+   "output_tokens": 532,
+   "reading": "The request asks which creative version to fund, where, and how much based on retained Fold8 switcher orders. The default plan allocates $80 to ad_41 in scope_760 and $35 to ad_42 in scope_761, leaving $45 unallocated from the $160 budget.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_760"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_761"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 45,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 32693,
+ "llm_raw": "{\n  \"reading\": \"The request asks which creative version to fund, where, and how much based on retained Fold8 switcher orders. The default plan allocates $80 to ad_41 in scope_760 and $35 to ad_42 in scope_761, leaving $45 unallocated from the $160 budget.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_201\", \"detail\": \"Request budget of $160, objective cost_per_outcome, success event retained_eligible_fold8_switcher_order, secondary metric eligible_fold8_return_rate <= 10%\"},\n    {\"source_id\": \"scope_760\", \"detail\": \"Scope cap $80, eligible=True, ad_41 and ad_42 active limits\"},\n    {\"source_id\": \"scope_761\", \"detail\": \"Scope cap $35, eligible=True, ad_42 delivery\"},\n    {\"source_id\": \"delivery_1476\", \"detail\": \"ad_41 on scope_760 with 224 outcomes and 7.06% secondary return rate\"},\n    {\"source_id\": \"delivery_1477\", \"detail\": \"ad_42 on scope_760 with 128 outcomes and 6.25% secondary return rate\"},\n    {\"source_id\": \"delivery_1478\", \"detail\": \"ad_42 on scope_761 with 80 outcomes and 7.25% secondary return rate\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_41 in scope_760 for $80 and ad_42 in scope_761 for $35.\"\n  ],\n  \"rationale\": \"Funded eligible scopes based on the deterministic engine's lowest cost per retained Fold8 switcher order while respecting scope caps and secondary return rate limits <= 10%. ad_41 in scope_760 and ad_42 in scope_761 qualify with confirmed outcomes and secondary metrics. Remaining budget of $45 stays unallocated.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11388,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

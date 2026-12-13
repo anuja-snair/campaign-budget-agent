@@ -1,0 +1,157 @@
+{
+ "case_id": "case_605",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1053",
+     "eligible": 1,
+     "cap": 72.0
+    },
+    {
+     "scope_id": "scope_1054",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_1053"
+    ],
+    [
+     "ad_68",
+     "scope_1053"
+    ],
+    [
+     "ad_68",
+     "scope_1054"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_466",
+    "ad-limit_467"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1053"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1054"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5908,
+   "output_tokens": 739,
+   "reading": "The request asks to fund the creative with the best performance for fulfilled featured multipack orders, respecting the secondary metric limit of 8% cancellation rate. The performance deck's credit is a distractor; we must rely on the confirmed outcome reports.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1053"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1054"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 12820,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the creative with the best performance for fulfilled featured multipack orders, respecting the secondary metric limit of 8% cancellation rate. The performance deck's credit is a distractor; we must rely on the confirmed outcome reports.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_605\", \"detail\": \"Request for fulfilled featured multipack orders with secondary metric <= 8% cancellation rate.\"},\n    {\"source_id\": \"outcome-report_4030\", \"detail\": \"ad_67 outcomes: 140 (reported 2026-12-02).\"},\n    {\"source_id\": \"outcome-report_4032\", \"detail\": \"ad_68 outcomes: 224 (reported 2026-12-02).\"},\n    {\"source_id\": \"secondary-report_1986\", \"detail\": \"ad_67 secondary rate: 4.65% (meets <= 8%).\"},\n    {\"source_id\": \"secondary-report_1987\", \"detail\": \"ad_68 secondary rate: 5.45% (meets <= 8%).\"},\n    {\"source_id\": \"secondary-report_1988\", \"detail\": \"ad_68 (scope_1054) secondary rate: 5.88% (meets <= 8%).\"},\n    {\"source_id\": \"ad-limit_466\", \"detail\": \"ad_67 cap $72 in scope_1053.\"},\n    {\"source_id\": \"ad-limit_467\", \"detail\": \"ad_68 cap $72 in scope_1053.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_1053\", \"outcomes_per_100_usd\": 21.12},\n    {\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_1053\", \"outcomes_per_100_usd\": 13.2}\n  ],\n  \"answers\": [\n    \"Fund ad_68 in scope_1053 with $72 and in scope_1054 with $35, as it is the top performer with 21.12 outcomes per $100 compared to 13.2 for ad_67.\",\n    \"The total allocation is $107, leaving $38 unallocated.\"\n  ],\n  \"rationale\": \"Ad_68 is the most efficient creative, delivering 21.12 outcomes per $100 in scope_1053 versus 13.2 for ad_67. Both ads meet the secondary cancellation rate limit of 8%. We prioritize ad_68 in both eligible scopes up to their respective caps and budget limits. Ad_67 is excluded from funding because ad_68 is more efficient and consumes the available capacity.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5908,
+  "output_tokens": 739,
+  "thinking_tokens": 119,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_394",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-05",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_895",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_896",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_897",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_192",
+     "scope_896"
+    ],
+    [
+     "ad_193",
+     "scope_896"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_777",
+    "ad-limit_778"
+   ],
+   "ignored": [
+    "ad-limit_773",
+    "ad-limit_774",
+    "ad-limit_775",
+    "ad-limit_776"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_394",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_896"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 14048,
+   "output_tokens": 1222,
+   "reading": "Seattle's pickup placement is reopening with a $130 budget. Ad_193 is the clear winner for the rollout based on the randomized pilot results.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_193",
+     "scope": {
+      "scope_id": "scope_896"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:26",
+ "packet_chars": 37478,
+ "llm_raw": "{\n  \"reading\": \"Seattle's pickup placement is reopening with a $130 budget. Ad_193 is the clear winner for the rollout based on the randomized pilot results.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Order Now' vs 'Install Now'\",\n      \"reference\": \"00:08–00:10\",\n      \"reason\": \"The current 'Install Now' CTA is effective, but testing a more direct 'Order Now' CTA may further improve conversion given the focus on the pickup-time selector.\",\n      \"source_id\": \"ad_193\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_394\",\n      \"arms\": [\n        \"ad_193\",\n        \"ad_192\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Ad_193 (arm_01) outperformed ad_192 (arm_02) with 38 outcomes vs 28 outcomes, both maintaining a safe 7-day uninstall rate (6.54% and 5.13% respectively, both <= 10%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Install Now (Current)\",\n        \"Order Now (New)\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"offer\",\n        \"destination\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to 'Order Now' if primary cost-per-outcome improves and secondary uninstall rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_394\",\n      \"detail\": \"Request budget of $130 for Seattle pickup placement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5221\",\n      \"detail\": \"Ad_193 achieved 38 outcomes in the pilot.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5220\",\n      \"detail\": \"Ad_192 achieved 28 outcomes in the pilot.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1759\",\n      \"detail\": \"Ad_193 secondary uninstall rate is 6.54% (<= 10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1758\",\n      \"detail\": \"Ad_192 secondary uninstall rate is 5.13% (<= 10%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_778\",\n      \"detail\": \"Ad_193 active limit of $130.\"\n    },\n    {\n      \"source_id\": \"ad_193\",\n      \"detail\": \"Creative timeline shows pickup time selector at 00:05–00:06.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"scope_id\": \"scope_896\",\n      \"cost_per_outcome_usd\": 15.62\n    },\n    {\n      \"ad_variant_id\": \"ad_192\",\n      \"scope_id\": \"scope_896\",\n      \"cost_per_outcome_usd\": 21.19\n    }\n  ],\n  \"answers\": [\n    \"Ad_193 should run next as it is the most efficient performer.\",\n    \"The comparison established that ad_193 (with 'Install Now' CTA) generated 38 outcomes compared to 28 for ad_192 (with 'Learn More' CTA), both meeting the secondary uninstall limit.\",\n    \"The creative handoff requires a visible pickup-time selector, which is confirmed in ad_193 at 00:05–00:06.\",\n    \"Ad_193 is ready to go live today with the approved 'Install Now' CTA.\"\n  ],\n  \"rationale\": \"Ad_193 is the most efficient creative, delivering outcomes at $15.62 compared to $21.19 for ad_192. Both ads meet the secondary uninstall rate limit of 10%. Ad_193 is fully compliant with the required pickup-time selector visibility (00:05–00:06). The budget of $130 is fully allocated to ad_193 to maximize outcomes.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14048,
+  "output_tokens": 1222,
+  "thinking_tokens": 1353,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

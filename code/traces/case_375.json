@@ -1,0 +1,153 @@
+{
+ "case_id": "case_375",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-04",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1415",
+     "eligible": 1,
+     "cap": 110.0
+    },
+    {
+     "scope_id": "scope_1416",
+     "eligible": 1,
+     "cap": 90.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_1415"
+    ],
+    [
+     "ad_114",
+     "scope_1416"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_554",
+    "ad-limit_555"
+   ],
+   "ignored": [
+    "ad-limit_553",
+    "ad-limit_556"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1415"
+     },
+     "allocation_usd": 82
+    },
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_1416"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11004,
+   "output_tokens": 843,
+   "reading": "The client asks about leftover budget ($145) and how to support verified first published projects and test a second variant later, given changing shared caps. The default plan allocates $82 to ad_113 and $63 to ad_114, totaling $145.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1415"
+     },
+     "allocation_usd": 82
+    },
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_1416"
+     },
+     "allocation_usd": 63
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 29132,
+ "llm_raw": "{\n  \"reading\": \"The client asks about leftover budget ($145) and how to support verified first published projects and test a second variant later, given changing shared caps. The default plan allocates $82 to ad_113 and $63 to ad_114, totaling $145.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"workflow check timing\",\n      \"proposed_change\": \"Test placing the workflow check instruction earlier in the video or copy timeline.\",\n      \"reference\": \"00:01-00:05\",\n      \"reason\": \"Draft creative question asks when the workflow check should appear in the ad.\",\n      \"source_id\": \"case_375\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_113\", \"ad_114\"],\n      \"varied\": [\"workflow check timing and placement\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"copy core\", \"CTA\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if primary cost per verified project improves and secondary failure rate stays under 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_375\", \"detail\": \"Request details including budget of $145, decision deadline, and success event.\"},\n    {\"source_id\": \"campaign_24\", \"detail\": \"Campaign brief for Lovable targeting first-time builders.\"},\n    {\"source_id\": \"scope_1415\", \"detail\": \"Scope 1415 cap $110, active ad limit ad-limit_554 of $82 for ad_113.\"},\n    {\"source_id\": \"scope_1416\", \"detail\": \"Scope 1416 cap $90, active ad limit ad-limit_555 of $63 for ad_114.\"},\n    {\"source_id\": \"delivery_2420\", \"detail\": \"Ad 113 delivery report showing spend $664.2 and 102 outcomes.\"},\n    {\"source_id\": \"secondary-report_2431\", \"detail\": \"Ad 113 secondary failure rate 7.69% meeting <=10%.\"},\n    {\"source_id\": \"delivery_2421\", \"detail\": \"Ad 114 delivery report showing spend $664.2 and 66 outcomes.\"},\n    {\"source_id\": \"secondary-report_2432\", \"detail\": \"Ad 114 secondary failure rate 7.45% meeting <=10%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The current rollout allocates $82 to ad_113 in scope_1415 and $63 to ad_114 in scope_1416, exhausting the $145 budget.\",\n    \"The second variant can be tested by running an A/B test comparing workflow check placements once approved.\"\n  ],\n  \"rationale\": \"The $145 budget is fully allocated to ad_113 ($82) and ad_114 ($63) based on active spend clearances and confirmed eligible scopes meeting the secondary failure rate limit under 10%. Unsupported money remains unallocated, and future testing will use approved variations once current runs settle.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11004,
+  "output_tokens": 843,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

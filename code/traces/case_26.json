@@ -1,0 +1,185 @@
+{
+ "case_id": "case_26",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-23",
+   "budget": 162.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_107",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_113",
+     "eligible": 1,
+     "cap": 87.0
+    },
+    {
+     "scope_id": "scope_56",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_70",
+     "eligible": 1,
+     "cap": 105.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_118",
+     "scope_113"
+    ],
+    [
+     "ad_120",
+     "scope_113"
+    ],
+    [
+     "ad_117",
+     "scope_70"
+    ],
+    [
+     "ad_120",
+     "scope_70"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_06"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 25
+    },
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_113"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 19967,
+   "output_tokens": 494,
+   "reading": "The request asks to show a spending order respecting Florida's ad cap, moving budget to California, and finding remaining Florida delivery that takes the balance, while counting retained Soundgear Clips orders.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 25
+    },
+    {
+     "ad_variant_id": "ad_120",
+     "scope": {
+      "scope_id": "scope_113"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_70"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:08:35",
+ "packet_chars": 50523,
+ "llm_raw": "{\n  \"reading\": \"The request asks to show a spending order respecting Florida's ad cap, moving budget to California, and finding remaining Florida delivery that takes the balance, while counting retained Soundgear Clips orders.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_26\", \"detail\": \"Request for budget $162.0, success event retained_eligible_soundgear_clips_order, secondary return_rate <= 12%\"},\n    {\"source_id\": \"scope_70\", \"detail\": \"US Florida scope cap is $105, ad_120 active limit $25 max spend\"},\n    {\"source_id\": \"scope_113\", \"detail\": \"US California scope cap is $87\"},\n    {\"source_id\": \"delivery_430\", \"detail\": \"ad_120 in Florida delivered spend $72, outcomes 16, secondary 5.88%\"},\n    {\"source_id\": \"delivery_422\", \"detail\": \"ad_120 in California delivered spend $82, outcomes 17, secondary 5.56%\"},\n    {\"source_id\": \"delivery_432\", \"detail\": \"ad_117 in Florida delivered spend $64, outcomes 9, secondary 10.0%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The spending order allocates $25 to ad_120 in Florida (hitting its cap), $87 to ad_120 in California (filling the California slot), and the remaining $50 to ad_117 in Florida.\"\n  ],\n  \"rationale\": \"We fund eligible scopes based on lowest cost per outcome. California scope_113 is filled first up to its $87 cap with ad_120. Florida scope_70 funds ad_120 up to its $25 ad limit, and the remaining $50 budget balance goes to ad_117 in Florida.\"\n}",
+ "seconds": 22.95,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 19967,
+  "output_tokens": 494,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

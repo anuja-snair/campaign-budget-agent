@@ -1,0 +1,24 @@
+{
+ "summary": "An image showing the interior of a server room or data center with rows of server racks and a raised floor.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "multiple server racks",
+  "server units"
+ ],
+ "setting": "Data center or server room with bright overhead lighting, metallic server racks, and a raised grid floor.",
+ "text_in_creative": [],
+ "cta_on_screen": null,
+ "notable_details": "Wide-angle perspective looking down a corridor between server racks; clean, modern industrial setting.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1507,
+  "output_tokens": 155,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/nvidia/ai-factory-roi-1124811817134233.jpg",
+ "kind": "image",
+ "duration_s": null
+}

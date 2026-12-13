@@ -1,0 +1,57 @@
+{
+ "summary": "A video featuring a man talking about working faster in an office setting, ending with the Cursor brand logo.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:03",
+   "visual": "A man in a green sweater sitting at a wooden table in an office, talking.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:03",
+   "end": "00:07",
+   "visual": "Close-up of a different man in a dark blue sweater talking.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:07",
+   "end": "00:25",
+   "visual": "Man in a dark blue sweater sitting in front of a laptop, talking and gesturing.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:25",
+   "end": "00:27",
+   "visual": "White background with the Cursor logo appearing.",
+   "on_screen_text": "CURSOR"
+  }
+ ],
+ "product_first_visible": "00:27",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "Actor / Speaker",
+   "action": "Sitting at a table and talking"
+  }
+ ],
+ "objects": [
+  {
+   "count": "1",
+   "item": "laptop"
+  }
+ ],
+ "setting": "Office setting with a whiteboard and framed pictures on the wall.",
+ "text_in_creative": "CURSOR",
+ "cta_on_screen": null,
+ "notable_details": "Vertical video format, features conversational testimonials or talking-head style.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 31435,
+  "output_tokens": 438,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/cursor/review-agent-work-faster-1594766782215046.mp4",
+ "kind": "video",
+ "duration_s": 27.86
+}

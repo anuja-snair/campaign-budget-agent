@@ -1,0 +1,154 @@
+{
+ "case_id": "case_573",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-08",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1339",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1340",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1341",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_1340"
+    ],
+    [
+     "ad_114",
+     "scope_1340"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1340"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11194,
+   "output_tokens": 637,
+   "reading": "Delivery 2321 provides no performance data and is ineligible, so it cannot serve as a benchmark; spending should be concentrated in the only eligible scope, scope_1340.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1339",
+     "reason": "Scope is ineligible and lacks outcome data.",
+     "source_id": "delivery_2321"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1341",
+     "reason": "Scope is ineligible.",
+     "source_id": "delivery_2320"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1340"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1339",
+    "scope_1341"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:06",
+ "packet_chars": 29440,
+ "llm_raw": "{\n  \"reading\": \"Delivery 2321 provides no performance data and is ineligible, so it cannot serve as a benchmark; spending should be concentrated in the only eligible scope, scope_1340.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1339\",\n      \"reason\": \"Scope is ineligible and lacks outcome data.\",\n      \"source_id\": \"delivery_2321\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1341\",\n      \"reason\": \"Scope is ineligible.\",\n      \"source_id\": \"delivery_2320\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2321\",\n      \"detail\": \"Reference extract for review; shows no outcome or secondary metric reports, making it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1340\",\n      \"detail\": \"The only eligible scope; ad_113 ($4.26/outcome) and ad_114 ($5.57/outcome) are both eligible.\"\n    },\n    {\n      \"source_id\": \"case_573\",\n      \"detail\": \"Budget of $145 allocated to the most efficient ad, ad_113.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope_id\": \"scope_1340\",\n      \"cost_per_outcome_usd\": 4.26\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope_id\": \"scope_1340\",\n      \"cost_per_outcome_usd\": 5.57\n    }\n  ],\n  \"answers\": [\n    \"Delivery 2321 is not a usable benchmark because it lacks outcome and secondary metric reports.\",\n    \"Spend the full $145 budget on ad_113 in scope_1340, which is the most efficient eligible option.\"\n  ],\n  \"rationale\": \"Delivery 2321 is ineligible and lacks performance data, so it cannot be used as a benchmark. We fund ad_113 in scope_1340 because it has the lowest cost per outcome ($4.26) among eligible options. Ad_114 is also eligible but less efficient ($5.57), and other scopes are ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11194,
+  "output_tokens": 637,
+  "thinking_tokens": 1235,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

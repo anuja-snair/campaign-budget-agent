@@ -1,0 +1,130 @@
+{
+ "case_id": "case_149",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-25",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_393",
+     "eligible": 1,
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_393"
+    ],
+    [
+     "ad_132",
+     "scope_393"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_86"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_393"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4464,
+   "output_tokens": 452,
+   "reading": "The request asks to commit the remaining $120 budget for case_149. The default plan allocates the full $120 to ad_131 in scope_393.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_393"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 8858,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit the remaining $120 budget for case_149. The default plan allocates the full $120 to ad_131 in scope_393.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_149\", \"detail\": \"Budget is $120, objective is cost_per_outcome for verified_first_sandbox_campaign_published.\"},\n    {\"source_id\": \"scope_393\", \"detail\": \"Eligible scope with cap $120 containing ad_131 and ad_132.\"},\n    {\"source_id\": \"outcome-report_1857\", \"detail\": \"ad_131 achieved 19 qualifying outcomes.\"},\n    {\"source_id\": \"secondary-report_981\", \"detail\": \"ad_131 secondary failure rate is 7.28%, meeting the <=10% limit.\"},\n    {\"source_id\": \"ad_131\", \"detail\": \"Primary cost per outcome is 5.82, better than ad_132's 11.05.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Yes, we can commit the last $120 today to ad_131 in scope_393, which yields the lowest cost per outcome at 5.82.\"\n  ],\n  \"rationale\": \"Commit the $120 budget to ad_131 in scope_393 because it has a confirmed lower cost per outcome ($5.82 vs $11.05) and fully meets the secondary failure rate limit (7.28% <= 10%). ad_132 is bypassed due to a higher cost per outcome and its ad limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4464,
+  "output_tokens": 452,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

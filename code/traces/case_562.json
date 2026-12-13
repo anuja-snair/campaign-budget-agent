@@ -1,0 +1,135 @@
+{
+ "case_id": "case_562",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_623",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_624",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_623"
+    ],
+    [
+     "ad_55",
+     "scope_623"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_623"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5299,
+   "output_tokens": 547,
+   "reading": "The request asks to allocate $130 to the best-performing creative in scope_623, optimizing for cost per attended qualified demo while maintaining a no-show rate of 20% or less.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_623"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 11076,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $130 to the best-performing creative in scope_623, optimizing for cost per attended qualified demo while maintaining a no-show rate of 20% or less.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_562\", \"detail\": \"Request for $130 budget allocation for attended qualified token spend demos with a 20% no-show rate cap.\"},\n    {\"source_id\": \"scope_623\", \"detail\": \"Eligible scope with $130 cap; ad_54 and ad_55 are eligible.\"},\n    {\"source_id\": \"delivery_1264\", \"detail\": \"ad_54 performance in scope_623: cost per outcome $4.27, no-show rate 20.0% (meets limit).\"},\n    {\"source_id\": \"delivery_1265\", \"detail\": \"ad_55 performance in scope_623: cost per outcome $5.80, no-show rate 18.0% (meets limit).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_623\", \"cost_per_outcome_usd\": 4.27},\n    {\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_623\", \"cost_per_outcome_usd\": 5.80}\n  ],\n  \"answers\": [\n    \"Ad_54 earns the next $130 because it has a lower cost per attended qualified demo ($4.27) compared to ad_55 ($5.80) while meeting the 20% no-show rate limit.\"\n  ],\n  \"rationale\": \"Ad_54 is the most efficient performer in scope_623 with a cost per outcome of $4.27, which is lower than ad_55's $5.80. Both ads meet the secondary metric requirement of a no-show rate <= 20%. Since ad_54 is the top performer, the entire $130 budget is allocated to it.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5299,
+  "output_tokens": 547,
+  "thinking_tokens": 134,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

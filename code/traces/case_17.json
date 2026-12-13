@@ -1,0 +1,167 @@
+{
+ "case_id": "case_17",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-10",
+   "budget": 128.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_114",
+     "eligible": 1,
+     "cap": 69.0
+    },
+    {
+     "scope_id": "scope_13",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_63",
+     "eligible": 1,
+     "cap": 71.0
+    },
+    {
+     "scope_id": "scope_84",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_73",
+     "scope_114"
+    ],
+    [
+     "ad_73",
+     "scope_63"
+    ],
+    [
+     "ad_71",
+     "scope_63"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_02",
+    "ad-limit_03",
+    "ad-limit_04"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_73",
+     "scope": {
+      "scope_id": "scope_114"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_63"
+     },
+     "allocation_usd": 59
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 9670,
+   "output_tokens": 476,
+   "reading": "The question asks to identify which message can travel between markets and which placement has a hard stop based on approval records, and give both city bookings using receipt-verified purchases.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_73",
+     "scope": {
+      "scope_id": "scope_114"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_63"
+     },
+     "allocation_usd": 59
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:27",
+ "packet_chars": 21377,
+ "llm_raw": "{\n  \"reading\": \"The question asks to identify which message can travel between markets and which placement has a hard stop based on approval records, and give both city bookings using receipt-verified purchases.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_17\", \"detail\": \"Request for case_17 with budget $128.0 and success event verified_eligible_in_store_purchase.\"},\n    {\"source_id\": \"scope_114\", \"detail\": \"Parbhani scope_114 funded ad_73 with allocation $69.\"},\n    {\"source_id\": \"scope_63\", \"detail\": \"Nashik scope_63 funded ad_71 with allocation $59.\"},\n    {\"source_id\": \"ad-limit_02\", \"detail\": \"Active ad limit for ad_71 in scope_114 setting max $0 because the creative names the other market's parlour.\"},\n    {\"source_id\": \"ad-limit_04\", \"detail\": \"Active ad limit for ad_72 in scope_63 setting max $0 because the creative names the other market's parlour.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The generic message (ad_73) and local creative can travel, while ads naming the incorrect specific market parlour have a hard stop.\",\n    \"Both city bookings using receipt-verified purchases are ad_73 in Parbhani ($69) and ad_71 in Nashik ($59).\"\n  ],\n  \"rationale\": \"We fund eligible scopes respecting active ad limits where creatives match the local market. Ad_73 is funded in Parbhani (scope_114) for $69 and ad_71 is funded in Nashik (scope_63) for $59, totaling the $128 budget. Ads naming the wrong city's parlour are restricted by active ad limits.\"\n}",
+ "seconds": 22.63,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9670,
+  "output_tokens": 476,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

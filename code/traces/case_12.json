@@ -1,0 +1,165 @@
+{
+ "case_id": "case_12",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_101",
+     "eligible": 1,
+     "cap": 75.0
+    },
+    {
+     "scope_id": "scope_102",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_41",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_46",
+     "eligible": 1,
+     "cap": 89.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_53",
+     "scope_101"
+    ],
+    [
+     "ad_50",
+     "scope_101"
+    ],
+    [
+     "ad_53",
+     "scope_46"
+    ],
+    [
+     "ad_50",
+     "scope_46"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_101"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_46"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 14712,
+   "output_tokens": 652,
+   "reading": "The request asks to commit $125 across eligible Northeast and Midwest inventory using net contribution per dollar of observed ad spend for bookable winners, following the default plan allocations.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_101"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_53",
+     "scope": {
+      "scope_id": "scope_46"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:06:50",
+ "packet_chars": 36068,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit $125 across eligible Northeast and Midwest inventory using net contribution per dollar of observed ad spend for bookable winners, following the default plan allocations.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_12\", \"detail\": \"Budget of $125.0, success_event is retained_eligible_playset_order, outcome value is $26.0, secondary metric playset_return_rate <= 13%\"},\n    {\"source_id\": \"scope_101\", \"detail\": \"Eligible Midwest scope with scope_cap $75; ad_53 qualifies with spend $61, outcomes 15, primary $329.0, secondary 6.25% <= 13%\"},\n    {\"source_id\": \"scope_46\", \"detail\": \"Eligible Northeast scope with scope_cap $89; ad_53 qualifies with spend $73, outcomes 16, primary $343.0, secondary 5.88% <= 13%\"},\n    {\"source_id\": \"delivery_194\", \"detail\": \"ad_53 on scope_101 spend $61, outcome-report_388=15, secondary-report_216=6.25%\"},\n    {\"source_id\": \"delivery_186\", \"detail\": \"ad_53 on scope_46 spend $73, outcome-report_372=16, secondary-report_207=5.88%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_53\", \"scope_id\": \"scope_101\", \"net_contribution_per_dollar\": 4.39},\n    {\"ad_variant_id\": \"ad_53\", \"scope_id\": \"scope_46\", \"net_contribution_per_dollar\": 3.70}\n  ],\n  \"answers\": [\n    \"Reserve $75 in scope_101 and $50 in scope_46 for ad_53.\",\n    \"Net contribution per dollar of observed ad spend is $4.39 for ad_53 in scope_101 and $3.70 for ad_53 in scope_46.\"\n  ],\n  \"rationale\": \"Funded eligible scopes 101 and 46 using ad_53 up to the $125 budget limit based on confirmed primary and secondary metrics. Ad_53 meets the return rate limit of <=13% with positive net contribution per dollar. Other ads were excluded due to failing secondary limits or pending reports.\"\n}",
+ "seconds": 22.63,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14712,
+  "output_tokens": 652,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_528",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_211",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_212",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_211"
+    ],
+    [
+     "ad_174",
+     "scope_211"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_528",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_174",
+     "scope": {
+      "scope_id": "scope_211"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5706,
+   "output_tokens": 1095,
+   "reading": "The request asks to apply a creative edit based on the A/B test results for fulfilled first app orders in Colorado. The A/B test (ab-test_528) confirms that ad_174 (the treatment) outperforms ad_97 (the control) in cost per outcome while maintaining a safe uninstall rate.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_212",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_212"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_174",
+     "scope": {
+      "scope_id": "scope_211"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_212"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:09",
+ "packet_chars": 12167,
+ "llm_raw": "{\n  \"reading\": \"The request asks to apply a creative edit based on the A/B test results for fulfilled first app orders in Colorado. The A/B test (ab-test_528) confirms that ad_174 (the treatment) outperforms ad_97 (the control) in cost per outcome while maintaining a safe uninstall rate.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_212\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_212\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the current treatment copy: 'Check the PUMA app for products you can order during the drop. Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.'\",\n      \"reference\": \"ad_174 copy\",\n      \"reason\": \"The A/B test (ab-test_528) confirms this copy (Arm B) achieved a lower cost per outcome ($3.31) compared to the control ($5.80) while meeting the secondary metric limit.\",\n      \"source_id\": \"ab-test_528\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_528\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_174) is the winner with a primary cost of $3.31 per outcome vs $5.80 for Arm A (ad_97). Both arms met the secondary limit of <=10% (8.85% for Arm B vs 9.47% for Arm A).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_528\",\n      \"detail\": \"Request budget is $130 for Colorado (scope_211).\"\n    },\n    {\n      \"source_id\": \"scope_211\",\n      \"detail\": \"Scope 211 is eligible with a $130 cap.\"\n    },\n    {\n      \"source_id\": \"ab-test_528\",\n      \"detail\": \"A/B test confirms ad_174 (Arm B) primary cost $3.31, secondary 8.85% <= 10%.\"\n    },\n    {\n      \"source_id\": \"delivery_652\",\n      \"detail\": \"ad_174 performance: 147 outcomes, $486.92 spend, 8.85% uninstall rate.\"\n    },\n    {\n      \"source_id\": \"delivery_651\",\n      \"detail\": \"ad_97 performance: 84 outcomes, $486.92 spend, 9.47% uninstall rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope_id\": \"scope_211\",\n      \"cost_per_outcome_usd\": 3.31\n    },\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_211\",\n      \"cost_per_outcome_usd\": 5.8\n    }\n  ],\n  \"answers\": [\n    \"Yes, the team can apply the creative edit from ad_174 in Colorado as it is the proven winner from the A/B test.\",\n    \"The A/B test confirms ad_174 achieved a cost per outcome of $3.31 with an 8.85% uninstall rate, outperforming the control.\"\n  ],\n  \"rationale\": \"The A/B test (ab-test_528) demonstrates that ad_174 is significantly more efficient than ad_97, with a cost per outcome of $3.31 versus $5.80. Both ads met the secondary uninstall rate limit of 10%. Since ad_174 is the superior performer, the team should proceed with its copy for the next flight in Colorado.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11517,
+  "output_tokens": 1963,
+  "thinking_tokens": 1461,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

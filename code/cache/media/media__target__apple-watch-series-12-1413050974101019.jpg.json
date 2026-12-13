@@ -1,0 +1,29 @@
+{
+ "summary": "An advertisement for the Apple Watch Series 12 highlighting its heart rate sensing accuracy, showing two views of a brown smartwatch against a white background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "two smartwatches with brown metallic mesh bands"
+ ],
+ "setting": "Plain white background",
+ "text_in_creative": [
+  "New",
+  "The most accurate heart rate sensing in a wearable.",
+  "62 bpm",
+  "WATCH SERIES 12",
+  "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Product shot showing both the front screen with a heart rate display and the back sensor glowing green. Minimalist Apple ad style.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1521,
+  "output_tokens": 258,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/target/apple-watch-series-12-1413050974101019.jpg",
+ "kind": "image",
+ "duration_s": null
+}

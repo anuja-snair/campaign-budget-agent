@@ -1,0 +1,147 @@
+{
+ "case_id": "case_571",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-09",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_628",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_629",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_23",
+     "scope_628"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_123"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_628"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8080,
+   "output_tokens": 867,
+   "reading": "The campaign has one qualified ad (ad_23) in scope_628, which is capped at $67, leaving $68 unallocated. As ad_21 has zero confirmed outcomes in scope_628, a creative test is recommended to address the performance gap.",
+   "exclusions": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_628",
+     "reason": "Zero confirmed outcomes; does not meet primary metric requirement.",
+     "source_id": "delivery_1272"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_628"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_21",
+     "scope_628"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:02",
+ "packet_chars": 20970,
+ "llm_raw": "{\n  \"reading\": \"The campaign has one qualified ad (ad_23) in scope_628, which is capped at $67, leaving $68 unallocated. As ad_21 has zero confirmed outcomes in scope_628, a creative test is recommended to address the performance gap.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_21\",\n      \"scope_id\": \"scope_628\",\n      \"reason\": \"Zero confirmed outcomes; does not meet primary metric requirement.\",\n      \"source_id\": \"delivery_1272\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Concept\",\n      \"proposed_change\": \"Develop an animated creative featuring a festive, shushing Santa character, mirroring the visual style of the high-performing ad_23.\",\n      \"reference\": \"00:00–00:10 (ad_23)\",\n      \"reason\": \"Current ad_21 (postal worker) has zero confirmed outcomes in scope_628, while the animated style of ad_23 is driving confirmed claims.\",\n      \"source_id\": \"delivery_1273\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21_current\",\n        \"ad_21_new_animated\"\n      ],\n      \"varied\": [\n        \"creative_style\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"Switch to the new creative if the primary metric (cost per confirmed free-gift claim) improves and the secondary metric (rejected_eligible_area_claim_rate) remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_571\",\n      \"detail\": \"Request budget of $135 and success criteria.\"\n    },\n    {\n      \"source_id\": \"delivery_1272\",\n      \"detail\": \"ad_21 in scope_628 has 0 confirmed outcomes and 5.97% secondary rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1273\",\n      \"detail\": \"ad_23 in scope_628 has 60 confirmed outcomes and 6.06% secondary rate.\"\n    },\n    {\n      \"source_id\": \"ad-limit_123\",\n      \"detail\": \"Active limit of $67 for ad_23 in scope_628.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_628\",\n      \"confirmed_outcomes\": 0\n    }\n  ],\n  \"answers\": [\n    \"We can commit $67 to ad_23 in scope_628.\",\n    \"A creative test for ad_21 is recommended because the current cohort has a settled count of zero confirmed outcomes.\"\n  ],\n  \"rationale\": \"ad_23 is the only qualified ad in an eligible scope and is capped at $67. ad_21 is excluded from funding due to zero confirmed outcomes. A creative test is proposed for ad_21 to address the lack of performance, as the current postal worker creative is not converting.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8080,
+  "output_tokens": 867,
+  "thinking_tokens": 1696,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

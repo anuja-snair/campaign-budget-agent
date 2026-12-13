@@ -1,0 +1,156 @@
+{
+ "case_id": "case_500",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-11",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1435",
+     "eligible": 1,
+     "cap": 90.0
+    },
+    {
+     "scope_id": "scope_1436",
+     "eligible": 1,
+     "cap": 75.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_1435"
+    ],
+    [
+     "ad_140",
+     "scope_1436"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_594",
+    "ad-limit_595"
+   ],
+   "ignored": [
+    "ad-limit_593",
+    "ad-limit_596"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1435"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_1436"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7035,
+   "output_tokens": 755,
+   "reading": "The client has $130 available, which matches the combined ad limits for the two active, eligible ads, leaving no unallocated budget for immediate testing.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1435"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_1436"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_594",
+    "ad_limit_595"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:27:46",
+ "packet_chars": 17332,
+ "llm_raw": "{\n  \"reading\": \"The client has $130 available, which matches the combined ad limits for the two active, eligible ads, leaving no unallocated budget for immediate testing.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Use this variant to test the impact of the explicit verification cue on workflow completion rates.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\",\n      \"reason\": \"This copy directly addresses the draft question regarding whether a result verification cue improves completed practice runs.\",\n      \"source_id\": \"ad_187\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_187\"\n      ],\n      \"varied\": [\n        \"copy (verification cue)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to ad_187 if the primary cost per outcome is lower and the secondary verification failure rate remains <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_500\",\n      \"detail\": \"Request budget of $130 and success event definition.\"\n    },\n    {\n      \"source_id\": \"ad_limit_594\",\n      \"detail\": \"Active limit for ad_139 in scope_1435 is $75.\"\n    },\n    {\n      \"source_id\": \"ad_limit_595\",\n      \"detail\": \"Active limit for ad_140 in scope_1436 is $55.\"\n    },\n    {\n      \"source_id\": \"delivery_2443\",\n      \"detail\": \"ad_139 secondary metric 9.15% meets <= 12% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2444\",\n      \"detail\": \"ad_140 secondary metric 8.93% meets <= 12% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"You can allocate $75 to ad_139 and $55 to ad_140, totaling $130.\",\n    \"To test the verification cue, run a comparison between ad_139 and ad_187 once additional budget becomes available.\"\n  ],\n  \"rationale\": \"Both ad_139 and ad_140 are eligible and meet the secondary metric limit of 12%. Their combined active limits of $75 and $55 exactly match the $130 budget and the shared cap. No budget remains for testing, so the proposed comparison between ad_139 and ad_187 should be scheduled for a future budget cycle.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7035,
+  "output_tokens": 755,
+  "thinking_tokens": 1443,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

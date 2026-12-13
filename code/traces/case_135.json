@@ -1,0 +1,127 @@
+{
+ "case_id": "case_135",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-09",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_384",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_385",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_384"
+    ],
+    [
+     "ad_61",
+     "scope_384"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_384"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 3827,
+   "output_tokens": 422,
+   "reading": "The client asks why announcements scheduled (funnel count) and final confirmed results (outcomes) disagree, and where the next $135 should go.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_384"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 5884,
+ "llm_raw": "{\n  \"reading\": \"The client asks why announcements scheduled (funnel count) and final confirmed results (outcomes) disagree, and where the next $135 should go.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_135\", \"detail\": \"Request for budget allocation of $135 under success event first_confirmed_two_channel_cross_post.\"},\n    {\"source_id\": \"scope_384\", \"detail\": \"Eligible scope with scope_cap=$135.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"Best performing ad in scope_384 with primary cost of $5.72 and secondary failure rate of 9.3%.\"},\n    {\"source_id\": \"delivery_899\", \"detail\": \"Delivered ad_61 with 344 scheduled announcements and 68 confirmed outcomes.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Announcements scheduled differ from final results because some scheduled posts fail to confirm on both channels or are excluded when repeated runs occur by the same workspace.\",\n    \"The next $135 should go entirely to ad_61 in scope_384, which yields the lowest cost per outcome at $5.72.\"\n  ],\n  \"rationale\": \"The remaining $135 budget is allocated to ad_61 in scope_384 because it is the most efficient eligible ad with a confirmed primary cost of $5.72 and a secondary failure rate of 9.3%, meeting the <=12% limit. Discrepancies between scheduled announcements and final outcomes are due to unconfirmed channels or duplicate workspace runs.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 3827,
+  "output_tokens": 422,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "case_id": "case_23",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-19",
+   "budget": 137.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_06",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_59",
+     "eligible": 1,
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_79",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_98",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_103",
+     "scope_59"
+    ],
+    [
+     "ad_106",
+     "scope_59"
+    ],
+    [
+     "ad_101",
+     "scope_59"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_103",
+     "scope": {
+      "scope_id": "scope_59"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 60
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 12743,
+   "output_tokens": 640,
+   "reading": "The request asks to compare cancellations of the apparent volume winner in Orange County (ad_102) with the ad we would actually buy (ad_103), and determine how much of the $137 budget can go into the available pickup window.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_103",
+     "scope": {
+      "scope_id": "scope_59"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 60,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:08:13",
+ "packet_chars": 30469,
+ "llm_raw": "{\n  \"reading\": \"The request asks to compare cancellations of the apparent volume winner in Orange County (ad_102) with the ad we would actually buy (ad_103), and determine how much of the $137 budget can go into the available pickup window.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_23\", \"detail\": \"Budget is $137.0, objective is cost_per_outcome, success event is fulfilled_paid_featured_tiramisu_drink_order, secondary metric is paid_pickup_cancellation_rate <= 9%\"},\n    {\"source_id\": \"scope_59\", \"detail\": \"Orange County scope cap is $77; ad_103 meets secondary limit (4.55%, 1/22) and qualifies with spend $77; ad_102 fails secondary limit (19.35%, 6/31)\"},\n    {\"source_id\": \"scope_79\", \"detail\": \"Los Angeles scope cap is $0 (ran out of slots)\"},\n    {\"source_id\": \"secondary-report_423\", \"detail\": \"ad_102 cancellation rate in Orange County scope_59 is 19.35% (6/31), failing the <=9% limit\"},\n    {\"source_id\": \"secondary-report_424\", \"detail\": \"ad_103 cancellation rate in Orange County scope_59 is 4.55% (1/22), meeting the <=9% limit\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"In Orange County, ad_102 (the apparent winner on fulfilled volume) had a paid pickup cancellation rate of 19.35% (6 out of 31), which fails the 9% limit.\",\n    \"The ad we would actually buy in Orange County is ad_103, which achieved a cancellation rate of 4.55% (1 out of 22), meeting the limit.\",\n    \"Out of the $137 budget, $77 can go into the available pickup window in Orange County (scope_59) for ad_103, leaving $60 unallocated.\"\n  ],\n  \"rationale\": \"Los Angeles is closed due to a scope cap of $0. In Orange County (scope_59), ad_102 delivered high volume but failed the cancellation rate limit at 19.35%, whereas ad_103 qualified with a cancellation rate of 4.55% and is funded up to the scope cap of $77, leaving $60 unallocated.\"\n}",
+ "seconds": 22.53,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12743,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "case_id": "case_580",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-05",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_634",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_635",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_82",
+     "scope_634"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_634"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8108,
+   "output_tokens": 649,
+   "reading": "The request asks for the allocation of the next $160 for fulfilled first grocery orders, subject to a 10% substitution rate cap. Ad 82 is the only eligible creative that meets the secondary metric limit.",
+   "exclusions": [
+    {
+     "ad_id": "ad_81",
+     "scope_id": "scope_634",
+     "reason": "Substitution rate of 11.0% exceeds the 10% limit.",
+     "source_id": "secondary-report_1350"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_634"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_81",
+     "scope_634"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:33",
+ "packet_chars": 21546,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the allocation of the next $160 for fulfilled first grocery orders, subject to a 10% substitution rate cap. Ad 82 is the only eligible creative that meets the secondary metric limit.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_81\",\n      \"scope_id\": \"scope_634\",\n      \"reason\": \"Substitution rate of 11.0% exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_1350\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_580\",\n      \"detail\": \"Request for $160 allocation with 10% substitution rate limit.\"\n    },\n    {\n      \"source_id\": \"scope_634\",\n      \"detail\": \"Eligible scope with $160 cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1350\",\n      \"detail\": \"ad_81 substitution rate 11.0% (121/1100) fails limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1351\",\n      \"detail\": \"ad_82 substitution rate 8.0% (96/1200) meets limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2695\",\n      \"detail\": \"ad_82 confirmed outcomes: 144.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope_id\": \"scope_634\",\n      \"substitution_rate_pct\": 8.0\n    },\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope_id\": \"scope_634\",\n      \"substitution_rate_pct\": 11.0\n    }\n  ],\n  \"answers\": [\n    \"Ad 82 is the only creative that qualifies for the $160 allocation, as it is the only one in an eligible scope that meets the 10% substitution rate limit.\"\n  ],\n  \"rationale\": \"Ad 82 is funded in scope 634 because it meets the secondary metric limit of 10% with an actual rate of 8.0%. Ad 81 is excluded from scope 634 because its substitution rate of 11.0% exceeds the 10% limit. Scope 635 is ineligible for this buy.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8108,
+  "output_tokens": 649,
+  "thinking_tokens": 1059,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

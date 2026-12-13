@@ -1,0 +1,162 @@
+{
+ "case_id": "case_407",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1279",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1280",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_1279"
+    ],
+    [
+     "ad_51",
+     "scope_1279"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1279"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8268,
+   "output_tokens": 901,
+   "reading": "The request asks to fund ads in the placement review (scope_1279) and evaluate a delivery promise callout. The placement review requires 'Country Home' play-focused creative, which excludes ad_50 (Cozy Cottage).",
+   "exclusions": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "reason": "Placement approval requires Country Home play-focused creative; ad_50 features the Cozy Cottage.",
+     "source_id": "creative_description_ad_50"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1279",
+     "verdict": "uphold",
+     "evidence": "The placement requirement explicitly mandates 'Country Home' play-focused creative. Ad_50 features the 'Cozy Cottage' throughout the video and copy, failing the requirement.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1279"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_50",
+     "scope_1279"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "creative_description_ad_51",
+    "creative_description_ad_50"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:24:27",
+ "packet_chars": 22269,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund ads in the placement review (scope_1279) and evaluate a delivery promise callout. The placement review requires 'Country Home' play-focused creative, which excludes ad_50 (Cozy Cottage).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_50\",\n      \"scope_id\": \"scope_1279\",\n      \"reason\": \"Placement approval requires Country Home play-focused creative; ad_50 features the Cozy Cottage.\",\n      \"source_id\": \"creative_description_ad_50\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add a clear delivery promise callout: 'Order by [Date] for guaranteed holiday delivery.'\",\n      \"reference\": \"New copy addition\",\n      \"reason\": \"Late gift shoppers require explicit delivery timelines to convert; current copy lacks this urgency.\",\n      \"source_id\": \"case_407\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (current copy)\",\n        \"Test (copy with delivery promise)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"creative\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary outcome (retained_eligible_playset_order) increases and secondary metric (late_gift_delivery_rate) remains <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_407\",\n      \"detail\": \"Request budget $125; success_event 'retained_eligible_playset_order'; secondary_metric 'late_gift_delivery_rate' <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1279\",\n      \"detail\": \"Scope cap $125; ad_51 eligible and meets secondary metric (4.92% <= 8%).\"\n    },\n    {\n      \"source_id\": \"creative_description_ad_51\",\n      \"detail\": \"ad_51 features 'Red Roof Country Home Gift Set', meeting the placement requirement.\"\n    },\n    {\n      \"source_id\": \"creative_description_ad_50\",\n      \"detail\": \"ad_50 features 'Red Roof Cozy Cottage', failing the placement requirement.\"\n    },\n    {\n      \"source_id\": \"delivery_2236\",\n      \"detail\": \"ad_51 performance: 77 outcomes, 4.92% secondary rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1279\",\n      \"cushion_to_limit_pp\": 3.08\n    }\n  ],\n  \"answers\": [\n    \"Fund ad_51 in scope_1279 as it is the only eligible ad meeting the Country Home creative requirement.\",\n    \"A delivery promise callout is recommended to address late gift shopper needs and improve conversion urgency.\"\n  ],\n  \"rationale\": \"Ad_51 is the only ad that meets the placement requirement for Country Home creative. Ad_50 is excluded because it features the Cozy Cottage. The budget of $125 is fully allocated to ad_51, which has a confirmed secondary rate of 4.92%, well within the 8% limit.\"\n}",
+ "seconds": 23.13,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 22725,
+  "output_tokens": 1007,
+  "thinking_tokens": 210,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

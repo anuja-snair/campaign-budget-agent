@@ -1,0 +1,155 @@
+{
+ "case_id": "case_333",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-19",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1413",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1414",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_1413"
+    ],
+    [
+     "ad_71",
+     "scope_1414"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_550",
+    "ad-limit_551"
+   ],
+   "ignored": [
+    "ad-limit_549",
+    "ad-limit_552"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1413"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1414"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5695,
+   "output_tokens": 740,
+   "reading": "The client asks how many dollars of the $150 budget can go into next week's budget and how to test the second variant. The deterministic plan allocates $85 to ad_72 in scope_1413 and $65 to ad_71 in scope_1414, totaling $150 with $0 unallocated.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1413"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1414"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 12249,
+ "llm_raw": "{\n  \"reading\": \"The client asks how many dollars of the $150 budget can go into next week's budget and how to test the second variant. The deterministic plan allocates $85 to ad_72 in scope_1413 and $65 to ad_71 in scope_1414, totaling $150 with $0 unallocated.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_71\", \"ad_167\"],\n      \"varied\": [\"parlour name placement in copy\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"CTA\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if invalid campaign code rate drops and primary cost per outcome remains within limit after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_333\", \"detail\": \"Request specifies $150 budget and objective for case_333.\"},\n    {\"source_id\": \"scope_1413\", \"detail\": \"Eligible scope in Parbhani with active ad limit $85 for ad_72.\"},\n    {\"source_id\": \"scope_1414\", \"detail\": \"Eligible scope in Nashik with active ad limit $65 for ad_71.\"},\n    {\"source_id\": \"ad-limit_550\", \"detail\": \"Active limit of $85 for ad_72 effective 2026-05-18.\"},\n    {\"source_id\": \"ad-limit_551\", \"detail\": \"Active limit of $65 for ad_71 effective 2026-05-18.\"},\n    {\"source_id\": \"delivery_2418\", \"detail\": \"ad_72 historical spend $677.65, 130 outcomes, secondary rate 8.0%.\"},\n    {\"source_id\": \"delivery_2419\", \"detail\": \"ad_71 historical spend $677.65, 100 outcomes, secondary rate 9.09%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Zero dollars from the current $150 budget can go into next week's budget because the current $150 is fully allocated to ad_72 ($85) and ad_71 ($65).\",\n    \"Test the second variant by running a controlled A/B test comparing the current copy with the parlour name positioned first against the baseline, measuring the invalid campaign code rate and cost per outcome.\"\n  ],\n  \"rationale\": \"The deterministic plan allocates the entire $150 budget across ad_72 in scope_1413 ($85) and ad_71 in scope_1414 ($65), leaving $0 unallocated for next week. A proposed test between ad_71 and ad_167 can evaluate the impact of showing the correct parlour name first on location errors.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5695,
+  "output_tokens": 740,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

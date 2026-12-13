@@ -1,0 +1,139 @@
+{
+ "case_id": "case_359",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-18",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1255",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1256",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_117",
+     "scope_1255"
+    ],
+    [
+     "ad_118",
+     "scope_1255"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1255"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13410,
+   "output_tokens": 862,
+   "reading": "The user asks if Anker soundcore can set an engagement target for the next creative test, asks which client spend makes sense for retained Soundgear Clips orders using delivery_2203 as reference, requests an idea from peer creative, and asks to count paid fulfilled Soundgear Clips orders kept through the return window.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1255"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 36451,
+ "llm_raw": "{\n  \"reading\": \"The user asks if Anker soundcore can set an engagement target for the next creative test, asks which client spend makes sense for retained Soundgear Clips orders using delivery_2203 as reference, requests an idea from peer creative, and asks to count paid fulfilled Soundgear Clips orders kept through the return window.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"framing\",\n      \"proposed_change\": \"Use an extreme close-up on the ear and hand showing the crystal clip detail, similar to peer ad_119.\",\n      \"reference\": \"ad_119 creative summary: extreme close-up on ear and hand, side-profile\",\n      \"reason\": \"Peer ad_119 demonstrates strong engagement and visual focus on the product's decorative accessories and close-up fit.\",\n      \"source_id\": \"delivery_746\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_359\", \"detail\": \"Request parameters including budget $150, success event retained_eligible_soundgear_clips_order, secondary metric return rate <= 10%\"},\n    {\"source_id\": \"delivery_2200\", \"detail\": \"ad_117 delivered in scope_1255 with spend $779.13, 165 outcomes, secondary rate 8.33%\"},\n    {\"source_id\": \"delivery_2203\", \"detail\": \"Anker soundcore delivery reference in scope_1255 showing spend $893.09, 88 retained orders, and 3036 engagement interactions.\"},\n    {\"source_id\": \"delivery_746\", \"detail\": \"Anker soundcore peer ad_119 benchmark in California.\"},\n    {\"source_id\": \"outcome-report_4622\", \"detail\": \"Confirmed outcome report of 165 orders for ad_117 in scope_1255.\"},\n    {\"source_id\": \"secondary-report_2233\", \"detail\": \"Confirmed secondary return rate report of 8.33% for ad_117 in scope_1255.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_1255\", \"outcomes_per_100_usd\": 21.18},\n    {\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_1255\", \"cushion_to_limit_pp\": 1.67}\n  ],\n  \"answers\": [\n    \"No, Anker soundcore cannot set an engagement target for the client's conversion-focused success event because engagement counts do not measure retained purchases.\",\n    \"Client spend of $150 makes sense for retained Soundgear Clips orders in scope_1255 as allocated by the default plan.\",\n    \"Adopt an extreme close-up framing highlighting product details and accessories inspired by peer ad_119.\",\n    \"There are 165 paid, fulfilled Soundgear Clips orders kept through the return window for ad_117 in scope_1255 based on outcome-report_4622.\"\n  ],\n  \"rationale\": \"Ad_117 in scope_1255 fully qualifies with a confirmed primary cost efficiency and secondary return rate meeting the 10% limit, capturing $150 of the available budget. Peer metrics from delivery_2203 provide engagement context but do not drive the conversion objective.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13410,
+  "output_tokens": 862,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

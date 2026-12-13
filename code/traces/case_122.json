@@ -1,0 +1,179 @@
+{
+ "case_id": "case_122",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-22",
+   "budget": 176.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_325",
+     "eligible": 1,
+     "cap": 86.0
+    },
+    {
+     "scope_id": "scope_326",
+     "eligible": 1,
+     "cap": 71.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_102",
+     "scope_325"
+    ],
+    [
+     "ad_101",
+     "scope_326"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_67"
+   ],
+   "ignored": [
+    "ad-limit_66",
+    "ad-limit_68"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_325"
+     },
+     "allocation_usd": 68
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_326"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 37
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7939,
+   "output_tokens": 759,
+   "reading": "The question asks to fund the approved rollout placements in Los Angeles and Orange County up to their caps using mature evidence, assess a test slot in Los Angeles with the remaining balance, and specify test criteria.",
+   "exclusions": [
+    {
+     "ad_id": "ad_101",
+     "scope_id": "scope_325",
+     "reason": "Secondary cancellation rate of 10.71% fails the <=8.0% limit",
+     "source_id": "delivery_809"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_325"
+     },
+     "allocation_usd": 68
+    },
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_326"
+     },
+     "allocation_usd": 71
+    }
+   ],
+   "unallocated": 37,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_101",
+     "scope_325"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 19458,
+ "llm_raw": "{\n  \"reading\": \"The question asks to fund the approved rollout placements in Los Angeles and Orange County up to their caps using mature evidence, assess a test slot in Los Angeles with the remaining balance, and specify test criteria.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_101\",\n      \"scope_id\": \"scope_325\",\n      \"reason\": \"Secondary cancellation rate of 10.71% fails the <=8.0% limit\",\n      \"source_id\": \"delivery_809\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"standard_crop\",\n        \"larger_crop\"\n      ],\n      \"varied\": [\n        \"product crop size in creative\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm ($37 available balance)\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary cancellation rate stays <=8.0% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_122\",\n      \"detail\": \"Request budget $176, success event fulfilled_paid_featured_tiramisu_drink_order, secondary metric paid_pickup_cancellation_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_325\",\n      \"detail\": \"Eligible scope with cap $86; ad_102 active limit $68 (delivery_807 outcome-report_1613 outcomes=21, secondary 4.17%)\"\n    },\n    {\n      \"source_id\": \"scope_326\",\n      \"detail\": \"Eligible scope with cap $71; ad_101 allocation $71 (delivery_808 outcome-report_1615 outcomes=15, secondary 6.67%)\"\n    },\n    {\n      \"source_id\": \"delivery_809\",\n      \"detail\": \"ad_101 in scope_325 failed secondary metric with 10.71% cancellation rate\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_102 in Los Angeles (scope_325) up to $68 and ad_101 in Orange County (scope_326) up to $71.\",\n    \"Use the remaining $37 balance to assess a product crop test in Los Angeles adhering to the $27 minimum per arm requirement.\"\n  ],\n  \"rationale\": \"Rollout placements in Los Angeles (ad_102) and Orange County (ad_101) are funded up to their applicable caps based on confirmed primary and secondary metrics meeting the threshold. Ad_101 in Los Angeles is excluded due to failing the secondary cancellation rate limit. The remaining $37 budget supports a test slot in Los Angeles.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16059,
+  "output_tokens": 1446,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "case_id": "case_293",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-02",
+   "budget": 120.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_291",
+     "eligible": 1,
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_292",
+     "eligible": 1,
+     "cap": 64.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_13",
+     "scope_291"
+    ],
+    [
+     "ad_12",
+     "scope_292"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_16"
+   ],
+   "ignored": [
+    "ad-limit_15",
+    "ad-limit_17"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_291"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_292"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11448,
+   "output_tokens": 491,
+   "reading": "The request asks to evaluate fixed booking options for a Starbucks rollout with a $120 budget, comparing standalone and bundle scenarios against the 10% secondary uninstall rate limit. The deterministic engine already provides the optimal allocation using individual scopes.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_291"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_292"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:26",
+ "packet_chars": 30228,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate fixed booking options for a Starbucks rollout with a $120 budget, comparing standalone and bundle scenarios against the 10% secondary uninstall rate limit. The deterministic engine already provides the optimal allocation using individual scopes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_293\", \"detail\": \"Request for Starbucks rollout with $120 budget and 10% secondary uninstall limit.\"},\n    {\"source_id\": \"scope_291\", \"detail\": \"Seattle scope cap is $80, with ad_13 active limit of $62.\"},\n    {\"source_id\": \"scope_292\", \"detail\": \"Boston scope cap is $64, with ad_12 eligible.\"},\n    {\"source_id\": \"delivery_756\", \"detail\": \"ad_13 in Seattle: spend $105, 50 installs, 23 outcomes, secondary 8.0% (4/50).\"},\n    {\"source_id\": \"delivery_757\", \"detail\": \"ad_12 in Boston: spend $105, 48 installs, 18 outcomes, secondary 8.33% (4/48).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Book the two standalone options: spend $62 on ad_13 in Seattle and $58 on ad_12 in Boston.\",\n    \"The planned counts for the recommended buy total 41 qualifying orders and 8 uninstalls from 98 installs, yielding an 8.16% uninstall rate which meets the 10% limit.\"\n  ],\n  \"rationale\": \"We fund ad_13 in Seattle ($62 cap) and ad_12 in Boston ($58 allocation), fully utilizing the $120 budget while staying within scope caps. The fixed booking bundle option exceeds the Seattle scope cap or budget limits and performs worse on efficiency than the optimized standalone allocation.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11448,
+  "output_tokens": 491,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

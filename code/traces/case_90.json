@@ -1,0 +1,144 @@
+{
+ "case_id": "case_90",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_683",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_684",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_685",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_683"
+    ],
+    [
+     "ad_11",
+     "scope_683"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_683"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6636,
+   "output_tokens": 686,
+   "reading": "The request asks for the most efficient allocation for net fulfilled Apple units; only scope_683 is eligible, and ad_09 outperforms ad_11 within that scope.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_683"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:52",
+ "packet_chars": 14778,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for net fulfilled Apple units; only scope_683 is eligible, and ad_09 outperforms ad_11 within that scope.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_90\", \"detail\": \"Request for net fulfilled featured Apple units with secondary metric late_gift_fulfillment_rate <= 6%.\"},\n    {\"source_id\": \"scope_683\", \"detail\": \"Only eligible scope for this campaign; scope_cap=$125.\"},\n    {\"source_id\": \"delivery_1358\", \"detail\": \"ad_09 in scope_683: 38 outcomes, 3.28% secondary rate.\"},\n    {\"source_id\": \"delivery_1359\", \"detail\": \"ad_11 in scope_683: 22 outcomes, 3.36% secondary rate.\"},\n    {\"source_id\": \"outcome-report_2861\", \"detail\": \"Confirmed 38 outcomes for ad_09 in scope_683.\"},\n    {\"source_id\": \"outcome-report_2863\", \"detail\": \"Confirmed 22 outcomes for ad_11 in scope_683.\"},\n    {\"source_id\": \"secondary-report_1427\", \"detail\": \"Confirmed 3.28% secondary rate for ad_09.\"},\n    {\"source_id\": \"secondary-report_1428\", \"detail\": \"Confirmed 3.36% secondary rate for ad_11.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_683\", \"outcomes_per_100_usd\": 20.15},\n    {\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_683\", \"outcomes_per_100_usd\": 11.66}\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_09 in scope_683, which delivers 20.15 outcomes per $100 compared to 11.66 for ad_11.\",\n    \"The ad-level efficiency breakdown is the critical factor for maximizing net fulfilled units within the only eligible scope.\"\n  ],\n  \"rationale\": \"Scope_683 is the only eligible scope for this campaign. Within this scope, ad_09 is the most efficient performer (20.15 outcomes/$100) and meets the secondary fulfillment rate limit of 6% (actual 3.28%). Ad_11 is also eligible but significantly less efficient (11.66 outcomes/$100). No other scopes qualify for funding.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6636,
+  "output_tokens": 686,
+  "thinking_tokens": 1239,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

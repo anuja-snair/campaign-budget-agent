@@ -1,0 +1,142 @@
+{
+ "case_id": "case_117",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-12",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_706",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_707",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_708",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_706"
+    ],
+    [
+     "ad_23",
+     "scope_706"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_706"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9045,
+   "output_tokens": 570,
+   "reading": "The question asks where the next spend should be backed by the most efficient qualified delivery for confirmed free-gift claims under budget and scope caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_706"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 22955,
+ "llm_raw": "{\n  \"reading\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for confirmed free-gift claims under budget and scope caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_117\", \"detail\": \"Request for case_117 with budget $135, objective cost_per_outcome, success_event confirmed_eligible_gift_claim, secondary_metric rejected_eligible_area_claim_rate <= 8%\"},\n    {\"source_id\": \"scope_706\", \"detail\": \"Eligible scope in Greater London mobile iOS with scope cap $135, ad_21 spend $627.75, outcomes 153, primary 4.1, secondary 4.92% <= 8%\"},\n    {\"source_id\": \"delivery_1393\", \"detail\": \"ad_21 on scope_706 with spend $627.75, outcomes 153 (outcome-report_2934), secondary 4.92% (secondary-report_1462)\"},\n    {\"source_id\": \"scope_707\", \"detail\": \"Eligible scope in Greater London desktop web with scope cap $0\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_706\", \"outcomes_per_100_usd\": 24.37},\n    {\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_706\", \"outcomes_per_100_usd\": 12.9}\n  ],\n  \"answers\": [\n    \"The next spend should be backed by scope_706 for ad_21, which provides the most efficient qualified delivery with a primary cost of 4.1 per confirmed free-gift claim and secondary rate of 4.92%.\"\n  ],\n  \"rationale\": \"Scope_706 is the only eligible scope with a positive scope cap ($135) that meets all criteria. Ad_21 in scope_706 achieves the most efficient cost per confirmed claim (4.1) while maintaining a secondary rejection rate of 4.92%, which satisfies the <= 8% limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9045,
+  "output_tokens": 570,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

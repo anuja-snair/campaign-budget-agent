@@ -1,0 +1,27 @@
+{
+ "summary": "An advertisement featuring an assortment of Apple products including three iPhones, an iPad with keyboard, and an AirTag against a light background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "three iPhones in different colors",
+  "one iPad with keyboard",
+  "one AirTag"
+ ],
+ "setting": "Minimalist light beige background with dark green rectangular blocks for the iPad and AirTag.",
+ "text_in_creative": [
+  "Give the gift of whoa!"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Flat lay product display, centered composition, forward-facing view.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1520,
+  "output_tokens": 175,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/target/apple-holiday-assortment-1332346628909092.jpg",
+ "kind": "image",
+ "duration_s": null
+}

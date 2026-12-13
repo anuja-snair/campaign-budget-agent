@@ -1,0 +1,148 @@
+{
+ "case_id": "case_541",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_250",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_251",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_252",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_250"
+    ],
+    [
+     "ad_187",
+     "scope_250"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_541",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_250"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8271,
+   "output_tokens": 1057,
+   "reading": "The request asks to evaluate the opening-line experiment (ab-test_541) and determine if the new line (ad_187) improves verified completion compared to the control (ad_139). The evidence shows the new line is significantly less efficient, making the experiment conclusive.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_250"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:22",
+ "packet_chars": 20621,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the opening-line experiment (ab-test_541) and determine if the new line (ad_187) improves verified completion compared to the control (ad_139). The evidence shows the new line is significantly less efficient, making the experiment conclusive.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Opening line\",\n      \"proposed_change\": \"Test a more concise, benefit-driven opening line that focuses on the 'verified result' requirement without adding friction.\",\n      \"reference\": \"Original copy: 'Verify the assigned workflow result before finishing the exercise. Try the release-notes workflow...'\",\n      \"reason\": \"The current treatment (ad_187) increased the cost per outcome significantly (from $6.55 to $8.52) compared to the control (ad_139), suggesting the added instruction creates friction rather than clarity.\",\n      \"source_id\": \"ab-test_541\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_541\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line copy\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"market\",\n        \"channel\",\n        \"delivery dates\"\n      ],\n      \"finding\": \"The control (arm_01/ad_139) achieved a primary value of $6.55 per outcome, while the treatment (arm_02/ad_187) resulted in $8.52 per outcome. Both arms met the secondary limit (10.87% and 11.11% respectively, both <= 12%). The new line does not improve performance; it increases the cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_541\",\n      \"detail\": \"Request budget is $130; success event is first_verified_assigned_workflow_after_install; secondary metric is workflow_verification_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"ab-test_541\",\n      \"detail\": \"Comparison shows ad_139 (control) at $6.55/outcome vs ad_187 (treatment) at $8.52/outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_711\",\n      \"detail\": \"ad_139 in scope_250: 65 outcomes, 10.87% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_712\",\n      \"detail\": \"ad_187 in scope_250: 30 outcomes, 11.11% failure rate.\"\n    },\n    {\n      \"source_id\": \"scope_250\",\n      \"detail\": \"Scope cap is $130, which limits total spend for this cohort.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope_id\": \"scope_250\",\n      \"cost_per_outcome_usd\": 6.55\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope_id\": \"scope_250\",\n      \"cost_per_outcome_usd\": 8.52\n    }\n  ],\n  \"answers\": [\n    \"The new opening line does not improve verified completion; it increases the cost per outcome from $6.55 to $8.52.\",\n    \"If the evidence were inconclusive, I would test a more concise, benefit-driven opening line that focuses on the 'verified result' requirement without adding friction.\"\n  ],\n  \"rationale\": \"The control ad_139 is the most efficient performer in scope_250 with a cost per outcome of $6.55, well below the treatment ad_187 at $8.52. Both ads meet the secondary failure rate limit of 12%. Since the treatment underperforms the control, the experiment is conclusive and the new line should not be adopted.\"\n}",
+ "seconds": 0.08,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16647,
+  "output_tokens": 2243,
+  "thinking_tokens": 227,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "case_id": "case_148",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-20",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_721",
+     "eligible": 1,
+     "cap": 80.0
+    },
+    {
+     "scope_id": "scope_722",
+     "eligible": 1,
+     "cap": 95.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_47",
+     "scope_722"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_181",
+    "ad-limit_183"
+   ],
+   "ignored": [
+    "ad-limit_180",
+    "ad-limit_182"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4657,
+   "output_tokens": 495,
+   "reading": "The question asks for the additional spend we can use for unique confirmed AI factory guide downloads before the next cutoff, respecting a $120 budget. Ad_47 in scope_722 qualifies with an active limit of $60.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_722"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 9257,
+ "llm_raw": "{\n  \"reading\": \"The question asks for the additional spend we can use for unique confirmed AI factory guide downloads before the next cutoff, respecting a $120 budget. Ad_47 in scope_722 qualifies with an active limit of $60.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_148\", \"detail\": \"Request budget is $120 with success_event unique_confirmed_ai_factory_guide_download and secondary_metric failed_guide_delivery_rate <= 8%\"},\n    {\"source_id\": \"scope_721\", \"detail\": \"Scope 721 has active ad-limit_181 of $0 for ad_46\"},\n    {\"source_id\": \"scope_722\", \"detail\": \"Scope 722 has active ad-limit_183 of $60 for ad_47 and meets all criteria\"},\n    {\"source_id\": \"delivery_1413\", \"detail\": \"ad_47 delivery report shows 60 outcomes and 5.73% secondary rate\"},\n    {\"source_id\": \"ad_47\", \"detail\": \"ad_47 qualifies with spend $496.85, 60 outcomes, secondary 5.73% <= 8%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_722\", \"outcomes_per_100_usd\": 12.08}\n  ],\n  \"answers\": [\n    \"We can use $60 in additional spend for ad_47 in scope_722.\"\n  ],\n  \"rationale\": \"Fund ad_47 in scope_722 up to its active limit of $60. Scope_721 is excluded due to a $0 active ad limit. The remaining $60 of the $120 budget stays unallocated due to capacity limits.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4657,
+  "output_tokens": 495,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

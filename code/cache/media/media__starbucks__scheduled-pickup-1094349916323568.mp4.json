@@ -1,0 +1,85 @@
+{
+ "summary": "A Starbucks ad showcasing the app's order ahead and scheduled pickup features, encouraging viewers to download the app and join Starbucks Rewards.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:01",
+   "visual": "A smiling woman holding up a green iced beverage in a plastic cup.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nCoffee break?"
+  },
+  {
+   "start": "00:01",
+   "end": "00:02",
+   "visual": "The same woman holding up the green iced beverage, smiling.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nCoffee break?\nWe've got you."
+  },
+  {
+   "start": "00:02",
+   "end": "00:04",
+   "visual": "A close-up of a person's hand holding a smartphone and car keys outdoors.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nOrder ahead\nin the app"
+  },
+  {
+   "start": "00:04",
+   "end": "00:05",
+   "visual": "Close-up of swirling coffee crema.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nPick the time that\nworks for you"
+  },
+  {
+   "start": "00:05",
+   "end": "00:06",
+   "visual": "Coffee background with a pickup time selector overlay showing '3-6 mins or schedule' and 'ASAP in 3-6 mins'.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nPick the time that\nworks for you\nPickup time\n3-6 mins\nor schedule\nASAP in 3-6 mins"
+  },
+  {
+   "start": "00:06",
+   "end": "00:07",
+   "visual": "Coffee background with time options expanded: 11:10-11:15 and 11:15-11:20.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nPick the time that\nworks for you\nPickup time\n3-6 mins\nor schedule\nASAP in 3-6 mins\n11:10-11:15\n11:15-11:20"
+  },
+  {
+   "start": "00:07",
+   "end": "00:08",
+   "visual": "Close-up of swirling coffee crema with legal disclaimer text at the bottom.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nAt participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+  },
+  {
+   "start": "00:08",
+   "end": "00:10",
+   "visual": "Close-up of swirling coffee crema with final call to action.",
+   "on_screen_text": "STARBUCKS REWARDS\n[FUNKY MUSIC]\nDownload\nthe app\nand join\nAt participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "customer",
+   "action": "holding up a green iced beverage and smiling"
+  },
+  {
+   "count": 1,
+   "apparent_role": "customer",
+   "action": "holding a smartphone and car keys"
+  }
+ ],
+ "objects": [
+  "one green iced beverage in a plastic cup",
+  "one smartphone",
+  "one set of car keys"
+ ],
+ "setting": "Indoor setting for the first scene, outdoor/natural background for the phone scene, and abstract coffee macro shot for the remaining scenes.",
+ "text_in_creative": "STARBUCKS REWARDS, [FUNKY MUSIC], Coffee break?, We've got you., Order ahead in the app, Pick the time that works for you, Pickup time, 3-6 mins or schedule, ASAP in 3-6 mins, 11:10-11:15, 11:15-11:20, At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details., Download the app and join",
+ "cta_on_screen": "Download the app and join",
+ "notable_details": "Vertical video format, features Starbucks branding and Rewards program, demonstrates in-app scheduled pickup feature.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 11506,
+  "output_tokens": 1162,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+ "kind": "video",
+ "duration_s": 10.01
+}

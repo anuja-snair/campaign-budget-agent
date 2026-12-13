@@ -1,0 +1,131 @@
+{
+ "case_id": "case_309",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-08",
+   "budget": 155.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_08",
+   "chars": 701
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_484",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_485",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_38",
+     "scope_484"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ],
+   "described": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_484"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5304,
+   "output_tokens": 410,
+   "reading": "The request asks to allocate $155 to the best-performing creative under an 8% invalid estimate rate cap, referencing campaign_08.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_484"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 12140,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $155 to the best-performing creative under an 8% invalid estimate rate cap, referencing campaign_08.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_309\",\n      \"detail\": \"Request for case_309 with $155 budget, optimizing for first_completed_eligible_trade_in_estimate with invalid_estimate_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_484\",\n      \"detail\": \"Eligible scope in California with scope_cap=$155.\"\n    },\n    {\n      \"source_id\": \"delivery_1052\",\n      \"detail\": \"ad_38 on scope_484 meets secondary rate 6.0% <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_1051\",\n      \"detail\": \"ad_37 on scope_484 fails secondary rate 9.0% > 8.0%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"ad_38 earns the next $155 in scope_484.\"\n  ],\n  \"rationale\": \"Ad_38 is funded because it operates in the eligible scope_484, has a confirmed primary outcome, and meets the secondary invalid estimate rate cap of 6.0% (<= 8%). Ad_37 is rejected because its secondary rate is 9.0%, exceeding the 8% limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5304,
+  "output_tokens": 410,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

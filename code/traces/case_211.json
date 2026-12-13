@@ -1,0 +1,154 @@
+{
+ "case_id": "case_211",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_769",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_770",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_771",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_770"
+    ],
+    [
+     "ad_51",
+     "scope_770"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_770"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9314,
+   "output_tokens": 561,
+   "reading": "The question asks where to place the next spend for the most efficient qualified delivery for net contribution. The trap is to look at ineligible scopes or scopes with exhausted caps, such as scope_769 which has a scope_cap of $0.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_769",
+     "reason": "Scope cap is $0, precluding any additional spend.",
+     "source_id": "scope_769"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_771",
+     "reason": "Scope is not eligible for this campaign buy.",
+     "source_id": "scope_771"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_770"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_771",
+    "scope_769"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 24490,
+ "llm_raw": "{\n  \"reading\": \"The question asks where to place the next spend for the most efficient qualified delivery for net contribution. The trap is to look at ineligible scopes or scopes with exhausted caps, such as scope_769 which has a scope_cap of $0.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_769\",\n      \"reason\": \"Scope cap is $0, precluding any additional spend.\",\n      \"source_id\": \"scope_769\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_771\",\n      \"reason\": \"Scope is not eligible for this campaign buy.\",\n      \"source_id\": \"scope_771\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_211\",\n      \"detail\": \"Request budget is $125 with objective net_value and success_event retained_eligible_playset_order.\"\n    },\n    {\n      \"source_id\": \"scope_770\",\n      \"detail\": \"Scope_770 is eligible with a scope_cap of $125, containing qualifying ads ad_50 and ad_51.\"\n    },\n    {\n      \"source_id\": \"scope_769\",\n      \"detail\": \"Scope_769 has a scope_cap of $0, making further allocation impossible.\"\n    },\n    {\n      \"source_id\": \"scope_771\",\n      \"detail\": \"Scope_771 is marked eligible=False and cannot be funded.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed in scope_770 (US | Northeast | Facebook feed desktop web) using ad_51, which yields 23.18 outcomes per $100.\"\n  ],\n  \"rationale\": \"Spend is directed to scope_770 where ad_51 delivers the highest efficiency at 23.18 outcomes per $100 while meeting the secondary metric limit of <=8%. Scope_769 is excluded due to a $0 scope cap, and scope_771 is ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9314,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

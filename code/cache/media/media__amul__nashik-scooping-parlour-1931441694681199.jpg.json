@@ -1,0 +1,26 @@
+{
+ "summary": "An advertisement for a new Amul Ice-cream Parlour location featuring a photo of the parlor's interior storefront along with the address in Waluj Mahanagar, Sambhajinagar.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "yellow lounge chairs",
+  "small tables",
+  "ice cream display counter",
+  "parlor signage"
+ ],
+ "setting": "Modern Amul Ice-cream Parlour retail store interior seen through a glass storefront.",
+ "text_in_creative": "Amul Real Milk. Real Ice Cream.\nAmul अमूल\nIce-cream Parlour\nThe Taste of India\nReal Milk Real Ice-cream\nYOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\nPLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136",
+ "cta_on_screen": null,
+ "notable_details": "Includes brand vegetarian mark in top right corner; text in both English and Devanagari script for the Amul brand name; flat vector ice cream icons in decorative circular badges.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1496,
+  "output_tokens": 302,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+ "kind": "image",
+ "duration_s": null
+}

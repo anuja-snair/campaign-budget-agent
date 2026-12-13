@@ -1,0 +1,135 @@
+{
+ "case_id": "case_243",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-21",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_447",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_448",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_447"
+    ],
+    [
+     "ad_124",
+     "scope_447"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_447"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5764,
+   "output_tokens": 397,
+   "reading": "The question asks which creative earns the next $155 under net contribution optimization with an 8% return rate cap. Ad 123 in scope_447 is the top performer.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_447"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 12792,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $155 under net contribution optimization with an 8% return rate cap. Ad 123 in scope_447 is the top performer.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_243\", \"detail\": \"Request for $155 budget, net_value objective, success event retained_eligible_coastal_collection_order, secondary return rate <= 8%\"},\n    {\"source_id\": \"scope_447\", \"detail\": \"Eligible scope in New York with scope cap $155 containing ad_123 and ad_124\"},\n    {\"source_id\": \"delivery_994\", \"detail\": \"ad_123 in scope_447 spend $969.72, outcomes 192, secondary 8.0%\"},\n    {\"source_id\": \"delivery_995\", \"detail\": \"ad_124 in scope_447 spend $969.72, outcomes 132, secondary 6.0%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 123 earns the next $155 in scope 447.\"\n  ],\n  \"rationale\": \"Ad 123 in scope_447 gets funded because it yields a higher outcome rate (19.8 per $100 vs 13.61) while meeting the 8.0% return rate cap, maximizing net contribution.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5764,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

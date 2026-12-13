@@ -1,0 +1,154 @@
+{
+ "case_id": "case_448",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-18",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1291",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1292",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1293",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_1292"
+    ],
+    [
+     "ad_98",
+     "scope_1292"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1292"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5050,
+   "output_tokens": 833,
+   "reading": "The user asks if a past report (delivery_2254) is a usable benchmark and where to allocate the $130 budget. The past report is for a different scope (Texas/Android) and is not a direct benchmark for the current Colorado/iOS scope.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1291",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1291"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1293",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1293"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1292"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1291",
+    "scope_1293"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:42",
+ "packet_chars": 10226,
+ "llm_raw": "{\n  \"reading\": \"The user asks if a past report (delivery_2254) is a usable benchmark and where to allocate the $130 budget. The past report is for a different scope (Texas/Android) and is not a direct benchmark for the current Colorado/iOS scope.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1291\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1291\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1293\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1293\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_448\",\n      \"detail\": \"Request budget is $130 for fulfilled first app orders with a 7-day uninstall rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1292\",\n      \"detail\": \"Scope 1292 (Colorado/iOS) is the only eligible scope with a $130 cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2252\",\n      \"detail\": \"ad_97 in scope_1292 has a confirmed primary cost of 5.88 and secondary rate of 8.51% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"delivery_2253\",\n      \"detail\": \"ad_98 in scope_1292 has a confirmed primary cost of 8.23 and secondary rate of 7.84% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"delivery_2254\",\n      \"detail\": \"delivery_2254 (Texas/Android) is not a usable benchmark as it targets a different market and platform.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_1292\",\n      \"outcomes_per_100_usd\": 17.01\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_1292\",\n      \"outcomes_per_100_usd\": 12.15\n    }\n  ],\n  \"answers\": [\n    \"The past report (delivery_2254) is not a usable benchmark because it targets a different market (Texas) and platform (Android) than the current campaign.\",\n    \"You should spend the entire $130 budget on ad_97 in scope_1292, as it has a lower cost per outcome (5.88) compared to ad_98 (8.23).\"\n  ],\n  \"rationale\": \"Only scope_1292 is eligible for this campaign. Within this scope, ad_97 is the most efficient performer with a cost per outcome of 5.88, compared to 8.23 for ad_98. Both ads meet the secondary metric limit of 10%. The budget is fully allocated to the top-performing ad, ad_97.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5050,
+  "output_tokens": 833,
+  "thinking_tokens": 125,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

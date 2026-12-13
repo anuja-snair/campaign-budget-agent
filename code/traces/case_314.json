@@ -1,0 +1,138 @@
+{
+ "case_id": "case_314",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1234",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1235",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1236",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_1235"
+    ],
+    [
+     "ad_140",
+     "scope_1235"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1235"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7224,
+   "output_tokens": 670,
+   "reading": "The user asks whether a past campaign report serves as a usable benchmark and where to spend for first verified assigned workflows after install. The past report (delivery_2176) has no visible outcome or secondary report, so it is incomplete and cannot serve as a direct benchmark today. We fund scope_1235 up to the $130 scope cap using ad_139.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1235"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 17697,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether a past campaign report serves as a usable benchmark and where to spend for first verified assigned workflows after install. The past report (delivery_2176) has no visible outcome or secondary report, so it is incomplete and cannot serve as a direct benchmark today. We fund scope_1235 up to the $130 scope cap using ad_139.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_314\", \"detail\": \"Request for case_314 with budget $130, objective cost_per_outcome, success_event first_verified_assigned_workflow_after_install, secondary metric workflow_verification_failure_rate <= 12%\"},\n    {\"source_id\": \"scope_1235\", \"detail\": \"Eligible scope with scope_cap $130 containing delivery_2173 (ad_139) and delivery_2174 (ad_140)\"},\n    {\"source_id\": \"scope_1234\", \"detail\": \"Ineligible scope with delivery_2176 lacking outcome and secondary reports\"},\n    {\"source_id\": \"delivery_2173\", \"detail\": \"ad_139 spend $290.04, outcomes 64 (outcome-report_4564), secondary 10.53% (secondary-report_2212)\"},\n    {\"source_id\": \"delivery_2174\", \"detail\": \"ad_140 spend $290.04, outcomes 48 (outcome-report_4566), secondary 9.38% (secondary-report_2213)\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_1235\", \"outcomes_per_100_usd\": 22.07},\n    {\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_1235\", \"outcomes_per_100_usd\": 16.55}\n  ],\n  \"answers\": [\n    \"No, delivery_2176 is missing outcome and secondary reports, so it does not provide a usable benchmark for this client.\",\n    \"Spend the $130 budget in scope_1235 on ad_139.\"\n  ],\n  \"rationale\": \"Fund scope_1235 with $130 on ad_139 because it is eligible and has confirmed performance meeting the secondary limit. Delivery_2176 in scope_1234 lacks outcome and secondary reports and cannot be used as a benchmark or funded.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7224,
+  "output_tokens": 670,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

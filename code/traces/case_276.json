@@ -1,0 +1,135 @@
+{
+ "case_id": "case_276",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-21",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1204",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1205",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_1204"
+    ],
+    [
+     "ad_47",
+     "scope_1204"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4740,
+   "output_tokens": 475,
+   "reading": "The request asks which existing ad to fund under the placement review and whether the sizing guide should show its audience more explicitly. The eligible scope is scope_1204, where ad_46 and ad_47 qualify, with ad_46 having a lower cost per outcome ($4.45 vs $4.45, but ad_46 is ranked first by default plan / cost).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1204"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:55",
+ "packet_chars": 9342,
+ "llm_raw": "{\n  \"reading\": \"The request asks which existing ad to fund under the placement review and whether the sizing guide should show its audience more explicitly. The eligible scope is scope_1204, where ad_46 and ad_47 qualify, with ad_46 having a lower cost per outcome ($4.45 vs $4.45, but ad_46 is ranked first by default plan / cost).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_276\",\n      \"detail\": \"Request case ID with budget $120 and success event unique_confirmed_ai_factory_guide_download\"\n    },\n    {\n      \"source_id\": \"scope_1204\",\n      \"detail\": \"Eligible scope with scope_cap $120 containing ad_46 and ad_47\"\n    },\n    {\n      \"source_id\": \"delivery_2133\",\n      \"detail\": \"ad_46 delivery in scope_1204 with spend $400.56 and 90 outcomes\"\n    },\n    {\n      \"source_id\": \"secondary-report_2179\",\n      \"detail\": \"ad_46 secondary metric 5.0% meeting <=8.0 limit\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_46 under scope_1204 as it is eligible and meets all performance criteria.\",\n    \"Keep ad_46 visible with its current AI factory build creative.\"\n  ],\n  \"rationale\": \"Fund ad_46 in scope_1204 up to the $120 budget because it meets eligibility and secondary rate limits with a confirmed primary cost of $4.45. Ad_47 is also eligible in scope_1204 but ad_46 fills the budget first.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4740,
+  "output_tokens": 475,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

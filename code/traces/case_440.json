@@ -1,0 +1,177 @@
+{
+ "case_id": "case_440",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-13",
+   "budget": 145.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_556",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_557",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_556"
+    ],
+    [
+     "ad_29",
+     "scope_556"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_710",
+    "ad-limit_712"
+   ],
+   "ignored": [
+    "ad-limit_711"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_556"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_556"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8549,
+   "output_tokens": 631,
+   "reading": "The request asks to maximize outcomes by booking one complete block, requiring a projection calculation for each eligible ad. Ad_29 is the optimal choice as it yields 19 projected outcomes compared to 12 for ad_28.",
+   "exclusions": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_556",
+     "reason": "We are limited to booking one complete block, and ad_29 provides a higher projected outcome count (19 vs 12).",
+     "source_id": "case_440"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_28",
+     "scope_id": "scope_556",
+     "verdict": "uphold",
+     "evidence": "The projected outcome for ad_28 is (65 / 447.08) * 88 = 12.79, which rounds down to 12. The projected outcome for ad_29 is (138 / 447.08) * 64 = 19.75, which rounds down to 19. Since the client requested the higher completed-household count and limited the booking to one block, ad_29 is the superior choice.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_556"
+     },
+     "allocation_usd": 138
+    }
+   ],
+   "unallocated": 7,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_28",
+     "scope_556"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:30",
+ "packet_chars": 23289,
+ "llm_raw": "{\n  \"reading\": \"The request asks to maximize outcomes by booking one complete block, requiring a projection calculation for each eligible ad. Ad_29 is the optimal choice as it yields 19 projected outcomes compared to 12 for ad_28.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_28\",\n      \"scope_id\": \"scope_556\",\n      \"reason\": \"We are limited to booking one complete block, and ad_29 provides a higher projected outcome count (19 vs 12).\",\n      \"source_id\": \"case_440\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_440\",\n      \"detail\": \"Budget constraint of $145 and objective to maximize confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_710\",\n      \"detail\": \"Ad_28 limit is $65.\"\n    },\n    {\n      \"source_id\": \"ad-limit_712\",\n      \"detail\": \"Ad_29 limit is $138.\"\n    },\n    {\n      \"source_id\": \"delivery_1160\",\n      \"detail\": \"Ad_28 historical spend $447.08, outcomes 88, secondary rate 7.69%.\"\n    },\n    {\n      \"source_id\": \"delivery_1161\",\n      \"detail\": \"Ad_29 historical spend $447.08, outcomes 64, secondary rate 7.46%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_556\",\n      \"projected_outcomes\": 12\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_556\",\n      \"projected_outcomes\": 19\n    }\n  ],\n  \"answers\": [\n    \"We will book ad_29 for $138, which is projected to deliver 19 outcomes, maximizing the total count within the $145 budget.\"\n  ],\n  \"rationale\": \"Ad_29 is selected because it yields 19 projected outcomes, outperforming ad_28's 12 outcomes. We are restricted to booking only one complete block, and ad_29 fits within the $145 budget.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to maximize completed-household outcomes by booking a single block within the $145 budget, requiring a projection calculation for each eligible ad.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_28\",\n      \"scope_id\": \"scope_556\",\n      \"reason\": \"Ad 29 provides a higher projected outcome count (19) than Ad 28 (12) within the single-block constraint.\",\n      \"source_id\": \"case_440\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_440\",\n      \"detail\": \"Budget constraint of $145 and objective to maximize confirmed outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_710\",\n      \"detail\": \"Ad 28 signed quote of $65.\"\n    },\n    {\n      \"source_id\": \"ad-limit_712\",\n      \"detail\": \"Ad 29 signed quote of $138.\"\n    },\n    {\n      \"source_id\": \"delivery_1160\",\n      \"detail\": \"Ad 28 historical spend $447.08, outcomes 88, secondary rate 7.69%.\"\n    },\n    {\n      \"source_id\": \"delivery_1161\",\n      \"detail\": \"Ad 29 historical spend $447.08, outcomes 64, secondary rate 7.46%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_556\",\n      \"projected_outcomes\": 12\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_556\",\n      \"projected_outcomes\": 19\n    }\n  ],\n  \"answers\": [\n    \"Ad 29 is the optimal choice, projecting 19 outcomes compared to 12 for Ad 28.\"\n  ],\n  \"rationale\": \"Ad 29 is selected because it yields a higher projected outcome count (19) than Ad 28 (12) while remaining within the $145 budget. Both ads meet the secondary metric requirement of <= 10% failure rate. Per the instructions, only one block is booked, and Ad 29 maximizes the outcome count.\",\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_556\"\n      },\n      \"allocation_usd\": 138\n    }\n  ],\n  \"unallocated_budget_usd\": 7\n}",
+ "seconds": 43.02,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 26036,
+  "output_tokens": 1492,
+  "thinking_tokens": 2890,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

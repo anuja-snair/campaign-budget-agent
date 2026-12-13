@@ -1,0 +1,152 @@
+{
+ "case_id": "case_643",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-24",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1464",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1465",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_1464"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_643",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1464"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13657,
+   "output_tokens": 900,
+   "reading": "The Spanish variant (ad_191) fails the secondary metric limit in a worst-case scenario, so only the English variant (ad_107) is eligible for funding.",
+   "exclusions": [
+    {
+     "ad_id": "ad_191",
+     "scope_id": "scope_1464",
+     "reason": "Worst-case secondary metric rate (3%) exceeds the 2% limit.",
+     "source_id": "delivery_2486"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1464"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_191",
+     "scope_1464"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:33:52",
+ "packet_chars": 40153,
+ "llm_raw": "{\n  \"reading\": \"The Spanish variant (ad_191) fails the secondary metric limit in a worst-case scenario, so only the English variant (ad_107) is eligible for funding.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_191\",\n      \"scope_id\": \"scope_1464\",\n      \"reason\": \"Worst-case secondary metric rate (3%) exceeds the 2% limit.\",\n      \"source_id\": \"delivery_2486\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_643\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_copy_language\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"media_asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA_label\",\n        \"total_arm_spend\"\n      ],\n      \"finding\": \"Arm 01 (ad_107) is confirmed with a 0.99% secondary rate, meeting the 2% limit. Arm 02 (ad_191) is pending with a worst-case rate of 3%, which fails the limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_643\",\n      \"detail\": \"Request for US Eastern Payment Link rollout with $140 budget and 2% secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1464\",\n      \"detail\": \"Scope cap is $140; ad_107 is eligible and confirmed.\"\n    },\n    {\n      \"source_id\": \"delivery_2485\",\n      \"detail\": \"ad_107 report: 14 outcomes, 0.99% secondary rate (1/101).\"\n    },\n    {\n      \"source_id\": \"delivery_2486\",\n      \"detail\": \"ad_191 report: 28 outcomes, pending secondary rate with 1 misroute in 98 adjudicated checkouts.\"\n    },\n    {\n      \"source_id\": \"ab-test_643\",\n      \"detail\": \"Completed comparison confirming ad_107 performance.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_191\",\n      \"scope_id\": \"scope_1464\",\n      \"best_case_misrouting_rate_pct\": 1.0,\n      \"worst_case_misrouting_rate_pct\": 3.0,\n      \"max_additional_misroutes_tolerated\": 1\n    }\n  ],\n  \"answers\": [\n    \"The Spanish variant (ad_191) has a best-case rate of 1% and a worst-case rate of 3%, meaning it can tolerate at most 1 additional misroute to stay within the 2% limit; since the worst-case exceeds the limit, it is excluded.\",\n    \"The English variant (ad_107) is funded with the full $140 budget.\"\n  ],\n  \"rationale\": \"Ad_107 is funded because it is the only eligible ad that meets the secondary metric limit of 2%. Ad_191 is excluded because its worst-case misrouting rate of 3% exceeds the limit. The budget is fully allocated to ad_107. No further evidence is needed as the worst-case scenario already disqualifies the Spanish variant.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13657,
+  "output_tokens": 900,
+  "thinking_tokens": 1454,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

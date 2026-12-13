@@ -1,0 +1,157 @@
+{
+ "case_id": "case_546",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-12",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1008",
+     "eligible": 1,
+     "cap": 72.0
+    },
+    {
+     "scope_id": "scope_1009",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_1008"
+    ],
+    [
+     "ad_29",
+     "scope_1008"
+    ],
+    [
+     "ad_29",
+     "scope_1009"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_422",
+    "ad-limit_423"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1008"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1009"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8311,
+   "output_tokens": 490,
+   "reading": "The request asks to identify the best-performing creative for households with four active lines and completed ports, then allocate the $145 budget accordingly.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1008"
+     },
+     "allocation_usd": 72
+    },
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1009"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 38,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:23",
+ "packet_chars": 22378,
+ "llm_raw": "{\n  \"reading\": \"The request asks to identify the best-performing creative for households with four active lines and completed ports, then allocate the $145 budget accordingly.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_546\", \"detail\": \"Request for budget allocation based on cost_per_outcome.\"},\n    {\"source_id\": \"scope_1008\", \"detail\": \"Scope cap of $72 for Dallas-Fort Worth.\"},\n    {\"source_id\": \"scope_1009\", \"detail\": \"Scope cap of $35 for Houston.\"},\n    {\"source_id\": \"delivery_1850\", \"detail\": \"ad_29 in scope_1008: primary 4.12, secondary 8.51% (meets <=10%).\"},\n    {\"source_id\": \"delivery_1851\", \"detail\": \"ad_29 in scope_1009: primary 7.42, secondary 5.88% (meets <=10%).\"},\n    {\"source_id\": \"delivery_1849\", \"detail\": \"ad_28 in scope_1008: primary 5.67, secondary 8.06% (meets <=10%).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We should fund the video creative `ad_29` in both Dallas-Fort Worth and Houston, as it delivers the lowest cost per outcome.\"\n  ],\n  \"rationale\": \"We fund `ad_29` in `scope_1008` ($72) and `scope_1009` ($35) because it has the lowest cost per outcome (4.12 and 7.42 respectively) and meets all secondary metrics. `ad_28` is rejected in `scope_1008` because it is less efficient than `ad_29` and the scope cap is fully utilized.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8311,
+  "output_tokens": 490,
+  "thinking_tokens": 1406,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

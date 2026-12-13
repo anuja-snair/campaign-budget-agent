@@ -1,0 +1,141 @@
+{
+ "case_id": "case_387",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-04",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_892",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_893",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_894",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_892"
+    ],
+    [
+     "ad_82",
+     "scope_892"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_892"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9124,
+   "output_tokens": 611,
+   "reading": "The request asks for the most efficient allocation of $160 for first grocery orders, but only one scope (scope_892) is eligible for funding.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_892"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_81 @ scope_892",
+    "ad_82 @ scope_892"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 23849,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation of $160 for first grocery orders, but only one scope (scope_892) is eligible for funding.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_387\", \"detail\": \"Request for $160 budget, success_event=fulfilled_eligible_first_grocery_order, secondary_metric=substitution_rate <= 10%.\"},\n    {\"source_id\": \"scope_892\", \"detail\": \"Only scope_892 is eligible=True. It has a scope_cap of $160.\"},\n    {\"source_id\": \"ad_81 @ scope_892\", \"detail\": \"Confirmed primary cost $4.57, secondary substitution_rate 7.27% (meets <=10%).\"},\n    {\"source_id\": \"ad_82 @ scope_892\", \"detail\": \"Confirmed primary cost $7.89, secondary substitution_rate 7.94% (meets <=10%).\"},\n    {\"source_id\": \"scope_893\", \"detail\": \"Ineligible (eligible=False).\"},\n    {\"source_id\": \"scope_894\", \"detail\": \"Ineligible (eligible=False).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_892\", \"outcomes_per_100_usd\": 21.9},\n    {\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_892\", \"outcomes_per_100_usd\": 12.68}\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_81 in scope_892, as it delivers the most efficient cost per fulfilled first grocery order ($4.57 vs $7.89).\",\n    \"The breakdown that matters is the scope eligibility, which restricts funding to scope_892.\"\n  ],\n  \"rationale\": \"Only scope_892 is eligible for funding. Within this scope, ad_81 is the most efficient performer with a cost of $4.57 per outcome compared to $7.89 for ad_82. Both ads meet the secondary substitution rate limit of 10%. The entire $160 budget is allocated to ad_81 in scope_892, exhausting the scope cap.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9124,
+  "output_tokens": 611,
+  "thinking_tokens": 100,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

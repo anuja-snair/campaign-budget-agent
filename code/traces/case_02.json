@@ -1,0 +1,169 @@
+{
+ "case_id": "case_02",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-17",
+   "budget": 171.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_35",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_40",
+     "eligible": 1,
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_54",
+     "eligible": 1,
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_64",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_40"
+    ],
+    [
+     "ad_04",
+     "scope_40"
+    ],
+    [
+     "ad_03",
+     "scope_54"
+    ],
+    [
+     "ad_05",
+     "scope_54"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_54"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_04",
+     "scope": {
+      "scope_id": "scope_40"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 17
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 10840,
+   "output_tokens": 675,
+   "reading": "An IKEA reviewer mistakenly copied 30 kit requests from scope_35 (an ineligible 18-24 age group delivery in Chicago) into the approval sheet; those requests came from delivery_20 (ad_03), but scope_35 is ineligible (eligible=False). We allocate the $171 budget across eligible scopes in Chicago (scope_40) and New York (scope_54) according to the default plan.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_54"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_04",
+     "scope": {
+      "scope_id": "scope_40"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 17,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:05:40",
+ "packet_chars": 25414,
+ "llm_raw": "{\n  \"reading\": \"An IKEA reviewer mistakenly copied 30 kit requests from scope_35 (an ineligible 18-24 age group delivery in Chicago) into the approval sheet; those requests came from delivery_20 (ad_03), but scope_35 is ineligible (eligible=False). We allocate the $171 budget across eligible scopes in Chicago (scope_40) and New York (scope_54) according to the default plan.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_02\",\n      \"detail\": \"Request case_02 with $171.0 budget, success_event confirmed_eligible_kit_request, secondary_metric kit_request_rejection_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_35\",\n      \"detail\": \"Chicago scope for 18-24 age group is marked eligible=False, containing delivery_20 with 30 kit requests (outcome-report_40)\"\n    },\n    {\n      \"source_id\": \"scope_40\",\n      \"detail\": \"Chicago scope for 18+ is eligible=True with scope_cap=$77; ad_04 qualifies with spend $75, outcomes 19, primary 3.95, secondary 5.0%\"\n    },\n    {\n      \"source_id\": \"scope_54\",\n      \"detail\": \"New York City scope for 18+ is eligible=True with scope_cap=$77; ad_05 qualifies with spend $52, outcomes 19, primary 2.74, secondary 5.0%\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The 30 Chicago kit requests came from delivery_20 in scope_35, which is ineligible (eligible=False).\",\n    \"City name alone gives the wrong answer because Chicago has both an ineligible scope (scope_35, ages 18-24) and an eligible scope (scope_40, ages 18+).\",\n    \"With the $171 budget, we allocate $77 to ad_05 in New York (scope_54) and $77 to ad_04 in Chicago (scope_40), leaving $17 unallocated.\"\n  ],\n  \"rationale\": \"We fund eligible scopes where primary results and secondary rejection rates meet the criteria. Scope_35 is ineligible, so its 30 kit requests from delivery_20 cannot be used. We allocate $77 to ad_05 in New York (scope_54) and $77 to ad_04 in Chicago (scope_40) using the $171 budget, leaving $17 unallocated.\"\n}",
+ "seconds": 2.85,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10840,
+  "output_tokens": 675,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

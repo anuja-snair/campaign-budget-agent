@@ -1,0 +1,154 @@
+{
+ "case_id": "case_593",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1041",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1042",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1043",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_1041"
+    ],
+    [
+     "ad_140",
+     "scope_1041"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1041"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8027,
+   "output_tokens": 783,
+   "reading": "The request asks for the most efficient allocation for the 'first verified assigned workflow' objective, which is the primary success event. The default plan correctly identifies the only eligible scope (scope_1041) and ranks the ads by cost per outcome.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1042",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1042"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1043",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1043"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_1041"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1042",
+    "scope_1043"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:30",
+ "packet_chars": 19309,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for the 'first verified assigned workflow' objective, which is the primary success event. The default plan correctly identifies the only eligible scope (scope_1041) and ranks the ads by cost per outcome.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1042\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1042\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1043\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1043\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_593\",\n      \"detail\": \"Request budget is $130; success event is first_verified_assigned_workflow_after_install; secondary metric is workflow_verification_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1041\",\n      \"detail\": \"Scope 1041 is the only eligible scope with a cap of $130.\"\n    },\n    {\n      \"source_id\": \"delivery_1893\",\n      \"detail\": \"ad_139 in scope_1041: cost per outcome is $3.76, secondary rate is 10.22% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"delivery_1894\",\n      \"detail\": \"ad_140 in scope_1041: cost per outcome is $5.91, secondary rate is 9.7% (meets <=12%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope_id\": \"scope_1041\",\n      \"outcomes_per_100_usd\": 26.58\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope_id\": \"scope_1041\",\n      \"outcomes_per_100_usd\": 16.92\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_139 in scope_1041, as it delivers the most efficient cost per outcome ($3.76 vs $5.91 for ad_140).\",\n    \"The breakdown that matters is the cost per first verified assigned workflow, as this is the primary success metric defined in the campaign brief.\"\n  ],\n  \"rationale\": \"Only scope_1041 is eligible for this buy. Within this scope, ad_139 is the most efficient performer with a cost per outcome of $3.76, compared to $5.91 for ad_140. Both ads meet the secondary metric limit of 12%. The entire $130 budget is allocated to ad_139 to maximize the number of verified workflows.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8027,
+  "output_tokens": 783,
+  "thinking_tokens": 117,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

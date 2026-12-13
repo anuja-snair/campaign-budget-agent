@@ -1,0 +1,138 @@
+{
+ "case_id": "case_364",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-21",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1257",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1258",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1259",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_1258"
+    ],
+    [
+     "ad_124",
+     "scope_1258"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1258"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6023,
+   "output_tokens": 571,
+   "reading": "The question asks if a past campaign report (delivery_2207) provides a usable benchmark and where to spend for net contribution from retained Coastal Collection orders. The trap is that delivery_2207 has no outcome or secondary report visible at the cutoff (as_of 2026-06-21), making it unusable as a direct performance benchmark.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_1258"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 13515,
+ "llm_raw": "{\n  \"reading\": \"The question asks if a past campaign report (delivery_2207) provides a usable benchmark and where to spend for net contribution from retained Coastal Collection orders. The trap is that delivery_2207 has no outcome or secondary report visible at the cutoff (as_of 2026-06-21), making it unusable as a direct performance benchmark.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_364\",\n      \"detail\": \"Request case_364 with budget $155, objective net_value, success_event retained_eligible_coastal_collection_order, secondary_metric coastal_collection_return_rate <= 8%, as_of 2026-06-21.\"\n    },\n    {\n      \"source_id\": \"scope_1258\",\n      \"detail\": \"Eligible scope scope_1258 with scope_cap $155.\"\n    },\n    {\n      \"source_id\": \"delivery_2204\",\n      \"detail\": \"ad_123 on 2026-06-10 in scope_1258: spend $1148.28, outcome-report_4631=266, secondary-report_2236=4.55% (25/550).\"\n    },\n    {\n      \"source_id\": \"delivery_2207\",\n      \"detail\": \"ad_123 on 2026-05-20 in scope_1257: spend $1084.44, OUTCOME no report visible, SECONDARY no report visible.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2207 is not a usable benchmark because it lacks visible outcome and secondary reports at the cutoff date.\",\n    \"Spend the $155 budget on ad_123 in scope_1258.\"\n  ],\n  \"rationale\": \"Fund ad_123 in scope_1258 because it is an eligible scope with confirmed primary and secondary metrics meeting the required return rate. Delivery_2207 is excluded as a benchmark due to missing outcome and secondary reports at the cutoff.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6023,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

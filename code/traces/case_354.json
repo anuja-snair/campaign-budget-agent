@@ -1,0 +1,138 @@
+{
+ "case_id": "case_354",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1251",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1252",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1253",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_1252"
+    ],
+    [
+     "ad_55",
+     "scope_1252"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1252"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5521,
+   "output_tokens": 606,
+   "reading": "The user asks whether delivery_2199 provides a usable benchmark and where to spend for attended qualified demos. Delivery_2199 has no outcome or secondary reports visible at the cutoff (and is on an ineligible scope), so it is not a usable benchmark.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1252"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 11755,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether delivery_2199 provides a usable benchmark and where to spend for attended qualified demos. Delivery_2199 has no outcome or secondary reports visible at the cutoff (and is on an ineligible scope), so it is not a usable benchmark.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_354\",\n      \"detail\": \"Request for case_354 with budget $130, success_event attended_qualified_token_spend_demo, secondary metric qualified_demo_no_show_rate <= 20%.\"\n    },\n    {\n      \"source_id\": \"scope_1252\",\n      \"detail\": \"Eligible scope with scope_cap $130 containing ad_54 and ad_55.\"\n    },\n    {\n      \"source_id\": \"delivery_2199\",\n      \"detail\": \"Past delivery on ineligible scope_1251 with spend $372.48 and no outcome or secondary report visible at cutoff.\"\n    },\n    {\n      \"source_id\": \"delivery_2196\",\n      \"detail\": \"Delivery for ad_54 on scope_1252 with spend $394.4, outcome-report_4614=80, secondary-report_2230=18.42%.\"\n    },\n    {\n      \"source_id\": \"delivery_2197\",\n      \"detail\": \"Delivery for ad_55 on scope_1252 with spend $394.4, outcome-report_4616=64, secondary-report_2231=15.69%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2199 is not a usable benchmark because its outcome and secondary reports are missing or not visible at the cutoff.\",\n    \"Spend the $130 budget entirely on ad_54 in scope_1252, which achieves the lowest cost per outcome ($4.93).\"\n  ],\n  \"rationale\": \"Fund ad_54 in scope_1252 with the full $130 budget because it is eligible, meets the secondary no-show rate limit of 20%, and achieves the lowest cost per outcome ($4.93). Delivery_2199 provides no usable benchmark as its outcome and secondary reports are absent.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5521,
+  "output_tokens": 606,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

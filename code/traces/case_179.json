@@ -1,0 +1,141 @@
+{
+ "case_id": "case_179",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-20",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_409",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_410",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_409"
+    ],
+    [
+     "ad_11",
+     "scope_409"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_409"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5676,
+   "output_tokens": 593,
+   "reading": "The user asks which creative earns the next $125 when optimizing for net fulfilled featured Apple units with a late gift fulfillment rate <= 6%. The default plan funds ad_09 in scope_409.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_409"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 12533,
+ "llm_raw": "{\n  \"reading\": \"The user asks which creative earns the next $125 when optimizing for net fulfilled featured Apple units with a late gift fulfillment rate <= 6%. The default plan funds ad_09 in scope_409.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_179\", \"detail\": \"Request for case_179 with budget USD 125, objective max_confirmed_outcomes, success_event net_fulfilled_featured_apple_unit, secondary_metric late_gift_fulfillment_rate <= 6%\"},\n    {\"source_id\": \"scope_409\", \"detail\": \"Eligible scope in Twin Cities for ad_09 and ad_11\"},\n    {\"source_id\": \"delivery_937\", \"detail\": \"ad_09 delivery in scope_409 with spend $870.39, outcome-report_1913 = 198, secondary-report_1006 = 36/600 = 6.0%\"},\n    {\"source_id\": \"delivery_938\", \"detail\": \"ad_11 delivery in scope_409 with spend $870.39, outcome-report_1915 = 153, secondary-report_1007 = 30/750 = 4.0%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_409\", \"outcomes_per_100_usd\": 22.75},\n    {\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_409\", \"outcomes_per_100_usd\": 17.58}\n  ],\n  \"answers\": [\n    \"Ad_09 earns the next $125 based on higher efficiency (22.75 outcomes per $100 vs 17.58 for ad_11).\"\n  ],\n  \"rationale\": \"Ad_09 in scope_409 is funded for the next $125 because it delivers a higher outcome rate (22.75 outcomes per $100) than ad_11 (17.58 outcomes per $100), while both meet the late gift fulfillment rate limit of <= 6%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5676,
+  "output_tokens": 593,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "case_id": "case_522",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-23",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_600",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_93",
+     "scope_600"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_116"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_600"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5120,
+   "output_tokens": 557,
+   "reading": "The request asks to allocate $125, but the only eligible ad (`ad_93`) is already over its active spending limit, and the only other candidate (`ad_92`) lacks the required 8 confirmed outcomes.",
+   "exclusions": [
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_600",
+     "reason": "Ad limit of $62 reached; current spend is $81.98.",
+     "source_id": "ad-limit_116"
+    },
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_600",
+     "reason": "Does not meet the requirement of 8 confirmed outcomes.",
+     "source_id": "delivery_1227"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_93",
+     "scope_600"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_93",
+     "scope_id": "scope_600",
+     "verdict": "reject",
+     "evidence": "The exclusion is based on historical spend ($81.98) exceeding the ad limit ($62). Per rule 1, ad limits apply only to new spend in the coming booking, not historical spend.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_600"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_92",
+     "scope_600"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:46",
+ "packet_chars": 10523,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $125, but the only eligible ad (`ad_93`) is already over its active spending limit, and the only other candidate (`ad_92`) lacks the required 8 confirmed outcomes.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_93\",\n      \"scope_id\": \"scope_600\",\n      \"reason\": \"Ad limit of $62 reached; current spend is $81.98.\",\n      \"source_id\": \"ad-limit_116\"\n    },\n    {\n      \"ad_id\": \"ad_92\",\n      \"scope_id\": \"scope_600\",\n      \"reason\": \"Does not meet the requirement of 8 confirmed outcomes.\",\n      \"source_id\": \"delivery_1227\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_522\",\n      \"detail\": \"Request for $125 allocation and 8 confirmed outcome requirement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_116\",\n      \"detail\": \"Active limit of $62 for ad_93.\"\n    },\n    {\n      \"source_id\": \"delivery_1228\",\n      \"detail\": \"ad_93 spend is $81.98, exceeding the $62 limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1227\",\n      \"detail\": \"ad_92 spend is $81.98 with 0 confirmed outcomes.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we cannot commit the $125 because the only eligible ad (ad_93) has exceeded its $62 limit, and the alternative (ad_92) lacks the required 8 confirmed outcomes.\"\n  ],\n  \"rationale\": \"We cannot allocate the $125 because the only eligible ad, ad_93, has already exceeded its $62 active limit. Ad_92 is ineligible for funding as it lacks the required 8 confirmed outcomes. No other ads have delivery in this scope, leaving the entire budget unallocated.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The client has $125 to allocate, but only ad_93 meets the requirement of 8 confirmed outcomes, and it is constrained by a $62 active ad limit for new spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_93\",\n      \"scope_id\": \"scope_600\",\n      \"max_usd\": 62,\n      \"reason\": \"Active ad limit of $62 applies to new spend in this booking.\",\n      \"source_id\": \"delivery_1228\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_522\",\n      \"detail\": \"Request for $125 allocation with 8-outcome threshold.\"\n    },\n    {\n      \"source_id\": \"delivery_1228\",\n      \"detail\": \"ad_93 confirmed 10 outcomes and 7.69% return rate, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1227\",\n      \"detail\": \"ad_92 has pending outcomes and does not meet the 8-outcome threshold.\"\n    },\n    {\n      \"source_id\": \"scope_600\",\n      \"detail\": \"Eligible scope for ad_93 and ad_92.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_600\",\n      \"outcomes_per_100_usd\": 12.2\n    }\n  ],\n  \"answers\": [\n    \"We can commit $62 to ad_93, which is the only ad meeting the 8-outcome threshold.\",\n    \"The remaining $63 cannot be allocated because no other ads have confirmed outcomes.\"\n  ],\n  \"rationale\": \"ad_93 is the only ad with 10 confirmed outcomes and a 7.69% return rate, which meets the secondary limit. ad_92 has no confirmed outcomes and fails the 8-outcome threshold. The $62 allocation respects the active ad limit for new spend, leaving $63 unallocated.\"\n}",
+ "seconds": 35.67,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 12247,
+  "output_tokens": 1228,
+  "thinking_tokens": 3163,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "case_id": "case_227",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-17",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_435",
+     "eligible": 1,
+     "cap": 155.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_124",
+     "scope_435"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_92"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_435"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5477,
+   "output_tokens": 530,
+   "reading": "The request asks to commit the remaining $155 to fund ads today. Ad 123 has pending primary outcomes and therefore lacks a confirmed primary result, failing the requirement of at least 10 confirmed outcomes, whereas Ad 124 is fully qualified with 12 confirmed outcomes and meets the secondary return rate limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_435"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 12217,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit the remaining $155 to fund ads today. Ad 123 has pending primary outcomes and therefore lacks a confirmed primary result, failing the requirement of at least 10 confirmed outcomes, whereas Ad 124 is fully qualified with 12 confirmed outcomes and meets the secondary return rate limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_227\", \"detail\": \"Request for $155 budget, net_value objective, success event retained_eligible_coastal_collection_order, secondary metric coastal_collection_return_rate <= 8%\"},\n    {\"source_id\": \"scope_435\", \"detail\": \"Eligible scope with cap $155 containing ad_123 and ad_124\"},\n    {\"source_id\": \"ad-limit_92\", \"detail\": \"Active ad limit of $77 for ad_124 in scope_435\"},\n    {\"source_id\": \"delivery_975\", \"detail\": \"ad_123 spend $94.21 with outcome-report_2000 PENDING\"},\n    {\"source_id\": \"delivery_976\", \"detail\": \"ad_124 spend $94.21 with 12 confirmed outcomes and 5.83% secondary rate\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_435\", \"outcomes_per_100_usd\": 12.74}\n  ],\n  \"answers\": [\n    \"Can we commit the last $155 today? Yes, $77 is allocated to ad_124, leaving $78 unallocated because ad_123 has pending primary outcomes.\"\n  ],\n  \"rationale\": \"Ad 124 is funded up to its $77 limit in scope_435 because it has 12 confirmed outcomes and meets the return rate limit. Ad 123 is rejected today because its outcome report is pending. The remaining $78 stays unallocated.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5477,
+  "output_tokens": 530,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

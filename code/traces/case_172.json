@@ -1,0 +1,142 @@
+{
+ "case_id": "case_172",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-22",
+   "budget": 155.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_406",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_407",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_76",
+     "scope_406"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_88"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 5
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_406"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6052,
+   "output_tokens": 679,
+   "reading": "The client asks about revising the creative for ad_75 after disappointing launch results (0 outcomes). We verify that ad_75 has a settled count of zero outcomes, so we can recommend a follow-up creative test per the account note.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_406"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 13716,
+ "llm_raw": "{\n  \"reading\": \"The client asks about revising the creative for ad_75 after disappointing launch results (0 outcomes). We verify that ad_75 has a settled count of zero outcomes, so we can recommend a follow-up creative test per the account note.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"copy_and_cta\",\n      \"proposed_change\": \"Update the copy to emphasize fleet utility and change CTA from 'Learn More' to 'Book Now' similar to top-performing ad_76.\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"reason\": \"ad_75 yielded 0 outcomes in scope_406 while ad_76 with 'Book Now' and direct fleet framing produced 44 outcomes.\",\n      \"source_id\": \"delivery_932\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_172\",\n      \"detail\": \"Request for case_172 with budget $155, success event attended_eligible_kangoo_e_tech_test_drive, secondary dealer_no_show_rate <= 18%\"\n    },\n    {\n      \"source_id\": \"delivery_932\",\n      \"detail\": \"ad_75 on scope_406 had spend $448.88, outcomes=0 (outcome-report_1903=0), secondary=15.57%\"\n    },\n    {\n      \"source_id\": \"delivery_933\",\n      \"detail\": \"ad_76 on scope_406 had spend $533.04, outcomes=44 (outcome-report_1901=44), secondary=15.93%\"\n    },\n    {\n      \"source_id\": \"ad-limit_88\",\n      \"detail\": \"Active ad limit for ad_76 at max $77\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can commit $77 to ad_76 in scope_406.\",\n    \"Since ad_75 has a settled count of zero outcomes, we should proceed with the recommended follow-up creative test.\"\n  ],\n  \"rationale\": \"We fund ad_76 up to its active limit of $77 in scope_406 as it is the only qualifying ad with confirmed positive outcomes and acceptable secondary metrics. ad_75 is rejected due to zero outcomes (outcome-report_1903=0). Because ad_75's cohort has a settled count of zero, we recommend a follow-up creative test.\"\n}",
+ "seconds": 0.1,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 15096,
+  "output_tokens": 2654,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

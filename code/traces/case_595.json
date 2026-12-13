@@ -1,0 +1,189 @@
+{
+ "case_id": "case_595",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-21",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1355",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1356",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1357",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_1355"
+    ],
+    [
+     "ad_72",
+     "scope_1356"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1355"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5698,
+   "output_tokens": 761,
+   "reading": "No existing ads meet the placement requirement for the Panchvati, Nashik location, as all available creatives display incorrect addresses (Waluj Mahanagar or Parbhani).",
+   "exclusions": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1355",
+     "reason": "Creative shows Waluj Mahanagar address, not Panchvati, Nashik.",
+     "source_id": "ad_71"
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1356",
+     "reason": "Creative shows Parbhani address, not Panchvati, Nashik.",
+     "source_id": "ad_72"
+    },
+    {
+     "ad_id": "ad_73",
+     "scope_id": "scope_1357",
+     "reason": "Creative shows Parbhani address, not Panchvati, Nashik.",
+     "source_id": "ad_73"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1355",
+     "verdict": "uphold",
+     "evidence": "The creative explicitly displays the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR' which contradicts the required 'Panchvati, Nashik' location for this placement.",
+     "required_change": ""
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1356",
+     "verdict": "uphold",
+     "evidence": "The creative explicitly displays the address 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401' which contradicts the required 'Panchvati, Nashik' location for this placement.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 150,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_73",
+     "scope_1357"
+    ],
+    [
+     "ad_71",
+     "scope_1355"
+    ],
+    [
+     "ad_72",
+     "scope_1356"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:30",
+ "packet_chars": 12108,
+ "llm_raw": "{\n  \"reading\": \"No existing ads meet the placement requirement for the Panchvati, Nashik location, as all available creatives display incorrect addresses (Waluj Mahanagar or Parbhani).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1355\",\n      \"reason\": \"Creative shows Waluj Mahanagar address, not Panchvati, Nashik.\",\n      \"source_id\": \"ad_71\"\n    },\n    {\n      \"ad_id\": \"ad_72\",\n      \"scope_id\": \"scope_1356\",\n      \"reason\": \"Creative shows Parbhani address, not Panchvati, Nashik.\",\n      \"source_id\": \"ad_72\"\n    },\n    {\n      \"ad_id\": \"ad_73\",\n      \"scope_id\": \"scope_1357\",\n      \"reason\": \"Creative shows Parbhani address, not Panchvati, Nashik.\",\n      \"source_id\": \"ad_73\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Address\",\n      \"proposed_change\": \"Update the storefront creative to display the correct Panchvati, Nashik address instead of the Waluj Mahanagar address.\",\n      \"reference\": \"text_in_creative\",\n      \"reason\": \"The current creative shows the wrong location, causing a mismatch with the copy and likely driving location errors.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_595\",\n      \"detail\": \"Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"Creative text shows 'PLOT NO.-29... WALUJ MAHANAGAR, SAMBHAJINAGAR', which mismatches the copy 'In Panchvati, Nashik?'.\"\n    },\n    {\n      \"source_id\": \"ad_72\",\n      \"detail\": \"Creative text shows 'VIDYA NAGAR... PARBHANI', which mismatches the Nashik requirement.\"\n    },\n    {\n      \"source_id\": \"ad_73\",\n      \"detail\": \"Creative text shows 'VIDYA NAGAR... PARBHANI', which mismatches the Nashik requirement.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No existing ads can be funded because none feature the required Panchvati, Nashik storefront and address.\",\n    \"You should keep the copy visible but update the creative image to display the correct Panchvati, Nashik address.\",\n    \"Yes, showing the correct parlour name and address first would reduce location errors by eliminating the current mismatch.\"\n  ],\n  \"rationale\": \"All ads were rejected because their creative assets display incorrect addresses (Waluj Mahanagar or Parbhani) instead of the required Panchvati, Nashik location. The current mismatch between the copy and the creative image is the primary driver of location errors. No budget is allocated.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request requires ads to feature specific Panchvati, Nashik parlour branding and storefront creative, but all existing Nashik-targeted ads (ad_71, ad_167, ad_74) currently display the wrong address (Waluj Mahanagar, Sambhajinagar).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1355\",\n      \"reason\": \"Creative mismatch: The ad displays the address for Waluj Mahanagar, Sambhajinagar, failing the requirement for Panchvati, Nashik parlour storefront creative.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"storefront_address_and_branding\",\n      \"proposed_change\": \"Update the storefront image and text to reflect the Panchvati, Nashik location address and branding.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"Current creative displays the wrong location (Waluj Mahanagar, Sambhajinagar), which violates the placement approval requirement for Panchvati, Nashik parlour storefront creative.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_595\",\n      \"detail\": \"Request requires Panchvati, Nashik parlour wording and storefront creative for placement approval.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"Creative description confirms the ad displays the address for Waluj Mahanagar, Sambhajinagar, not Panchvati, Nashik.\"\n    },\n    {\n      \"source_id\": \"scope_1355\",\n      \"detail\": \"Scope 1355 is eligible, but ad_71 is excluded due to creative non-compliance.\"\n    },\n    {\n      \"source_id\": \"scope_1356\",\n      \"detail\": \"Scope 1356 is eligible but targets Parbhani, not Nashik, and thus does not meet the specific placement requirement for this review.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No existing ads can be funded because all Nashik-targeted creatives currently display the incorrect address.\",\n    \"You should keep the current creative hidden until the storefront address and branding are updated to match the Panchvati, Nashik location.\",\n    \"Yes, updating the parlour name and address first is required to meet placement approval and will reduce location errors.\"\n  ],\n  \"rationale\": \"All Nashik-targeted ads (ad_71, ad_167, ad_74) were rejected because their creative displays the wrong address (Waluj Mahanagar, Sambhajinagar) instead of the required Panchvati, Nashik location. Ad_72 and ad_73 target Parbhani and do not meet the Nashik-specific placement requirement. No budget is allocated until the creative is updated to match the required storefront details.\"\n}",
+ "seconds": 40.35,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 14484,
+  "output_tokens": 1725,
+  "thinking_tokens": 2065,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

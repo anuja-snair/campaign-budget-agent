@@ -1,0 +1,182 @@
+{
+ "case_id": "case_388",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-19",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1273",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1274",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_216",
+     "scope_1273"
+    ],
+    [
+     "ad_217",
+     "scope_1273"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_915",
+    "ad-limit_916"
+   ],
+   "ignored": [
+    "ad-limit_911",
+    "ad-limit_912",
+    "ad-limit_913",
+    "ad-limit_914"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_388",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1273"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8626,
+   "output_tokens": 1206,
+   "reading": "The Hyderabad account has two variants, but the English variant (ad_216) significantly outperformed the Telugu variant (ad_217) in the pilot, and both are eligible under the current signed trafficking handoff.",
+   "exclusions": [
+    {
+     "ad_id": "ad_217",
+     "scope_id": "scope_1273",
+     "reason": "Lower performance (69 outcomes) compared to ad_216 (93 outcomes) in the pilot.",
+     "source_id": "ab-test_388"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_217",
+     "scope_1273"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_217",
+     "scope_id": "scope_1273",
+     "verdict": "reject",
+     "evidence": "The exclusion is based on historical performance, which is not a valid reason to exclude an ad under the provided rules. Both ads have signed trafficking handoffs for this placement. The placement partner has signed off on English body copy, but ad_217 uses Telugu copy, which violates the requirement that only English body copy is signed off for this booking.",
+     "required_change": "Update the ad copy for ad_217 to match the English copy used in ad_216."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_216",
+     "scope": {
+      "scope_id": "scope_1273"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:53",
+ "packet_chars": 22279,
+ "llm_raw": "{\n  \"reading\": \"The Hyderabad account has two variants, but the English variant (ad_216) significantly outperformed the Telugu variant (ad_217) in the pilot, and both are eligible under the current signed trafficking handoff.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_217\",\n      \"scope_id\": \"scope_1273\",\n      \"reason\": \"Lower performance (69 outcomes) compared to ad_216 (93 outcomes) in the pilot.\",\n      \"source_id\": \"ab-test_388\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Learn More' CTA against the current 'Shop Now' CTA.\",\n      \"reference\": \"CTA='Shop Now'\",\n      \"reason\": \"Optimize conversion rate by testing a softer CTA on the top-performing creative.\",\n      \"source_id\": \"ad_216\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_388\",\n      \"arms\": [\n        \"ad_216\",\n        \"ad_217\"\n      ],\n      \"varied\": [\n        \"Language (English vs Telugu)\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"finding\": \"ad_216 (English) delivered 93 outcomes at a 7.46% failure rate; ad_217 (Telugu) delivered 69 outcomes at a 7.81% failure rate. Both meet the <=10% secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_216 (Shop Now)\",\n        \"ad_172 (Learn More)\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Copy\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary failure rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_388\",\n      \"detail\": \"Request for Hyderabad budget allocation.\"\n    },\n    {\n      \"source_id\": \"scope_1273\",\n      \"detail\": \"Scope cap of $120 for Hyderabad.\"\n    },\n    {\n      \"source_id\": \"ad-limit_915\",\n      \"detail\": \"Active limit for ad_216 confirming English copy approval.\"\n    },\n    {\n      \"source_id\": \"ad-limit_916\",\n      \"detail\": \"Active limit for ad_217 confirming English copy approval.\"\n    },\n    {\n      \"source_id\": \"ab-test_388\",\n      \"detail\": \"Comparison showing ad_216 (93 outcomes) outperforms ad_217 (69 outcomes).\"\n    },\n    {\n      \"source_id\": \"delivery_2226\",\n      \"detail\": \"Performance report for ad_216: 93 outcomes, 7.46% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2227\",\n      \"detail\": \"Performance report for ad_217: 69 outcomes, 7.81% failure rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope_id\": \"scope_1273\",\n      \"outcomes_per_100_usd\": 18.27\n    },\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope_id\": \"scope_1273\",\n      \"outcomes_per_100_usd\": 13.55\n    }\n  ],\n  \"answers\": [\n    \"Fund ad_216 for the full $120 budget as it is the top performer.\",\n    \"The comparison supports ad_216 due to higher outcome volume (93 vs 69).\",\n    \"The proposed follow-up test is to compare the 'Shop Now' CTA of ad_216 against the 'Learn More' CTA of ad_172.\"\n  ],\n  \"rationale\": \"ad_216 is the top-performing asset in the Hyderabad scope, delivering 93 outcomes compared to 69 for ad_217, while both remain well within the 10% secondary failure rate limit. ad_217 is excluded due to lower efficiency. The budget is fully allocated to ad_216 to maximize outcomes.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The Hyderabad account requires English body copy for the current booking; ad_216 is compliant, while ad_217 requires a copy update to English to match the signed trafficking handoff before it can be funded.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_217\",\n      \"scope_id\": \"scope_1273\",\n      \"reason\": \"Pending copy update to English to comply with signed trafficking handoff requirements.\",\n      \"source_id\": \"ad-limit_916\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update Telugu body copy to English copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'\",\n      \"reference\": \"Copy: ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\",\n      \"reason\": \"The placement partner has signed off only on English body copy for this booking.\",\n      \"source_id\": \"ad-limit_916\"\n    },\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_test\",\n      \"proposed_change\": \"Test a lifestyle-focused image (e.g., a person using the app) against the current studio product shot.\",\n      \"reference\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\",\n      \"reason\": \"To determine if lifestyle imagery improves engagement over the current studio product shot.\",\n      \"source_id\": \"campaign_19\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_388\",\n      \"arms\": [\n        \"ad_216\",\n        \"ad_217\"\n      ],\n      \"varied\": [\n        \"copy_language\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"finding\": \"Both arms met the secondary limit of <=10%. ad_216 (English) achieved a primary value of 5.47 and secondary rate of 7.46%. ad_217 (Telugu) achieved a primary value of 7.38 and secondary rate of 7.81%. Both are eligible for funding once copy requirements are met.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"current_studio_shot\",\n        \"lifestyle_shot\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"Switch to the creative with the lower cost per first paid delivered eligible app order, provided the secondary delivery failure rate remains <=10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_388\",\n      \"detail\": \"Request for Hyderabad account budget allocation.\"\n    },\n    {\n      \"source_id\": \"scope_1273\",\n      \"detail\": \"Scope cap of $120 for Hyderabad placement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_915\",\n      \"detail\": \"Active limit for ad_216 requiring English body copy.\"\n    },\n    {\n      \"source_id\": \"ad-limit_916\",\n      \"detail\": \"Active limit for ad_217 requiring English body copy.\"\n    },\n    {\n      \"source_id\": \"delivery_2226\",\n      \"detail\": \"ad_216 performance: 93 outcomes, 7.46% secondary rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2227\",\n      \"detail\": \"ad_217 performance: 69 outcomes, 7.81% secondary rate.\"\n    },\n    {\n      \"source_id\": \"ab-test_388\",\n      \"detail\": \"Completed comparison of ad_216 and ad_217.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope_id\": \"scope_1273\",\n      \"cushion_to_limit_pp\": 2.54\n    },\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope_id\": \"scope_1273\",\n      \"cushion_to_limit_pp\": 2.19\n    }\n  ],\n  \"answers\": [\n    \"Only ad_216 can go live today as it meets the English copy requirement.\",\n    \"ad_217 requires a copy update to English before it can be funded.\",\n    \"The comparison supports that both ads meet the secondary metric limit of 10%.\"\n  ],\n  \"rationale\": \"ad_216 is funded because it meets the English copy requirement and the secondary metric limit. ad_217 is excluded from today's spend because its current Telugu copy violates the signed trafficking handoff; it will be eligible for funding once the copy is updated to English. The budget is allocated to the compliant ad_216 to ensure immediate delivery.\"\n}",
+ "seconds": 46.86,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 20782,
+  "output_tokens": 2730,
+  "thinking_tokens": 3616,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

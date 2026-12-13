@@ -1,0 +1,123 @@
+{
+ "case_id": "case_44",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1380",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 125
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7890,
+   "output_tokens": 791,
+   "reading": "The request asks to allocate a $125 block to maximize net contribution using signed contributions of $22 for ad_50 and $25 for ad_51, while preserving the service limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_50": 22,
+    "ad_51": 25
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1380"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_50": 22.0,
+    "ad_51": 25.0
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 21503,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate a $125 block to maximize net contribution using signed contributions of $22 for ad_50 and $25 for ad_51, while preserving the service limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_50\": 22,\n    \"ad_51\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_44\",\n      \"detail\": \"Request for $125 block, objective net_value, success_event retained_eligible_playset_order, secondary_metric late_gift_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1380\",\n      \"detail\": \"Scope cap $125, eligible=True.\"\n    },\n    {\n      \"source_id\": \"delivery_2374\",\n      \"detail\": \"ad_50 delivery with spend $775.1, outcomes 200, secondary rate 4.29%.\"\n    },\n    {\n      \"source_id\": \"delivery_2375\",\n      \"detail\": \"ad_51 delivery with spend $775.1, outcomes 160, secondary rate 4.84%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4984\",\n      \"detail\": \"ad_50 confirmed outcomes = 200.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4986\",\n      \"detail\": \"ad_51 confirmed outcomes = 160.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2385\",\n      \"detail\": \"ad_50 secondary rate 4.29% <= 8%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2386\",\n      \"detail\": \"ad_51 secondary rate 4.84% <= 8%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1380\",\n      \"net_value_per_100_usd\": 566.04\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1380\",\n      \"net_value_per_100_usd\": 420.37\n    }\n  ],\n  \"answers\": [\n    \"Product ad_50 should lead the final $125 block because its net value per dollar ($566.04 per $100) exceeds ad_51 ($420.37 per $100).\"\n  ],\n  \"rationale\": \"Ad_50 is funded first in scope_1380 because it yields a higher net contribution per $100 ($566.04) than ad_51 ($420.37) when applying the signed unit contributions of $22 and $25 respectively. Both ads meet the secondary delivery rate limit of <=8%.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The question asks to fund one more $125 block for Barnes & Noble, maximizing contribution using signed contribution per qualifying unit ($22 for ad_50, $25 for ad_51) while keeping the secondary limit <=8%. With value overrides, ad_50 yields higher net value and should lead.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\"ad_50\": 22, \"ad_51\": 25},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_44\", \"detail\": \"Request for $125 budget for Barnes & Noble with objective net_value and secondary limit <=8%.\"},\n    {\"source_id\": \"scope_1380\", \"detail\": \"Eligible scope with scope cap $125 containing ad_50 and ad_51.\"},\n    {\"source_id\": \"outcome-report_4984\", \"detail\": \"ad_50 outcomes: 200 reported on 2026-12-09.\"},\n    {\"source_id\": \"secondary-report_2385\", \"detail\": \"ad_50 secondary rate: 4.29% (18/420), meeting <=8%.\"},\n    {\"source_id\": \"outcome-report_4986\", \"detail\": \"ad_51 outcomes: 160 reported on 2026-12-09.\"},\n    {\"source_id\": \"secondary-report_2386\", \"detail\": \"ad_51 secondary rate: 4.84% (24/496), meeting <=8%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"ad_50 should lead the $125 block based on the recomputed net contribution value.\"\n  ],\n  \"rationale\": \"Funded ad_50 in scope_1380 with $125 because it yields the highest net value under the provided signed contribution terms and meets the secondary limit of 8%. Ad_51 was rejected as it produced a lower net value. All scopes and metrics are confirmed within the cutoff.\"\n}",
+ "seconds": 9.41,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 15947,
+  "output_tokens": 1314,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

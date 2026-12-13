@@ -1,0 +1,138 @@
+{
+ "case_id": "case_175",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_741",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_742",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_743",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_742"
+    ],
+    [
+     "ad_140",
+     "scope_742"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_742"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8033,
+   "output_tokens": 391,
+   "reading": "The question asks where to allocate the next spend based on the most efficient qualified delivery for first verified assigned workflows after install, respecting the eligible scope and budget.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_742"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 19315,
+ "llm_raw": "{\n  \"reading\": \"The question asks where to allocate the next spend based on the most efficient qualified delivery for first verified assigned workflows after install, respecting the eligible scope and budget.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_175\", \"detail\": \"Request budget of $130 and objective for first verified assigned workflow after install.\"},\n    {\"source_id\": \"scope_742\", \"detail\": \"Eligible scope with scope_cap=$130 containing ad_139 and ad_140.\"},\n    {\"source_id\": \"outcome-report_3049\", \"detail\": \"ad_140 achieved 182 outcomes in scope_742.\"},\n    {\"source_id\": \"secondary-report_1518\", \"detail\": \"ad_140 secondary verification failure rate is 10.0% (56/560), meeting the <=12% limit.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed by scope_742 using ad_140, which achieves the lowest cost per outcome of $3.32 with a 10.0% verification failure rate.\"\n  ],\n  \"rationale\": \"Scope_742 is the only eligible scope within the budget. Ad_140 outperforms ad_139 in this scope with a lower cost per outcome ($3.32 vs $6.64) while meeting the secondary failure rate limit of 12%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8033,
+  "output_tokens": 391,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

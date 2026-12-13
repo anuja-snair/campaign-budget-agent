@@ -1,0 +1,165 @@
+{
+ "case_id": "case_267",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-21",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1194",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1195",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_1194"
+    ],
+    [
+     "ad_47",
+     "scope_1194"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1194"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4736,
+   "output_tokens": 680,
+   "reading": "The question asks which existing ad can be funded under the placement review and whether the sizing guide should show its audience more explicitly. The placement approval requires the shipped creative to use the cost and capacity sizing guide message.",
+   "exclusions": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1194",
+     "reason": "Ad 46 does not use the required cost and capacity sizing guide message in its copy ('Planning an AI factory? Read the NVIDIA DGX guide...'), whereas Ad 47 uses the required cost and capacity sizing guide message.",
+     "source_id": "outcome-report_4451"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_46",
+     "scope_id": "scope_1194",
+     "verdict": "uphold",
+     "evidence": "The placement requirement explicitly mandates the use of a 'cost and capacity sizing guide message'. Ad 46's copy ('Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.') fails to mention cost and capacity, whereas Ad 47's copy ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.') explicitly includes these required terms.",
+     "required_change": "Update ad copy to include 'cost and capacity' messaging."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_1194"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_46",
+     "scope_1194"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:46",
+ "packet_chars": 9328,
+ "llm_raw": "{\n  \"reading\": \"The question asks which existing ad can be funded under the placement review and whether the sizing guide should show its audience more explicitly. The placement approval requires the shipped creative to use the cost and capacity sizing guide message.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_46\",\n      \"scope_id\": \"scope_1194\",\n      \"reason\": \"Ad 46 does not use the required cost and capacity sizing guide message in its copy ('Planning an AI factory? Read the NVIDIA DGX guide...'), whereas Ad 47 uses the required cost and capacity sizing guide message.\",\n      \"source_id\": \"outcome-report_4451\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_267\",\n      \"detail\": \"Request case_267 with budget $120, success event unique_confirmed_ai_factory_guide_download, secondary metric failed_guide_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1194\",\n      \"detail\": \"Eligible scope scope_1194 with scope_cap $120 containing ad_46 and ad_47.\"\n    },\n    {\n      \"source_id\": \"scope_1195\",\n      \"detail\": \"Ineligible scope scope_1195 with ad_49.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4453\",\n      \"detail\": \"Ad 47 outcome report 45 outcomes in scope_1194.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2168\",\n      \"detail\": \"Ad 47 secondary metric 6.12% (9/147) in scope_1194, meeting <= 8.0%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_1194\",\n      \"outcomes_per_100_usd\": 25.8\n    }\n  ],\n  \"answers\": [\n    \"Ad 47 can be funded under the placement review because it is the eligible ad that incorporates the required cost and capacity sizing guide message.\",\n    \"The sizing guide message is already explicitly focused on cost and capacity considerations for infrastructure teams in Ad 47.\"\n  ],\n  \"rationale\": \"Ad 47 is funded in scope_1194 up to the $120 scope cap because it meets the primary and secondary criteria and satisfies the placement requirement to use the cost and capacity sizing guide message. Ad 46 is excluded due to lacking the required message.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund an ad under the placement review, but the placement approval requires specific messaging about 'cost and capacity' which only ad_47 provides. The default plan incorrectly prioritized ad_46 based on cost, ignoring the creative requirement.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_46\",\n      \"scope_id\": \"scope_1194\",\n      \"reason\": \"Creative does not meet the placement requirement to include 'cost and capacity' sizing guide messaging.\",\n      \"source_id\": \"case_267\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update the sizing guide messaging to be more explicit about the audience (infrastructure architects and engineering leaders) to improve relevance.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"The current copy mentions 'infrastructure team' but could be more targeted to the specific decision-makers (architects/leaders) to increase conversion intent.\",\n      \"source_id\": \"case_267\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_267\",\n      \"detail\": \"Request requires placement approval for ads using 'cost and capacity sizing guide message'.\"\n    },\n    {\n      \"source_id\": \"scope_1194\",\n      \"detail\": \"scope_1194 is the only eligible scope with a $120 cap.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47 copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' meets the creative requirement.\"\n    },\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"ad_46 copy: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.' lacks the required 'cost and capacity' messaging.\"\n    },\n    {\n      \"source_id\": \"delivery_2120\",\n      \"detail\": \"ad_47 performance in scope_1194: secondary rate 6.12% (9/147), which meets the <=8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_1194\",\n      \"cushion_to_limit_pct\": 1.88\n    }\n  ],\n  \"answers\": [\n    \"We should fund ad_47 in scope_1194 because it is the only eligible ad that meets the mandatory 'cost and capacity' creative requirement.\",\n    \"The sizing guide copy should be updated to explicitly name 'infrastructure architects and engineering leaders' to better align with the campaign brief's target audience.\"\n  ],\n  \"rationale\": \"Ad_47 is the only ad that satisfies the placement requirement for 'cost and capacity' messaging. Ad_46 was excluded despite its lower cost because it failed to meet this creative mandate. Ad_47 remains eligible with a secondary failure rate of 6.12%, well within the 8% limit. The full $120 scope cap is allocated to ad_47.\"\n}",
+ "seconds": 39.75,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 12559,
+  "output_tokens": 1678,
+  "thinking_tokens": 243,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

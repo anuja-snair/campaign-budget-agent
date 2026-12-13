@@ -1,0 +1,147 @@
+{
+ "case_id": "case_128",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_133",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_134",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_133"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_128",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_133"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6490,
+   "output_tokens": 733,
+   "reading": "The question asks whether the team can apply the proposed creative edit in Twin Cities before the next flight. The A/B report shows that arm_02 (ad_145) has a pending secondary report that settles after the cutoff (2026-12-23), so its secondary metric is not confirmed as of 2026-12-19.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_133"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 15080,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether the team can apply the proposed creative edit in Twin Cities before the next flight. The A/B report shows that arm_02 (ad_145) has a pending secondary report that settles after the cutoff (2026-12-23), so its secondary metric is not confirmed as of 2026-12-19.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_128\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line of ad copy\"],\n      \"held_fixed\": [\"Audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_09) spent $814.87, achieved 91 qualifying outcomes, with a confirmed secondary rate of 5.49% (35/637), meeting the <=6% limit. Arm B (ad_145) spent $814.87, achieved 154 qualifying outcomes, but its secondary report is pending (settles 2026-12-23) and therefore cannot be confirmed as of the 2026-12-19 cutoff.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_128\", \"detail\": \"Request for case_128 with success_event net_fulfilled_featured_apple_unit and secondary_metric late_gift_fulfillment_rate <= 6%\"},\n    {\"source_id\": \"scope_133\", \"detail\": \"Scope 133 is eligible with scope_cap $125\"},\n    {\"source_id\": \"delivery_532\", \"detail\": \"ad_09 spend $814.87, outcomes 91, secondary 5.49% over 3d, meets <=6.0\"},\n    {\"source_id\": \"delivery_533\", \"detail\": \"ad_145 spend $814.87, outcomes 154, secondary PENDING settling 2026-12-23\"},\n    {\"source_id\": \"ab-test_128\", \"detail\": \"Completed A/B test comparing ad_09 and ad_145 in Twin Cities\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, the team cannot apply the proposed creative edit yet because its secondary fulfillment rate report is pending and does not settle until 2026-12-23, which is after the 2026-12-19 cutoff.\"\n  ],\n  \"rationale\": \"Ad_09 is funded in scope_133 because its primary and secondary metrics are confirmed and meet the limit. Ad_145 cannot be funded or deployed yet because its secondary report is pending past the cutoff.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 13084,
+  "output_tokens": 1547,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

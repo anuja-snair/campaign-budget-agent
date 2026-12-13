@@ -1,0 +1,70 @@
+{
+ "summary": "The ad features a mother walking out to find Amazon Grocery delivery bags on her porch and showcasing the app's everyday low prices. She is then seen preparing a spread of snacks and food for children inside her home, concluding with an Amazon Grocery paper bag on a table.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "A woman walks out of her front door onto the porch where four Amazon Grocery bags are waiting.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:03",
+   "end": "00:04",
+   "visual": "A close-up shot of a smartphone showing the Amazon app interface with an Amazon Grocery promotion.",
+   "on_screen_text": "amazon\nLow prices, every day.\namazon grocery"
+  },
+  {
+   "start": "00:05",
+   "end": "00:10",
+   "visual": "The woman is at a dining table talking and interacting with children in sports jerseys while surrounded by sandwiches, fruit, and snacks.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:11",
+   "end": "00:14",
+   "visual": "A brown paper Amazon Grocery bag packed with fresh vegetables and bread stands on a wooden table with text above it.",
+   "on_screen_text": "Spend less.\nSmile more."
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "mother",
+   "action": "walking out the door, talking to camera, and standing behind dining table"
+  },
+  {
+   "count": 2,
+   "apparent_role": "children/youth soccer players",
+   "action": "sitting at table eating snacks"
+  }
+ ],
+ "objects": [
+  "Amazon Grocery paper bags",
+  "smartphone displaying Amazon Grocery interface",
+  "sandwiches",
+  "apples",
+  "oranges/tangerines",
+  "strawberries",
+  "grapes",
+  "cucumber",
+  "bread",
+  "carrots",
+  "tomatoes on the vine",
+  "fresh herbs"
+ ],
+ "setting": "residential home, front porch exterior and interior dining room",
+ "text_in_creative": "amazon\namazon grocery\nLow prices, every day.\nSpend less.\nSmile more.",
+ "cta_on_screen": null,
+ "notable_details": "Features celebrity Kathryn Hahn as the main protagonist. The Amazon app screen appears very early (00:03). Concludes with Amazon's brand slogan 'Spend less. Smile more.' above a branded paper grocery bag.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 16639,
+  "output_tokens": 608,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+ "kind": "video",
+ "duration_s": 15.02
+}

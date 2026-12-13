@@ -1,0 +1,154 @@
+{
+ "case_id": "case_425",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-18",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1286",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1287",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1288",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_1287"
+    ],
+    [
+     "ad_98",
+     "scope_1287"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1287"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5078,
+   "output_tokens": 736,
+   "reading": "The request asks for a benchmark from a past campaign and a spending plan for the current $130 budget. The past campaign (delivery_2247) is not a usable benchmark because it targeted a different audience (Texas/Android) and is not eligible for this buy.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1286",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1286"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1288",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1288"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1287"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1286",
+    "scope_1288"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 10278,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from a past campaign and a spending plan for the current $130 budget. The past campaign (delivery_2247) is not a usable benchmark because it targeted a different audience (Texas/Android) and is not eligible for this buy.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1286\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1286\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1288\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1288\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_425\",\n      \"detail\": \"Request budget is $130; success event is fulfilled_first_app_order_from_new_install; secondary metric is seven_day_uninstall_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1287\",\n      \"detail\": \"Scope 1287 is the only eligible scope; ad_97 (primary $5.66, secondary 8.51%) and ad_98 (primary $7.93, secondary 7.84%) both qualify.\"\n    },\n    {\n      \"source_id\": \"delivery_2247\",\n      \"detail\": \"Past campaign delivery_2247 (Texas/Android) is ineligible for this buy and cannot serve as a benchmark.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_1287\",\n      \"outcomes_per_100_usd\": 17.66\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_1287\",\n      \"outcomes_per_100_usd\": 12.61\n    }\n  ],\n  \"answers\": [\n    \"The past campaign report is not a usable benchmark because it targeted a different audience (Texas/Android) and is ineligible for this buy.\",\n    \"You should spend the entire $130 budget on ad_97 in scope_1287, as it has the lowest cost per outcome ($5.66 vs $7.93).\"\n  ],\n  \"rationale\": \"Only scope_1287 is eligible for this campaign. Within this scope, ad_97 and ad_98 both meet the secondary metric limit of 10%. Ad_97 is prioritized because it has a lower cost per outcome ($5.66) compared to ad_98 ($7.93), maximizing the number of fulfilled orders within the $130 budget.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5078,
+  "output_tokens": 736,
+  "thinking_tokens": 120,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

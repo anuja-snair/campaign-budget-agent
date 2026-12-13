@@ -1,0 +1,147 @@
+{
+ "case_id": "case_473",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-05",
+   "budget": 155.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_08",
+   "chars": 701
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_951",
+     "eligible": 1,
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_952",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_38",
+     "scope_952"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_371",
+    "ad-limit_373"
+   ],
+   "ignored": [
+    "ad-limit_370",
+    "ad-limit_372"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ],
+   "described": [
+    "media/apple/android-trade-in-1059952120380116.jpg",
+    "media/apple/iphone-trade-in-1446205074020714.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_952"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5202,
+   "output_tokens": 590,
+   "reading": "The request asks for additional spend allocation for trade-in estimates, but the available capacity is strictly limited by active ad limits and scope caps.",
+   "exclusions": [
+    {
+     "ad_id": "ad_37",
+     "scope_id": "scope_951",
+     "reason": "Active ad limit of $0 prevents any spend.",
+     "source_id": "ad-limit_371"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_38",
+     "scope": {
+      "scope_id": "scope_952"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 78,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_37",
+     "scope_951"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:37",
+ "packet_chars": 12119,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend allocation for trade-in estimates, but the available capacity is strictly limited by active ad limits and scope caps.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_37\",\n      \"scope_id\": \"scope_951\",\n      \"reason\": \"Active ad limit of $0 prevents any spend.\",\n      \"source_id\": \"ad-limit_371\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_473\",\n      \"detail\": \"Request budget is $155; success event is first_completed_eligible_trade_in_estimate; secondary metric is invalid_estimate_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_371\",\n      \"detail\": \"ad_37 in scope_951 has an active limit of $0, effective 2026-11-04.\"\n    },\n    {\n      \"source_id\": \"ad-limit_373\",\n      \"detail\": \"ad_38 in scope_952 has an active limit of $77, effective 2026-11-04.\"\n    },\n    {\n      \"source_id\": \"delivery_1770\",\n      \"detail\": \"ad_38 in scope_952 has a confirmed secondary rate of 5.26% (34/646), which meets the <= 8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope_id\": \"scope_952\",\n      \"invalid_estimate_rate_pct\": 5.26\n    }\n  ],\n  \"answers\": [\n    \"No additional spend can be allocated beyond the $77 already assigned to ad_38 in scope_952, as all other eligible capacity is restricted by active ad limits.\"\n  ],\n  \"rationale\": \"The only eligible ad with remaining capacity is ad_38 in scope_952, which is capped at $77 by an active ad limit. ad_37 in scope_951 is ineligible due to a $0 active ad limit. Consequently, $78 of the $155 budget remains unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5202,
+  "output_tokens": 590,
+  "thinking_tokens": 101,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

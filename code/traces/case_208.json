@@ -1,0 +1,138 @@
+{
+ "case_id": "case_208",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-14",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_766",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_767",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_768",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_766"
+    ],
+    [
+     "ad_29",
+     "scope_766"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_766"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9163,
+   "output_tokens": 473,
+   "reading": "The request asks where the next spend should be backed by the most efficient qualified delivery for households with four active lines and completed ports, following the default plan for scope_766.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_766"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 24238,
+ "llm_raw": "{\n  \"reading\": \"The request asks where the next spend should be backed by the most efficient qualified delivery for households with four active lines and completed ports, following the default plan for scope_766.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_208\",\n      \"detail\": \"Request for case_208 with budget $145, objective cost_per_outcome, success event four_distinct_lines_active_and_ports_complete, secondary metric number_transfer_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_766\",\n      \"detail\": \"Eligible scope in Dallas-Fort Worth, mobile iOS, with scope cap $145.\"\n    },\n    {\n      \"source_id\": \"delivery_1484\",\n      \"detail\": \"ad_28 on scope_766 with spend $737.16, outcomes 132, secondary 5.71%.\"\n    },\n    {\n      \"source_id\": \"delivery_1485\",\n      \"detail\": \"ad_29 on scope_766 with spend $737.16, outcomes 84, secondary 7.25%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend is backed by scope_766 (Dallas–Fort Worth, mobile iOS) using ad_28, which achieves the most efficient cost per qualifying household with a primary cost of $5.58 and a transfer failure rate of 5.71%.\"\n  ],\n  \"rationale\": \"Scope_766 is funded up to its $145 cap using ad_28 because it yields the lowest cost per outcome among eligible scopes while comfortably meeting the secondary transfer failure rate limit of 10%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9163,
+  "output_tokens": 473,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

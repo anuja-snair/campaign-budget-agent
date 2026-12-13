@@ -1,0 +1,46 @@
+{
+ "summary": "An ad featuring a woman standing next to a tipping white chest of drawers, emphasizing the importance of anchoring furniture for safety.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "presenter",
+   "action": "standing next to a tipping chest of drawers, gesturing with her finger"
+  }
+ ],
+ "objects": [
+  {
+   "count": "one",
+   "description": "white chest of drawers with open drawers tipping forward"
+  },
+  {
+   "count": "one",
+   "description": "lamp on top of the dresser"
+  },
+  {
+   "count": "one",
+   "description": "framed photo"
+  },
+  {
+   "count": "one",
+   "description": "stuffed animal toy"
+  }
+ ],
+ "setting": "studio background with a grey wall and floor",
+ "text_in_creative": [
+  "Anchoring furniture keeps homes safer"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "The image demonstrates a safety hazard with a furniture piece tipping forward, accompanied by instructional text.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1541,
+  "output_tokens": 298,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+ "kind": "image",
+ "duration_s": null
+}

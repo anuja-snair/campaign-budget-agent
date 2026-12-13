@@ -1,0 +1,150 @@
+{
+ "case_id": "case_385",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_890",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_891",
+     "eligible": 1,
+     "cap": 115.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_98",
+     "scope_891"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_315",
+    "ad-limit_317"
+   ],
+   "ignored": [
+    "ad-limit_314",
+    "ad-limit_316"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_891"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4758,
+   "output_tokens": 460,
+   "reading": "The request asks for additional spend, but the only eligible ad (`ad_98`) is capped at $65, and the other available scope (`scope_890`) is restricted to $0.",
+   "exclusions": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_890",
+     "reason": "Active ad limit of $0 restricts all spend.",
+     "source_id": "ad_limit_315"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_891"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_97",
+     "scope_890"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_315",
+    "ad_limit_317"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 9560,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend, but the only eligible ad (`ad_98`) is capped at $65, and the other available scope (`scope_890`) is restricted to $0.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_97\",\n      \"scope_id\": \"scope_890\",\n      \"reason\": \"Active ad limit of $0 restricts all spend.\",\n      \"source_id\": \"ad_limit_315\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_385\",\n      \"detail\": \"Request for additional spend with $130 budget.\"\n    },\n    {\n      \"source_id\": \"ad_limit_315\",\n      \"detail\": \"Active limit of $0 for ad_97 in scope_890.\"\n    },\n    {\n      \"source_id\": \"ad_limit_317\",\n      \"detail\": \"Active limit of $65 for ad_98 in scope_891.\"\n    },\n    {\n      \"source_id\": \"scope_891\",\n      \"detail\": \"Scope cap of $115 for scope_891.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We cannot allocate additional spend beyond the $65 already planned for ad_98 in scope_891, as all other eligible capacity is restricted by active ad limits.\"\n  ],\n  \"rationale\": \"We can allocate $65 to ad_98 in scope_891, which is the only eligible ad with remaining capacity. No additional spend is possible because ad_97 is restricted to $0 by an active limit, and no other scopes are eligible for this campaign.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4758,
+  "output_tokens": 460,
+  "thinking_tokens": 1348,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

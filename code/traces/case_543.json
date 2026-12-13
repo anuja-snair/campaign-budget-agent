@@ -1,0 +1,158 @@
+{
+ "case_id": "case_543",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-20",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1003",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1004",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1005",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_85",
+     "scope_1003"
+    ],
+    [
+     "ad_86",
+     "scope_1003"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1003"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8065,
+   "output_tokens": 728,
+   "reading": "The request asks for the most efficient allocation for first-order outcomes, constrained by a 10% delivery failure rate limit and a $120 budget.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1004",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1004"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1005",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1005"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1003"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1004",
+    "scope_1005"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:22",
+ "packet_chars": 18776,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for first-order outcomes, constrained by a 10% delivery failure rate limit and a $120 budget.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1004\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1004\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1005\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1005\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_543\",\n      \"detail\": \"Request defines success as first_paid_delivered_eligible_app_order with secondary metric first_order_delivery_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1003\",\n      \"detail\": \"Only eligible scope; ad_85 (primary 5.01, secondary 7.38%) and ad_86 (primary 8.65, secondary 7.32%) both qualify.\"\n    },\n    {\n      \"source_id\": \"delivery_1841\",\n      \"detail\": \"ad_85 in scope_1003: 152 outcomes, 7.38% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1842\",\n      \"detail\": \"ad_86 in scope_1003: 88 outcomes, 7.32% failure rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1003\",\n      \"outcomes_per_100_usd\": 19.97\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1003\",\n      \"outcomes_per_100_usd\": 11.56\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_85 in scope_1003, as it delivers the most efficient cost per outcome ($5.01) while maintaining a compliant delivery failure rate of 7.38%.\"\n  ],\n  \"rationale\": \"Only scope_1003 is eligible for this campaign. Within this scope, ad_85 is the most efficient performer with a cost per outcome of $5.01 compared to $8.65 for ad_86. Both ads meet the secondary metric limit of 10% delivery failure. The budget of $120 is fully allocated to the most efficient ad, ad_85.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8065,
+  "output_tokens": 728,
+  "thinking_tokens": 110,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

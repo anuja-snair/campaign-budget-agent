@@ -1,0 +1,38 @@
+{
+ "summary": "A close-up image of a woman holding a smartphone with a maroon leatherette case. She is wearing a black blazer and dark shirt.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "model",
+   "action": "holding and displaying a smartphone with a case"
+  }
+ ],
+ "objects": [
+  {
+   "count": "one",
+   "description": "smartphone in a maroon leatherette case"
+  },
+  {
+   "count": "one",
+   "description": "leather strap watch on wrist"
+  }
+ ],
+ "setting": "Minimalist indoor studio with a neutral light grey wall and dark seating.",
+ "text_in_creative": [
+  "DO"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Close-up framing focusing on the phone case texture and fit; the brand logo 'DO' is visible in a small circle on the back of the case.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1500,
+  "output_tokens": 260,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+ "kind": "image",
+ "duration_s": null
+}

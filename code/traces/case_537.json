@@ -1,0 +1,157 @@
+{
+ "case_id": "case_537",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_996",
+     "eligible": 1,
+     "cap": 65.0
+    },
+    {
+     "scope_id": "scope_997",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_996"
+    ],
+    [
+     "ad_55",
+     "scope_996"
+    ],
+    [
+     "ad_55",
+     "scope_997"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_414",
+    "ad-limit_415"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_996"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_997"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5466,
+   "output_tokens": 769,
+   "reading": "The request asks to fund the best-performing creative for attended qualified demos, respecting the secondary metric limit of 20% no-show rate and scope caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_996"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_997"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:22",
+ "packet_chars": 11545,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the best-performing creative for attended qualified demos, respecting the secondary metric limit of 20% no-show rate and scope caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_537\", \"detail\": \"Request for funding based on attended qualified demos, secondary metric limit <= 20% no-show rate.\"},\n    {\"source_id\": \"scope_996\", \"detail\": \"Scope cap $65. ad_55 performance: 65 outcomes, 15.56% no-show rate (secondary-report_1899). ad_54 performance: 35 outcomes, 17.97% no-show rate (secondary-report_1898).\"},\n    {\"source_id\": \"scope_997\", \"detail\": \"Scope cap $35. ad_55 performance: 20 outcomes, 17.71% no-show rate (secondary-report_1900).\"},\n    {\"source_id\": \"delivery_1829\", \"detail\": \"ad_54 in scope_996: 35 outcomes, 17.97% no-show rate.\"},\n    {\"source_id\": \"delivery_1830\", \"detail\": \"ad_55 in scope_996: 65 outcomes, 15.56% no-show rate.\"},\n    {\"source_id\": \"delivery_1831\", \"detail\": \"ad_55 in scope_997: 20 outcomes, 17.71% no-show rate.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_996\", \"outcomes_per_100_usd\": 13.54},\n    {\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_996\", \"outcomes_per_100_usd\": 7.29},\n    {\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_997\", \"outcomes_per_100_usd\": 3.92}\n  ],\n  \"answers\": [\n    \"Fund ad_55 in scope_996 with $65 and in scope_997 with $35, as it is the most efficient creative for qualified demos.\",\n    \"ad_54 is rejected for scope_996 because ad_55 delivers more outcomes per dollar (13.54 vs 7.29) while meeting the secondary metric limit.\"\n  ],\n  \"rationale\": \"ad_55 is the top performer across all eligible scopes, delivering 65 outcomes in the Northeast and 20 on the West Coast while maintaining a no-show rate well below the 20% limit. ad_54 is less efficient in the Northeast and is therefore not funded. The plan allocates the full $65 cap for scope_996 and $35 for scope_997 to ad_55, leaving $30 unallocated.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5466,
+  "output_tokens": 769,
+  "thinking_tokens": 136,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

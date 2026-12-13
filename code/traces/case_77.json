@@ -1,0 +1,140 @@
+{
+ "case_id": "case_77",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-22",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_167",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_168",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_167"
+    ],
+    [
+     "ad_158",
+     "scope_167"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_77",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_158",
+     "scope": {
+      "scope_id": "scope_167"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5620,
+   "output_tokens": 1114,
+   "reading": "The account team attributes the improvement in downloads to a single creative edit, but the A/B test changed two things simultaneously (opening copy line and CTA), meaning we cannot isolate a single element.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_158",
+     "scope": {
+      "scope_id": "scope_167"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 11955,
+ "llm_raw": "{\n  \"reading\": \"The account team attributes the improvement in downloads to a single creative edit, but the A/B test changed two things simultaneously (opening copy line and CTA), meaning we cannot isolate a single element.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"opening line added to caption\", \"CTA changed from 'Learn more' to 'See Details'\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_46) spent $720.12 with 78 outcomes, primary value $9.23, secondary rate 7.14% (36/504), meeting the <=8.0% limit. Arm B (ad_158) spent $720.12 with 162 outcomes, primary value $4.45, secondary rate 7.14% (48/672), meeting the <=8.0% limit. Both arms settle and meet the limit, but the test does not isolate a single element because both the opening line and CTA were changed together.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_77\",\n      \"detail\": \"Request for case_77 with budget $120, success event unique_confirmed_ai_factory_guide_download, secondary metric failed_guide_delivery_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_167\",\n      \"detail\": \"Eligible scope in Northeast with scope cap $120\"\n    },\n    {\n      \"source_id\": \"delivery_584\",\n      \"detail\": \"ad_46 spend $720.12, 78 outcomes, secondary 7.14% over 3d\"\n    },\n    {\n      \"source_id\": \"delivery_585\",\n      \"detail\": \"ad_158 spend $720.12, 162 outcomes, secondary 7.14% over 3d\"\n    },\n    {\n      \"source_id\": \"ab-test_77\",\n      \"detail\": \"Completed A/B comparison testing ad_46 vs ad_158 with multiple changes\"\n    },\n    {\n      \"source_id\": \"outcome-report_1224\",\n      \"detail\": \"78 outcomes for ad_46\"\n    },\n    {\n      \"source_id\": \"outcome-report_1226\",\n      \"detail\": \"162 outcomes for ad_158\"\n    },\n    {\n      \"source_id\": \"secondary-report_675\",\n      \"detail\": \"ad_46 secondary rate 36/504 = 7.14%\"\n    },\n    {\n      \"source_id\": \"secondary-report_676\",\n      \"detail\": \"ad_158 secondary rate 48/672 = 7.14%\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope_id\": \"scope_167\",\n      \"cushion_to_limit_pp\": 0.86\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_167\",\n      \"cushion_to_limit_pp\": 0.86\n    }\n  ],\n  \"answers\": [\n    \"We can claim a cost per unique confirmed download of $4.45 with a failed delivery rate of 7.14% for ad_158, but we cannot credit a single creative edit because two elements changed simultaneously.\",\n    \"We can repeat ad_158 in scope_167 where it is eligible and meets the secondary limit.\"\n  ],\n  \"rationale\": \"Ad_158 is funded in scope_167 up to the $120 scope cap because it has a confirmed primary cost of $4.45 per outcome and a confirmed secondary rate of 7.14%, meeting the <=8% limit. Ad_46 is rejected due to a higher cost per outcome ($9.23). Other scopes are ineligible. The A/B test changed both the opening line and CTA simultaneously, so we cannot isolate a single creative edit.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5620,
+  "output_tokens": 1114,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

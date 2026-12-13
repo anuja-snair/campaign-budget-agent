@@ -1,0 +1,28 @@
+{
+ "summary": "This is a product advertisement image highlighting the camera protection feature of a tan leatherette phone case.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one phone case in tan leatherette",
+  "one smartphone showing the triple camera module"
+ ],
+ "setting": "Minimalist clean white studio background.",
+ "text_in_creative": [
+  "Elevated Protection",
+  "Raised Camera Bezel For Everyday Protection.",
+  "DÒ"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Macro shot focusing on the raised camera bezel of a tan leatherette phone case fitted on a white smartphone.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1500,
+  "output_tokens": 178,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+ "kind": "image",
+ "duration_s": null
+}

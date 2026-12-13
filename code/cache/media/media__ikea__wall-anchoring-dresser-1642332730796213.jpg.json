@@ -1,0 +1,33 @@
+{
+ "summary": "An instructional still image featuring a woman standing next to a tipping white dresser with open drawers, demonstrating the danger of unanchored furniture.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "presenter/instructor",
+   "action": "standing next to a tipping dresser, gesturing with her finger in a cautionary manner"
+  }
+ ],
+ "objects": [
+  "one white dresser with four open drawers",
+  "one stuffed animal",
+  "one framed photo",
+  "one lamp",
+  "decorative items on top of the dresser"
+ ],
+ "setting": "A minimalist studio space with a neutral grey background and floor.",
+ "text_in_creative": "Anchoring furniture keeps homes safer",
+ "cta_on_screen": null,
+ "notable_details": "The white dresser is visibly leaning forward at a dangerous angle, with multiple drawers pulled out and holding items, illustrating a tip-over hazard.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1520,
+  "output_tokens": 249,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+ "kind": "image",
+ "duration_s": null
+}

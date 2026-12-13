@@ -1,0 +1,138 @@
+{
+ "case_id": "case_133",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1129",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1130",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1131",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_1130"
+    ],
+    [
+     "ad_55",
+     "scope_1130"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1130"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5533,
+   "output_tokens": 403,
+   "reading": "The question asks whether a past campaign report gives a usable benchmark and where we should spend our $130 budget for attended qualified demos using delivery_2031 as a reference extract.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1130"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 11791,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether a past campaign report gives a usable benchmark and where we should spend our $130 budget for attended qualified demos using delivery_2031 as a reference extract.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_133\", \"detail\": \"Request for $130 budget, success event attended_qualified_token_spend_demo, secondary metric qualified_demo_no_show_rate <= 20%\"},\n    {\"source_id\": \"scope_1130\", \"detail\": \"Eligible scope with scope_cap $130, funded ad_54 with $130 allocation\"},\n    {\"source_id\": \"delivery_2031\", \"detail\": \"Reference extract for scope_1129 showing spend $260.88 with no outcomes report visible at cutoff\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"delivery_2031 does not provide a usable benchmark because its outcome and secondary reports are missing or not visible at the cutoff.\",\n    \"We should spend the entire $130 budget in scope_1130 on ad_54.\"\n  ],\n  \"rationale\": \"We fund ad_54 in scope_1130 up to the $130 scope cap because it is an eligible scope with confirmed primary and secondary metrics meeting the limit. Scope_1129 (delivery_2031) lacks visible outcome reports at the cutoff and is ineligible, so it cannot serve as a benchmark. Other scopes are either ineligible or outside our allocated budget.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5533,
+  "output_tokens": 403,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

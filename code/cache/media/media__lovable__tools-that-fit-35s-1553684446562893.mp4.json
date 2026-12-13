@@ -1,0 +1,212 @@
+{
+ "summary": "A creator demonstrates how he built an AI booking assistant for a hair salon using Lovable, showing the app interface handling a voice note booking from start to finish.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:01",
+   "visual": "A young man talking directly to the camera in a room.",
+   "on_screen_text": "if you run a salon"
+  },
+  {
+   "start": "00:01",
+   "end": "00:02",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "half of your clients"
+  },
+  {
+   "start": "00:02",
+   "end": "00:03",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "book appointments"
+  },
+  {
+   "start": "00:03",
+   "end": "00:05",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "after you've closed."
+  },
+  {
+   "start": "00:05",
+   "end": "00:06",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "they've already booked"
+  },
+  {
+   "start": "00:06",
+   "end": "00:07",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "somewhere else."
+  },
+  {
+   "start": "00:07",
+   "end": "00:09",
+   "visual": "Close up of a laptop screen showing a website mockup with an AI booking assistant chat window.",
+   "on_screen_text": "So I built this on Lovable."
+  },
+  {
+   "start": "00:09",
+   "end": "00:10",
+   "visual": "Laptop screen showing the app builder interface with a text prompt.",
+   "on_screen_text": "I asked it to build"
+  },
+  {
+   "start": "00:10",
+   "end": "00:11",
+   "visual": "Laptop screen showing the app builder interface.",
+   "on_screen_text": "a booking assistant"
+  },
+  {
+   "start": "00:11",
+   "end": "00:12",
+   "visual": "Laptop screen showing the app builder interface.",
+   "on_screen_text": "customers,"
+  },
+  {
+   "start": "00:12",
+   "end": "00:13",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "checks availability,"
+  },
+  {
+   "start": "00:13",
+   "end": "00:14",
+   "visual": "Young man talking to the camera.",
+   "on_screen_text": "and takes deposits."
+  },
+  {
+   "start": "00:14",
+   "end": "00:15",
+   "visual": "Laptop screen showing settings configuration.",
+   "on_screen_text": "And I didn't set"
+  },
+  {
+   "start": "00:15",
+   "end": "00:16",
+   "visual": "Laptop screen showing the website preview.",
+   "on_screen_text": "for the AI part,"
+  },
+  {
+   "start": "00:16",
+   "end": "00:18",
+   "visual": "Laptop screen showing the website preview.",
+   "on_screen_text": "I just asked for it."
+  },
+  {
+   "start": "00:18",
+   "end": "00:19",
+   "visual": "Young man holding a red phone facing the camera.",
+   "on_screen_text": "Now I'll be the customer."
+  },
+  {
+   "start": "00:19",
+   "end": "00:20",
+   "visual": "Young man holding a red phone.",
+   "on_screen_text": "\"Hi, how much is"
+  },
+  {
+   "start": "00:20",
+   "end": "00:22",
+   "visual": "Young man holding a red phone.",
+   "on_screen_text": "a balayage and do"
+  },
+  {
+   "start": "00:22",
+   "end": "00:23",
+   "visual": "Young man holding a red phone.",
+   "on_screen_text": "for Thursday?\""
+  },
+  {
+   "start": "00:23",
+   "end": "00:24",
+   "visual": "Laptop screen showing the chat assistant responding to the booking request.",
+   "on_screen_text": "It clearly understood"
+  },
+  {
+   "start": "00:24",
+   "end": "00:25",
+   "visual": "Laptop screen showing the chat assistant interface.",
+   "on_screen_text": "my voice note,"
+  },
+  {
+   "start": "00:25",
+   "end": "00:26",
+   "visual": "Laptop screen showing the chat assistant interface.",
+   "on_screen_text": "answered with prices,"
+  },
+  {
+   "start": "00:26",
+   "end": "00:27",
+   "visual": "Laptop screen showing the chat assistant interface.",
+   "on_screen_text": "and found a slot"
+  },
+  {
+   "start": "00:27",
+   "end": "00:28",
+   "visual": "Laptop screen showing a checkout deposit page.",
+   "on_screen_text": "and sent a deposit link."
+  },
+  {
+   "start": "00:28",
+   "end": "00:29",
+   "visual": "Laptop screen showing a checkout deposit page.",
+   "on_screen_text": "And I just wake up"
+  },
+  {
+   "start": "00:29",
+   "end": "00:30",
+   "visual": "Laptop screen showing a calendar with the new booking.",
+   "on_screen_text": "to the booking."
+  },
+  {
+   "start": "00:30",
+   "end": "00:31",
+   "visual": "Young man holding a red phone facing the camera.",
+   "on_screen_text": "Your phone should"
+  },
+  {
+   "start": "00:31",
+   "end": "00:32",
+   "visual": "Young man holding a red phone.",
+   "on_screen_text": "not be your receptionist"
+  },
+  {
+   "start": "00:32",
+   "end": "00:34",
+   "visual": "Young man holding a red phone.",
+   "on_screen_text": "build one on Lovable."
+  },
+  {
+   "start": "00:34",
+   "end": "00:34",
+   "visual": "Young man holding a red phone pointing down.",
+   "on_screen_text": "The links down below."
+  }
+ ],
+ "product_first_visible": "00:07",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "Creator/Host",
+   "action": "Talking to the camera, demonstrating software on a laptop, and roleplaying as a customer with a phone."
+  }
+ ],
+ "objects": [
+  "one laptop",
+  "one red phone",
+  "one pointer stick with a hand shape"
+ ],
+ "setting": "An indoor room with framed abstract art on the wall and a bookshelf with plants in the background.",
+ "text_in_creative": "if you run a salon, half of your clients, book appointments, after you've closed, they've already booked somewhere else, So I built this on Lovable, I asked it to build, a booking assistant, customers, checks availability, and takes deposits, And I didn't set, for the AI part, I just asked for it, Now I'll be the customer, \"Hi, how much is, a balayage and do, for Thursday?\", It clearly understood, my voice note, answered with prices, and found a slot, and sent a deposit link, And I just wake up, to the booking, Your phone should, not be your receptionist, build one on Lovable, The links down below.",
+ "cta_on_screen": null,
+ "notable_details": "Forward-facing UGC style video with dynamic captions and screen recordings of a web app builder.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 39187,
+  "output_tokens": 2173,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/lovable/tools-that-fit-35s-1553684446562893.mp4",
+ "kind": "video",
+ "duration_s": 34.63
+}

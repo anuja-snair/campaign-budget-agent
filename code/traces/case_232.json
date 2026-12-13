@@ -1,0 +1,150 @@
+{
+ "case_id": "case_232",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-22",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_440",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_441",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_101",
+     "scope_440"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_93"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_440"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7830,
+   "output_tokens": 766,
+   "reading": "The client wants to know whether to revise the creative after a disappointing launch for fulfilled paid featured-drink orders, what to commit now, and what should happen to the test. The account note specifies recommending a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_440"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": [
+    "outcome-report_2019"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 19021,
+ "llm_raw": "{\n  \"reading\": \"The client wants to know whether to revise the creative after a disappointing launch for fulfilled paid featured-drink orders, what to commit now, and what should happen to the test. The account note specifies recommending a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"creative_imagery_and_layout\",\n      \"proposed_change\": \"Introduce a clearer value proposition or distinct call-to-action regarding pickup availability and drink ingredients to improve primary conversion rates.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"The current cohort for ad_102 has a settled count of zero (outcome-report_2019 settled at 0 after cutoff, with current primary pending/unconfirmed), justifying a creative test or revision.\",\n      \"source_id\": \"outcome-report_2019\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_232\",\n      \"detail\": \"Request details budget $135, success event fulfilled_paid_featured_tiramisu_drink_order, secondary metric paid_pickup_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_440\",\n      \"detail\": \"Eligible scope with scope_cap $135.\"\n    },\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"Active ad limit of $67 in scope_440, spend $480.52, outcomes=48, secondary=5.94%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2019\",\n      \"detail\": \"Ad_102 outcome report for delivery_983 shows settled count of 0 on 2026-07-26 (after cutoff).\"\n    },\n    {\n      \"source_id\": \"delivery_983\",\n      \"detail\": \"Ad_102 delivery in scope_440 with pending outcome and secondary report secondary-report_1052=5.56%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can commit USD 67 to ad_101 in scope_440, leaving USD 68 unallocated.\",\n    \"The test/creative for ad_102 should be revised or followed up with a new creative test because its current cohort has a settled count of zero.\"\n  ],\n  \"rationale\": \"We fund ad_101 in scope_440 up to its active ad limit of $67 since it has confirmed outcomes and meets the secondary limit. Ad_102's primary outcome is pending and its settled count is zero, so no spend is allocated to it today. Per the account note, we recommend a follow-up creative test for ad_102.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 15765,
+  "output_tokens": 1407,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

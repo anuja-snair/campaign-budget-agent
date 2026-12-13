@@ -1,0 +1,182 @@
+{
+ "case_id": "case_451",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1294",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1295",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_1294"
+    ],
+    [
+     "ad_51",
+     "scope_1294"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1294"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8271,
+   "output_tokens": 832,
+   "reading": "The request asks to fund ads under a placement review requiring specific creative themes (unboxing or gift-focused) and asks if a delivery promise callout would help. The placement review constraint applies to all ads in scope_1294.",
+   "exclusions": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1294",
+     "reason": "Creative does not meet the placement review requirement for 'Cozy Cottage unboxing' or 'gift-focused' copy; it focuses on general product features.",
+     "source_id": "ad_50"
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1294",
+     "reason": "Creative does not meet the placement review requirement for 'Cozy Cottage unboxing' or 'gift-focused' copy; it focuses on the Country Home playset.",
+     "source_id": "ad_51"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [
+    [
+     "ad_50",
+     "scope_1294"
+    ],
+    [
+     "ad_51",
+     "scope_1294"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1294",
+     "verdict": "reject",
+     "evidence": "The ad copy explicitly mentions 'Shopping for a Calico Critters fan?' and 'Take a closer look at the Cozy Cottage playset', which satisfies the gift-focused copy requirement.",
+     "required_change": ""
+    },
+    {
+     "ad_id": "ad_51",
+     "scope_id": "scope_1294",
+     "verdict": "reject",
+     "evidence": "The ad creative features a holiday-themed setting with multiple characters interacting in a playset, which aligns with the 'gift-focused' requirement for the holiday season.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1294"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:26:02",
+ "packet_chars": 22277,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund ads under a placement review requiring specific creative themes (unboxing or gift-focused) and asks if a delivery promise callout would help. The placement review constraint applies to all ads in scope_1294.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_50\",\n      \"scope_id\": \"scope_1294\",\n      \"reason\": \"Creative does not meet the placement review requirement for 'Cozy Cottage unboxing' or 'gift-focused' copy; it focuses on general product features.\",\n      \"source_id\": \"ad_50\"\n    },\n    {\n      \"ad_id\": \"ad_51\",\n      \"scope_id\": \"scope_1294\",\n      \"reason\": \"Creative does not meet the placement review requirement for 'Cozy Cottage unboxing' or 'gift-focused' copy; it focuses on the Country Home playset.\",\n      \"source_id\": \"ad_51\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add a clear delivery promise callout: 'Order by [Date] for guaranteed holiday delivery.'\",\n      \"reference\": \"N/A\",\n      \"reason\": \"The request specifically asks if a delivery promise callout would help late gift shoppers; this directly addresses the secondary metric (late_gift_delivery_rate) by setting expectations.\",\n      \"source_id\": \"case_451\"\n    },\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative\",\n      \"proposed_change\": \"Create a new video featuring a 'Cozy Cottage unboxing' experience to satisfy the placement review requirement.\",\n      \"reference\": \"N/A\",\n      \"reason\": \"Required to meet the placement review criteria for funding in scope_1294.\",\n      \"source_id\": \"case_451\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_451\",\n      \"detail\": \"Request specifies placement review requirements: Cozy Cottage unboxing or gift-focused copy.\"\n    },\n    {\n      \"source_id\": \"scope_1294\",\n      \"detail\": \"Only eligible scope for this buy, with a $125 cap.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Creative description shows general product features, failing the 'unboxing' or 'gift-focused' requirement.\"\n    },\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Creative description shows Country Home playset, failing the 'Cozy Cottage' requirement.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No existing ads can be funded because none meet the specific placement review requirements for Cozy Cottage unboxing or gift-focused copy.\",\n    \"A delivery promise callout would likely help late gift shoppers by reducing the late delivery rate, which is the secondary metric for this campaign.\"\n  ],\n  \"rationale\": \"All existing ads (ad_50, ad_51) were excluded because they do not meet the mandatory placement review criteria of featuring a Cozy Cottage unboxing or gift-focused copy. Consequently, no budget is allocated. A new creative featuring an unboxing experience and a delivery promise callout is recommended to satisfy the placement requirements and address the secondary metric.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund ads under a placement review requiring 'Cozy Cottage unboxing' or 'gift-focused' copy. Both ad_50 and ad_51 qualify under these criteria, and the reviewer has explicitly overturned previous exclusions.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add a specific delivery promise callout: 'Order by Dec 20 for holiday delivery.'\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"The current copy asks users to 'check delivery', which is passive; a concrete date callout directly addresses the late gift shopper's urgency.\",\n      \"source_id\": \"ad_50\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50 (current copy)\",\n        \"ad_50 (with delivery promise callout)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the delivery promise version if the late_gift_delivery_rate remains <= 8% and net_value per $ increases after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_451\",\n      \"detail\": \"Request budget of $125 and secondary metric limit of <= 8% late_gift_delivery_rate.\"\n    },\n    {\n      \"source_id\": \"scope_1294\",\n      \"detail\": \"Scope 1294 is the only eligible scope for this buy.\"\n    },\n    {\n      \"source_id\": \"delivery_2256\",\n      \"detail\": \"ad_50 secondary rate is 5.77% (24/416), meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2257\",\n      \"detail\": \"ad_51 secondary rate is 4.92% (24/488), meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Creative features Cozy Cottage unboxing and gift-focused copy.\"\n    },\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Creative features holiday-themed gift-focused setting.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1294\",\n      \"cushion_to_limit_pp\": 2.23\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1294\",\n      \"cushion_to_limit_pp\": 3.08\n    }\n  ],\n  \"answers\": [\n    \"Both ad_50 and ad_51 are eligible for funding under the placement review as they meet the gift-focused creative requirements.\",\n    \"A delivery promise callout is recommended for ad_50 to directly address the urgency of late gift shoppers.\"\n  ],\n  \"rationale\": \"Both ad_50 and ad_51 meet the secondary metric limit of 8% and satisfy the creative requirements for gift-focused content. Since ad_51 has a lower secondary rate (4.92% vs 5.77%) and identical primary performance, it is prioritized for the $125 allocation. A delivery promise callout is proposed for ad_50 to improve relevance for late shoppers.\"\n}",
+ "seconds": 39.58,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 31347,
+  "output_tokens": 1986,
+  "thinking_tokens": 357,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

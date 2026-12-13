@@ -1,0 +1,158 @@
+{
+ "case_id": "case_502",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-31",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1320",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1321",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1322",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_1321"
+    ],
+    [
+     "ad_05",
+     "scope_1321"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_1321"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6125,
+   "output_tokens": 819,
+   "reading": "The request asks for a benchmark from a past report and a spending plan for eligible kit requests. The past report (delivery_2294) is not a usable benchmark because it lacks outcome and secondary metric data, and the scope it belongs to (scope_1320) is ineligible.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1320",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1320"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1322",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1322"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_1321"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1320",
+    "scope_1322"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 14362,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from a past report and a spending plan for eligible kit requests. The past report (delivery_2294) is not a usable benchmark because it lacks outcome and secondary metric data, and the scope it belongs to (scope_1320) is ineligible.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1320\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1320\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1322\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1322\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_502\",\n      \"detail\": \"Request defines success as confirmed eligible kit requests with a secondary rejection rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1321\",\n      \"detail\": \"Scope 1321 is the only eligible scope with a $120 cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2294\",\n      \"detail\": \"Report for ad_01 in scope_1320 shows no outcome or secondary metric data, making it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"delivery_2291\",\n      \"detail\": \"ad_01 in scope_1321 has a primary cost of 5.34 and secondary rejection rate of 9.09% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"delivery_2292\",\n      \"detail\": \"ad_05 in scope_1321 has a primary cost of 7.12 and secondary rejection rate of 9.23% (meets <=12%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope_id\": \"scope_1321\",\n      \"outcomes_per_100_usd\": 18.73\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope_id\": \"scope_1321\",\n      \"outcomes_per_100_usd\": 14.05\n    }\n  ],\n  \"answers\": [\n    \"The past campaign report (delivery_2294) is not a usable benchmark because it lacks outcome and secondary metric data.\",\n    \"You should spend the $120 budget on ad_01 in scope_1321, as it has a lower cost per outcome (5.34) compared to ad_05 (7.12).\"\n  ],\n  \"rationale\": \"Only scope_1321 is eligible for funding. Within this scope, ad_01 is the most efficient performer with a cost per outcome of 5.34, compared to 7.12 for ad_05. Both ads meet the secondary rejection rate limit of 12%. The budget of $120 is fully allocated to ad_01 to maximize outcomes.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6125,
+  "output_tokens": 819,
+  "thinking_tokens": 98,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

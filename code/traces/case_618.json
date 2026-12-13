@@ -1,0 +1,167 @@
+{
+ "case_id": "case_618",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-24",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1447",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1448",
+     "eligible": 1,
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_1447"
+    ],
+    [
+     "ad_42",
+     "scope_1448"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_614",
+    "ad-limit_615"
+   ],
+   "ignored": [
+    "ad-limit_613",
+    "ad-limit_616"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1447"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1448"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11537,
+   "output_tokens": 962,
+   "reading": "The request asks for an allocation of $160 across two markets and guidance on a pending creative test. The test is not yet approved and cannot influence today's spend.",
+   "exclusions": [
+    {
+     "ad_id": "ad_45",
+     "scope_id": "scope_1447",
+     "reason": "Secondary metric (15.0%) exceeds the 10% limit.",
+     "source_id": "secondary-report_2472"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1447"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1448"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_45",
+     "scope_1447"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:53",
+ "packet_chars": 33147,
+ "llm_raw": "{\n  \"reading\": \"The request asks for an allocation of $160 across two markets and guidance on a pending creative test. The test is not yet approved and cannot influence today's spend.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_45\",\n      \"scope_id\": \"scope_1447\",\n      \"reason\": \"Secondary metric (15.0%) exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_2472\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Workflow demonstration timing\",\n      \"proposed_change\": \"Move the workflow demonstration from 00:08 to 00:02 to test if earlier visibility improves qualified order retention.\",\n      \"reference\": \"00:08–00:10\",\n      \"reason\": \"The current workflow demonstration occurs late in the video; testing earlier placement addresses the stakeholder hypothesis.\",\n      \"source_id\": \"ad_41\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Workflow\",\n        \"Early Workflow\"\n      ],\n      \"varied\": [\n        \"Timing of workflow demonstration\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary return rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_618\",\n      \"detail\": \"Request budget of $160 and secondary limit of 10%.\"\n    },\n    {\n      \"source_id\": \"delivery_2459\",\n      \"detail\": \"ad_41 performance in scope_1447: 308 outcomes, 5.56% return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2460\",\n      \"detail\": \"ad_42 performance in scope_1448: 210 outcomes, 6.67% return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2461\",\n      \"detail\": \"ad_45 performance in scope_1447: 15.0% return rate (fails limit).\"\n    },\n    {\n      \"source_id\": \"ad-limit_614\",\n      \"detail\": \"ad_41 active limit of $95.\"\n    },\n    {\n      \"source_id\": \"ad-limit_615\",\n      \"detail\": \"ad_42 active limit of $90.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope_id\": \"scope_1447\",\n      \"eligible_fold8_return_rate_pct\": 5.56\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope_id\": \"scope_1448\",\n      \"eligible_fold8_return_rate_pct\": 6.67\n    }\n  ],\n  \"answers\": [\n    \"Allocate $95 to ad_41 in California and $65 to ad_42 in Texas.\",\n    \"The proposed creative comparison should not affect today's spend because the test is not yet approved.\"\n  ],\n  \"rationale\": \"Ad_41 and ad_42 are the only eligible ads meeting the secondary return rate limit. Ad_45 is excluded due to a 15% return rate, which exceeds the 10% threshold. The pending creative test is not yet approved and cannot be used to justify allocation changes today.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11537,
+  "output_tokens": 962,
+  "thinking_tokens": 1802,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

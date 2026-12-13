@@ -1,0 +1,159 @@
+{
+ "case_id": "case_599",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-09",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1358",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1359",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_1358"
+    ],
+    [
+     "ad_61",
+     "scope_1358"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_1358"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 3838,
+   "output_tokens": 621,
+   "reading": "The request requires funding an ad that adheres to a specific creative constraint ('calendar-first text proof with no checklist'), which disqualifies ads containing checklists or preview-first language.",
+   "exclusions": [
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "reason": "Creative contains a 'Scheduling checklist' and references 'scheduled post preview', violating the requirement for calendar-first text proof with no checklist.",
+     "source_id": "ad_61"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_61",
+     "scope_id": "scope_1358",
+     "verdict": "uphold",
+     "evidence": "The ad copy explicitly includes 'Scheduling checklist' and 'Open on the scheduled post preview', which directly violates the placement requirement for 'calendar-first text proof with no checklist'.",
+     "required_change": "Remove 'Scheduling checklist' and 'Open on the scheduled post preview' from the ad copy."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1358"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_61",
+     "scope_1358"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:39",
+ "packet_chars": 5894,
+ "llm_raw": "{\n  \"reading\": \"The request requires funding an ad that adheres to a specific creative constraint ('calendar-first text proof with no checklist'), which disqualifies ads containing checklists or preview-first language.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_61\",\n      \"scope_id\": \"scope_1358\",\n      \"reason\": \"Creative contains a 'Scheduling checklist' and references 'scheduled post preview', violating the requirement for calendar-first text proof with no checklist.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_599\",\n      \"detail\": \"Request constraints: success_event=first_confirmed_two_channel_cross_post, secondary_metric=two_channel_publication_failure_rate <= 12%, creative requirement=calendar-first text proof with no checklist.\"\n    },\n    {\n      \"source_id\": \"scope_1358\",\n      \"detail\": \"Eligible scope with cap $135.\"\n    },\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Ad meets creative requirement (calendar-first, no checklist) and performance criteria (secondary 9.68% <= 12%).\"\n    },\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Ad fails creative requirement (contains 'Scheduling checklist' and 'scheduled post preview').\"\n    },\n    {\n      \"source_id\": \"secondary-report_2356\",\n      \"detail\": \"ad_58 secondary metric 9.68% (42/434) meets limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4918\",\n      \"detail\": \"ad_58 primary outcome 105.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can fund ad_58 in scope_1358 as it is the only eligible ad meeting the creative requirement.\",\n    \"The instruction should point to the calendar-first text proof and exclude any checklist.\"\n  ],\n  \"rationale\": \"ad_58 is the only ad in the eligible scope that meets the 'calendar-first' and 'no checklist' creative requirement. ad_61 is excluded because it contains a 'Scheduling checklist' and references the 'scheduled post preview' rather than the calendar. The plan allocates the full $135 budget to ad_58.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund ads under a placement review constraint requiring 'calendar-first text proof with no checklist'. Ad_61 is excluded because its copy includes a 'Scheduling checklist', leaving ad_58 as the only eligible candidate.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_61\",\n      \"scope_id\": \"scope_1358\",\n      \"reason\": \"Creative contains a 'Scheduling checklist', violating the placement requirement for 'no checklist'.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Ensure the copy remains strictly 'Schedule a test post' and 'Open on the calendar' without adding checklist items.\",\n      \"reference\": \"ad_58 copy\",\n      \"reason\": \"Ad_58 currently meets the 'no checklist' requirement, unlike ad_61.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_599\",\n      \"detail\": \"Request requires placement approval for 'calendar-first text proof with no checklist'.\"\n    },\n    {\n      \"source_id\": \"scope_1358\",\n      \"detail\": \"Scope cap is $135; ad_58 and ad_61 are eligible.\"\n    },\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Ad_58 copy: 'Schedule a test post', 'Open on the calendar'. Meets 'no checklist' requirement.\"\n    },\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Ad_61 copy: 'Scheduling checklist' included. Violates 'no checklist' requirement.\"\n    },\n    {\n      \"source_id\": \"delivery_2342\",\n      \"detail\": \"Ad_58 performance: 105 outcomes, 9.68% failure rate (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"delivery_2343\",\n      \"detail\": \"Ad_61 performance: 105 outcomes, 8.2% failure rate (meets <=12%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1358\",\n      \"failure_rate_pct\": 9.68\n    }\n  ],\n  \"answers\": [\n    \"Ad_58 is the only ad eligible for funding under the placement review because it lacks the prohibited checklist.\",\n    \"The instruction should point to the preview and both publishing statuses, but must exclude any mention of a checklist to comply with the placement requirement.\"\n  ],\n  \"rationale\": \"Ad_61 was excluded because its copy includes a 'Scheduling checklist', which violates the placement requirement for 'no checklist'. Ad_58 is the only remaining eligible ad that meets the primary and secondary metrics. The full $135 budget is allocated to ad_58.\"\n}",
+ "seconds": 38.57,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 8490,
+  "output_tokens": 1521,
+  "thinking_tokens": 1496,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

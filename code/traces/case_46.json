@@ -1,0 +1,132 @@
+{
+ "case_id": "case_46",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-11",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1081",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1082",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1083",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_1082"
+    ],
+    [
+     "ad_61",
+     "scope_1082"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1082"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4039,
+   "output_tokens": 598,
+   "reading": "The question asks whether `delivery_1963` provides a usable benchmark and where to spend the $135 budget. The trap is that `delivery_1963` (ad_58 in scope_1081) is ineligible (`eligible=False`) and has no outcome or secondary report visible, so it cannot serve as a benchmark or receive funding.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1082"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 6441,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether `delivery_1963` provides a usable benchmark and where to spend the $135 budget. The trap is that `delivery_1963` (ad_58 in scope_1081) is ineligible (`eligible=False`) and has no outcome or secondary report visible, so it cannot serve as a benchmark or receive funding.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_46\", \"detail\": \"Request for case_46 with budget $135, success_event first_confirmed_two_channel_cross_post, secondary_metric two_channel_publication_failure_rate <= 12%\"},\n    {\"source_id\": \"scope_1081\", \"detail\": \"delivery_1963 ad_58 is ineligible (eligible=False) with no outcome report visible\"},\n    {\"source_id\": \"scope_1082\", \"detail\": \"Eligible scope with scope_cap=$135, containing ad_58 and ad_61\"},\n    {\"source_id\": \"delivery_1960\", \"detail\": \"ad_58 spend $310.15, outcomes=75, primary=4.14, secondary=10.42% (25/240) meeting <=12%\"},\n    {\"source_id\": \"delivery_1961\", \"detail\": \"ad_61 spend $310.15, outcomes=55, primary=5.64, secondary=9.8% (25/255) meeting <=12%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"delivery_1963 does not give a usable benchmark because it belongs to an ineligible scope and lacks confirmed outcome and secondary reports.\",\n    \"We should spend the $135 budget entirely on ad_58 in scope_1082.\"\n  ],\n  \"rationale\": \"delivery_1963 is ineligible and lacks outcome data, so it cannot be used as a benchmark. For the current buy, scope_1082 is the only eligible scope within budget. Ad_58 in scope_1082 qualifies with a lower cost per outcome ($4.14) than ad_61 ($5.64) and meets the secondary failure rate limit (10.42% <= 12%), receiving the full $135 allocation.\"\n}",
+ "seconds": 0.01,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4039,
+  "output_tokens": 598,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "summary": "A man holds up an open-ear clip-style earphone towards the camera while smiling in the blurred background. On-screen text introduces 'The Anker'.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "reviewer/presenter",
+   "action": "holding a clip-style earphone forward toward the camera"
+  }
+ ],
+ "objects": [
+  "one clip-on style wireless earphone"
+ ],
+ "setting": "indoor room with an out-of-focus wall and round framed picture or mirror in the background",
+ "text_in_creative": "The Anker",
+ "cta_on_screen": null,
+ "notable_details": "Shallow depth of field with focus primarily on the presenter's hand and earphone, keeping the face in the background blurred; the presenter is wearing a t-shirt partially reading 'BOSS' and has a lapel/clip microphone attached.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1527,
+  "output_tokens": 249,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+ "kind": "image",
+ "duration_s": null
+}

@@ -1,0 +1,30 @@
+{
+ "summary": "An ad creative featuring three mint-flavored beverages with holiday-themed decorations like a red paper Christmas tree, ornaments, and cookies on a light blue background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "three mint beverages in glasses",
+  "one stack of chocolate cookies with one cookie split open",
+  "one red paper Christmas tree",
+  "one shiny red Christmas ornament",
+  "one blue glitter Christmas ornament",
+  "one blue star-shaped ornament",
+  "mint leaves",
+  "a red ribbon"
+ ],
+ "setting": "A studio setting with a light blue surface and holiday decor.",
+ "text_in_creative": "Mint",
+ "cta_on_screen": null,
+ "notable_details": "Top-down/angled product shot featuring a seasonal 'Mint' series with Christmas decorations, bright lighting, and clear branding through the script text.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1526,
+  "output_tokens": 229,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+ "kind": "image",
+ "duration_s": null
+}

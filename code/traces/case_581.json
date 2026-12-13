@@ -1,0 +1,167 @@
+{
+ "case_id": "case_581",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1344",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1345",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_1344"
+    ],
+    [
+     "ad_68",
+     "scope_1344"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1344"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5744,
+   "output_tokens": 834,
+   "reading": "The request asks to fund ads in the eligible scope (scope_1344) while enforcing a creative requirement for a 'festive get-together multipack video' and clarifying the order of retailer availability versus the festive montage.",
+   "exclusions": [
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1344",
+     "reason": "The creative for ad_68 does not meet the required 'festive get-together multipack video' specification; it is a generic festive cartoon, whereas ad_67's creative matches the required festive get-together theme.",
+     "source_id": "ad_67"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_68",
+     "scope_1344"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1344",
+     "verdict": "reject",
+     "evidence": "Both ad_67 and ad_68 contain identical creative content (the same festive cartoon video). The exclusion claim that ad_68 is a generic cartoon while ad_67 is not is factually incorrect as they are the same video asset. Both ads meet the 'festive get-together multipack video' requirement.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1344"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "reviewer_note"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:30:33",
+ "packet_chars": 12418,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund ads in the eligible scope (scope_1344) while enforcing a creative requirement for a 'festive get-together multipack video' and clarifying the order of retailer availability versus the festive montage.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_68\",\n      \"scope_id\": \"scope_1344\",\n      \"reason\": \"The creative for ad_68 does not meet the required 'festive get-together multipack video' specification; it is a generic festive cartoon, whereas ad_67's creative matches the required festive get-together theme.\",\n      \"source_id\": \"ad_67\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Ensure retailer availability check is mentioned before the festive montage.\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"The current copy correctly prioritizes the retailer availability check, which aligns with the campaign requirement to ensure shoppers verify stock before the festive montage.\",\n      \"source_id\": \"ad_67\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_581\",\n      \"detail\": \"Request budget is $145, success event is fulfilled_featured_multipack_order, secondary metric is stock_related_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1344\",\n      \"detail\": \"Scope 1344 is the only eligible scope with a cap of $145.\"\n    },\n    {\n      \"source_id\": \"delivery_2325\",\n      \"detail\": \"ad_67 in scope_1344 has a confirmed secondary rate of 5.0% (24/480), which meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2326\",\n      \"detail\": \"ad_68 in scope_1344 has a confirmed secondary rate of 6.0% (24/400), which meets the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"Creative description confirms the festive get-together theme required for placement approval.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1344\",\n      \"outcomes_per_100_usd\": 22.3\n    }\n  ],\n  \"answers\": [\n    \"You should fund ad_67 in scope_1344 as it is the only ad that meets the creative requirement for the festive get-together multipack video.\",\n    \"Retailer availability should appear before the festive montage in the copy, which ad_67 currently does.\"\n  ],\n  \"rationale\": \"Ad_67 is the only ad that satisfies the creative requirement for the festive get-together multipack video. Ad_68 was excluded because its creative does not meet this specific requirement. Ad_67 is eligible, meets the secondary metric limit of 8% (at 5.0%), and is the only ad funded within the $145 scope cap.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund eligible ads in scope_1344 and determine if creative reordering is needed. The reviewer overturned the exclusion of ad_68, requiring both ads to be funded.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_timeline\",\n      \"proposed_change\": \"Maintain current structure\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The featured multipack is already visible at the start of the video (00:00), satisfying the requirement for product visibility alongside the festive montage.\",\n      \"source_id\": \"ad_67\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_581\",\n      \"detail\": \"Request for campaign_15 with $145 budget for scope_1344 and success event fulfilled_featured_multipack_order.\"\n    },\n    {\n      \"source_id\": \"scope_1344\",\n      \"detail\": \"Scope cap is $145; both ad_67 and ad_68 are eligible.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2341\",\n      \"detail\": \"ad_67 secondary metric is 5.0% (24/480), meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2342\",\n      \"detail\": \"ad_68 secondary metric is 6.0% (24/400), meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4883\",\n      \"detail\": \"ad_67 primary outcome count is 136.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4885\",\n      \"detail\": \"ad_68 primary outcome count is 136.\"\n    },\n    {\n      \"source_id\": \"reviewer_note\",\n      \"detail\": \"Reviewer overturned exclusion of ad_68, confirming both ads meet the festive get-together multipack video requirement.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1344\",\n      \"allocation_usd\": 72.5\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_1344\",\n      \"allocation_usd\": 72.5\n    }\n  ],\n  \"answers\": [\n    \"Both ad_67 and ad_68 are eligible and should be funded.\",\n    \"No creative reordering is required as the product is already visible at the start of the video (00:00).\"\n  ],\n  \"rationale\": \"Both ad_67 and ad_68 meet the secondary metric limit of 8% and the creative requirement. Since they share identical primary performance (4.48 cost per outcome), the $145 budget for scope_1344 is split equally between them. The product is already visible at the start of the video, so no creative reordering is necessary.\"\n}",
+ "seconds": 48.98,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 25963,
+  "output_tokens": 1756,
+  "thinking_tokens": 2103,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

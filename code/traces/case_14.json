@@ -1,0 +1,159 @@
+{
+ "case_id": "case_14",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-01",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_108",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_14",
+     "eligible": 1,
+     "cap": 88.0
+    },
+    {
+     "scope_id": "scope_37",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_57",
+     "eligible": 1,
+     "cap": 69.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_62",
+     "scope_14"
+    ],
+    [
+     "ad_60",
+     "scope_14"
+    ],
+    [
+     "ad_59",
+     "scope_57"
+    ],
+    [
+     "ad_60",
+     "scope_57"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_59",
+     "scope": {
+      "scope_id": "scope_57"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_60",
+     "scope": {
+      "scope_id": "scope_14"
+     },
+     "allocation_usd": 88
+    }
+   ],
+   "unallocated": 3
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 8223,
+   "output_tokens": 468,
+   "reading": "The request asks to find the Pacific promo with the most confirmed two-channel publishes, check its qualification, and fund eligible prompts in Eastern and Pacific. We must respect eligibility, cutoff dates, and budget.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_59",
+     "scope": {
+      "scope_id": "scope_57"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_60",
+     "scope": {
+      "scope_id": "scope_14"
+     },
+     "allocation_usd": 88
+    }
+   ],
+   "unallocated": 3,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:05",
+ "packet_chars": 16074,
+ "llm_raw": "{\n  \"reading\": \"The request asks to find the Pacific promo with the most confirmed two-channel publishes, check its qualification, and fund eligible prompts in Eastern and Pacific. We must respect eligibility, cutoff dates, and budget.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_14\",\n      \"detail\": \"Request for budget $160.0, success event first_confirmed_two_channel_cross_post, secondary metric two_channel_publish_success_rate >= 89%\"\n    },\n    {\n      \"source_id\": \"scope_57\",\n      \"detail\": \"US Pacific eligible scope, scope_cap $69, ad_59 confirmed outcomes 17, secondary 94.44% meets >=89%\"\n    },\n    {\n      \"source_id\": \"scope_14\",\n      \"detail\": \"US Eastern eligible scope, scope_cap $88, ad_60 confirmed outcomes 16, secondary 94.12% meets >=89%\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The Pacific promo with the most confirmed two-channel publishes is ad_59 in scope_57 with 17 confirmed outcomes, and it qualifies with a 94.44% success rate.\",\n    \"Reserved inventory funds ad_59 in scope_57 ($69) and ad_60 in scope_14 ($88), leaving $3 unallocated.\"\n  ],\n  \"rationale\": \"Funded ad_59 in scope_57 ($69) and ad_60 in scope_14 ($88) as they are eligible, meet the secondary threshold (>=89%), and have confirmed outcomes within the budget of $160. Other ads either failed the secondary metric, were pending, or belonged to ineligible scopes.\"\n}",
+ "seconds": 22.1,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8223,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

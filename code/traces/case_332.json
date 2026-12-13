@@ -1,0 +1,156 @@
+{
+ "case_id": "case_332",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-19",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1411",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1412",
+     "eligible": 1,
+     "cap": 85.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_1411"
+    ],
+    [
+     "ad_47",
+     "scope_1412"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_546",
+    "ad-limit_547"
+   ],
+   "ignored": [
+    "ad-limit_545",
+    "ad-limit_548"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1411"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_1412"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4788,
+   "output_tokens": 655,
+   "reading": "The client asks how much of the remaining $120 budget can support unique confirmed AI factory guide downloads, and how to test the second variant later. The budget is fully allocated ($70 for ad_46 and $50 for ad_47), leaving $0 unallocated for next week.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1411"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_1412"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 9631,
+ "llm_raw": "{\n  \"reading\": \"The client asks how much of the remaining $120 budget can support unique confirmed AI factory guide downloads, and how to test the second variant later. The budget is fully allocated ($70 for ad_46 and $50 for ad_47), leaving $0 unallocated for next week.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_332\", \"detail\": \"Request for case_332 with budget $120 and success event unique_confirmed_ai_factory_guide_download.\"},\n    {\"source_id\": \"scope_1411\", \"detail\": \"Scope 1411 is eligible with scope cap $120.\"},\n    {\"source_id\": \"scope_1412\", \"detail\": \"Scope 1412 is eligible with scope cap $85.\"},\n    {\"source_id\": \"ad-limit_546\", \"detail\": \"Active limit for ad_46 is max $70 effective 2026-08-18.\"},\n    {\"source_id\": \"ad-limit_547\", \"detail\": \"Active limit for ad_47 is max $50 effective 2026-08-18.\"},\n    {\"source_id\": \"delivery_2416\", \"detail\": \"ad_46 delivery report with spend $464.12, 96 outcomes.\"},\n    {\"source_id\": \"delivery_2417\", \"detail\": \"ad_47 delivery report with spend $464.12, 72 outcomes.\"},\n    {\"source_id\": \"secondary-report_2427\", \"detail\": \"ad_46 secondary rate 3.03% meets <=8.0 limit.\"},\n    {\"source_id\": \"secondary-report_2428\", \"detail\": \"ad_47 secondary rate 5.26% meets <=8.0 limit.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Zero dollars can go into next week's budget because the current $120 budget is fully allocated to ad_46 ($70) and ad_47 ($50).\",\n    \"To test the second variant later, run an A/B test holding audience, placement, and copy fixed while varying the creative or sizing guide detail, allocating test spend from future unallocated budgets.\"\n  ],\n  \"rationale\": \"The deterministic plan allocates the entire $120 budget across ad_46 ($70 in scope_1411) and ad_47 ($50 in scope_1412), leaving zero unallocated funds. Both ads meet eligibility and secondary limits.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4788,
+  "output_tokens": 655,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "case_id": "case_604",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-21",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_643",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_644",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_645",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_643"
+    ],
+    [
+     "ad_71",
+     "scope_644"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_644"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5706,
+   "output_tokens": 887,
+   "reading": "The client is observing standard funnel drop-off between intent (taps) and verified outcomes, compounded by invalid campaign codes.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_645",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_645"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_644"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_645"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 12167,
+ "llm_raw": "{\n  \"reading\": \"The client is observing standard funnel drop-off between intent (taps) and verified outcomes, compounded by invalid campaign codes.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_645\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_645\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"text_in_creative\",\n      \"proposed_change\": \"Replace Sambhajinagar address with the correct Panchvati, Nashik parlour address.\",\n      \"reference\": \"text_in_creative: PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR\",\n      \"reason\": \"The creative currently displays an address in Sambhajinagar while the copy targets Nashik, which likely contributes to lower conversion and potential invalidation.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_644\",\n      \"detail\": \"ad_71 in Nashik has a cost per outcome of $3.93 (165.21/42) and an invalid rate of 6.67%.\"\n    },\n    {\n      \"source_id\": \"scope_643\",\n      \"detail\": \"ad_72 in Parbhani has a cost per outcome of $5.51 (165.21/30) and an invalid rate of 8.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2725\",\n      \"detail\": \"42 verified outcomes for ad_71.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2726\",\n      \"detail\": \"30 verified outcomes for ad_72.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1365\",\n      \"detail\": \"ad_71 invalid rate 6.67% (15/225).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1364\",\n      \"detail\": \"ad_72 invalid rate 8.0% (16/200).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_644\",\n      \"tap_to_outcome_conversion_rate\": \"18.67%\"\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_643\",\n      \"tap_to_outcome_conversion_rate\": \"15.0%\"\n    }\n  ],\n  \"answers\": [\n    \"The discrepancy between taps and outcomes is due to standard funnel drop-off and invalid campaign codes (6.67% for Nashik, 8.0% for Parbhani).\",\n    \"Allocate the next $150 to ad_71 in scope_644.\"\n  ],\n  \"rationale\": \"ad_71 is the most efficient performer with a cost per outcome of $3.93, compared to $5.51 for ad_72. The discrepancy between taps and outcomes is explained by the invalid campaign code rates and natural conversion drop-off. The creative for ad_71 currently displays the wrong address, which should be corrected to improve performance.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5706,
+  "output_tokens": 887,
+  "thinking_tokens": 1690,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

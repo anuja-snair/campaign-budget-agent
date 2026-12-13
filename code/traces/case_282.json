@@ -1,0 +1,129 @@
+{
+ "case_id": "case_282",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-15",
+   "budget": 150.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_471",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_472",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_746",
+    "ad-limit_748"
+   ],
+   "ignored": [
+    "ad-limit_747"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 150
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12359,
+   "output_tokens": 740,
+   "reading": "The question asks to compare two full-budget reservations (ad_33 and ad_34) in Mumbai (scope_471) under net contribution after incentive ($0.65) and reservation price ($150), and to leave the money unallocated if neither has positive value.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 150,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:55",
+ "packet_chars": 34867,
+ "llm_raw": "{\n  \"reading\": \"The question asks to compare two full-budget reservations (ad_33 and ad_34) in Mumbai (scope_471) under net contribution after incentive ($0.65) and reservation price ($150), and to leave the money unallocated if neither has positive value.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_282\", \"detail\": \"Request budget is $150, objective is net_value, success event is retained_eligible_stack_case_order, secondary metric is eligible_case_return_rate <= 10%, incentive cost is $0.65.\"},\n    {\"source_id\": \"scope_471\", \"detail\": \"Mumbai scope is eligible with $150 scope cap.\"},\n    {\"source_id\": \"ad-limit_746\", \"detail\": \"ad_33 has max $150 limit, contribution $6.00 per qualifying order before incentive.\"},\n    {\"source_id\": \"ad-limit_748\", \"detail\": \"ad_34 has max $150 limit, contribution $9.40 per qualifying order before incentive.\"},\n    {\"source_id\": \"secondary-report_1100\", \"detail\": \"ad_33 secondary return rate is 7.63%, meeting the <=10% limit.\"},\n    {\"source_id\": \"secondary-report_1101\", \"detail\": \"ad_34 secondary return rate is 7.25%, meeting the <=10% limit.\"},\n    {\"source_id\": \"outcome-report_2130\", \"detail\": \"ad_33 historical outcomes = 196 for $904.12 spend.\"},\n    {\"source_id\": \"outcome-report_2132\", \"detail\": \"ad_34 historical outcomes = 154 for $904.12 spend.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_471\", \"projected_qualifying_outcomes\": 3},\n    {\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_471\", \"net_contribution_usd\": -132.35},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_471\", \"projected_qualifying_outcomes\": 2},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_471\", \"net_contribution_usd\": -132.50}\n  ],\n  \"answers\": [\n    \"Neither ad supports positive net contribution after incentives and media, so the budget is left unallocated.\"\n  ],\n  \"rationale\": \"Both ad_33 and ad_34 yield negative net contributions after factoring in the $150 reservation price and per-order incentives. Consequently, following the instructions, the budget remains unallocated at $150.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12359,
+  "output_tokens": 740,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

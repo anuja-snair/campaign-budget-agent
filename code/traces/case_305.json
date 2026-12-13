@@ -1,0 +1,150 @@
+{
+ "case_id": "case_305",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1229",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1230",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_213",
+     "scope_1229"
+    ],
+    [
+     "ad_212",
+     "scope_1229"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_892",
+    "ad-limit_891"
+   ],
+   "ignored": [
+    "ad-limit_889",
+    "ad-limit_890",
+    "ad-limit_887",
+    "ad-limit_888"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_305",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_213",
+     "scope": {
+      "scope_id": "scope_1229"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7494,
+   "output_tokens": 1215,
+   "reading": "The request asks to evaluate the New York wall-anchoring placement, inspect safety artwork and trafficking notes, state what the existing A/B test comparison supports, and propose a follow-up test. Ad 213 is the winner in scope_1229 and can go live today.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_213",
+     "scope": {
+      "scope_id": "scope_1229"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 19508,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the New York wall-anchoring placement, inspect safety artwork and trafficking notes, state what the existing A/B test comparison supports, and propose a follow-up test. Ad 213 is the winner in scope_1229 and can go live today.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_213\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Test an updated headline emphasizing the speed of checking the dresser model.\",\n      \"reference\": \"Check your dresser model before you request IKEA\\u2019s free wall-anchoring kit.\",\n      \"reason\": \"To see if higher engagement can be achieved while maintaining safety compliance.\",\n      \"source_id\": \"ab-test_305\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_305\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"creative asset and copy presentation\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"qualifying cohort\", \"offer\", \"destination\"],\n      \"finding\": \"Arm 01 (ad_213) achieved 49 qualifying outcomes at a primary cost of 14.07 and a secondary rejection rate of 8.82% (42/476), meeting the <=12% limit. Arm 02 (ad_212) achieved 36 qualifying outcomes at a primary cost of 19.15 and a secondary rate of 9.8% (35/357), also meeting the limit. Arm 01 outperformed Arm 02 in cost per outcome.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"control_ad_213\", \"variant_new_copy\"],\n      \"varied\": [\"headline copy for model check\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"visual asset\", \"CTA\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary rejection rate stays <=12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_305\", \"detail\": \"Request parameters including budget $120, success event confirmed_eligible_kit_request, secondary metric kit_eligibility_rejection_rate <= 12%.\"},\n    {\"source_id\": \"scope_1229\", \"detail\": \"Eligible New York City mobile iOS placement with scope cap $120.\"},\n    {\"source_id\": \"ad-limit_892\", \"detail\": \"Active ad limit for ad_212 max $120 with trafficking note.\"},\n    {\"source_id\": \"ad-limit_891\", \"detail\": \"Active ad limit for ad_213 max $120 with trafficking note.\"},\n    {\"source_id\": \"delivery_2166\", \"detail\": \"ad_213 delivery with spend $689.43, 49 outcomes, secondary rate 8.82%.\"},\n    {\"source_id\": \"delivery_2167\", \"detail\": \"ad_212 delivery with spend $689.43, 36 outcomes, secondary rate 9.8%.\"},\n    {\"source_id\": \"ab-test_305\", \"detail\": \"Completed A/B comparison between arm_01 (ad_213) and arm_02 (ad_212).\"},\n    {\"source_id\": \"ad_213\", \"detail\": \"Creative featuring family context and power drill, copy 'Check your dresser model before you request IKEA’s free wall-anchoring kit.'\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_213\", \"scope_id\": \"scope_1229\", \"outcomes_per_100_usd\": 7.11},\n    {\"ad_variant_id\": \"ad_212\", \"scope_id\": \"scope_1229\", \"outcomes_per_100_usd\": 5.22}\n  ],\n  \"answers\": [\n    \"Ad 213 can go live today in scope_1229 up to the $120 budget limit.\",\n    \"The existing comparison ab-test_305 supports ad_213 over ad_212 based on a lower cost per outcome (14.07 vs 19.15) while both meet the secondary rejection rate limit of <=12%.\"\n  ],\n  \"rationale\": \"Ad 213 is funded for $120 in scope_1229 because it meets all eligibility and secondary metric requirements with a superior primary cost of 14.07 compared to ad_212. Ad 212 is rejected from the immediate spend allocation due to lower efficiency. Unallocated budget remains at $0.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7494,
+  "output_tokens": 1215,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

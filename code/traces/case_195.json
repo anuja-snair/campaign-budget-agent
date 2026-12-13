@@ -1,0 +1,155 @@
+{
+ "case_id": "case_195",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-05",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1390",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1391",
+     "eligible": 1,
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_127",
+     "scope_1390"
+    ],
+    [
+     "ad_128",
+     "scope_1391"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_506",
+    "ad-limit_507"
+   ],
+   "ignored": [
+    "ad-limit_505",
+    "ad-limit_508"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1390"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_1391"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8059,
+   "output_tokens": 713,
+   "reading": "The question asks how to allocate $160 across the two approved markets (Northeast and Midwest) for retained orders with a Creme Bar and whether the proposed creative comparison should affect today's spend. The test is awaiting approval and cannot affect today's spend.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_1390"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_1391"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 19426,
+ "llm_raw": "{\n  \"reading\": \"The question asks how to allocate $160 across the two approved markets (Northeast and Midwest) for retained orders with a Creme Bar and whether the proposed creative comparison should affect today's spend. The test is awaiting approval and cannot affect today's spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_128\", \"ad_130\"],\n      \"varied\": [\"first-flavor shot\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"CTA\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if cost per retained order improves and secondary substitution rate stays <=10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_195\", \"detail\": \"Request for $160 budget split across Northeast and Midwest scopes with success event retained_order_with_featured_creme_bar and secondary limit <=10%.\"},\n    {\"source_id\": \"scope_1390\", \"detail\": \"Northeast scope cap $160; ad_127 qualifies with secondary 7.98% <= 10% and ad limit $60.\"},\n    {\"source_id\": \"scope_1391\", \"detail\": \"Midwest scope cap $160; ad_128 qualifies with secondary 7.62% <= 10% and ad limit $90.\"},\n    {\"source_id\": \"ad-limit_506\", \"detail\": \"Active ad limit for ad_127 is max $60.\"},\n    {\"source_id\": \"ad-limit_507\", \"detail\": \"Active ad limit for ad_128 is max $90.\"},\n    {\"source_id\": \"delivery_2387\", \"detail\": \"ad_127 delivery report with outcomes=320 and secondary=7.98%.\"},\n    {\"source_id\": \"delivery_2388\", \"detail\": \"ad_128 delivery report with outcomes=208 and secondary=7.62%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Allocate $60 to ad_127 in the Northeast (scope_1390) and $90 to ad_128 in the Midwest (scope_1391), leaving $10 unallocated.\",\n    \"The proposed creative comparison is awaiting approval and should not affect today's spend.\"\n  ],\n  \"rationale\": \"Funded ad_127 ($60) and ad_128 ($90) because they meet eligibility, primary confirmation, and secondary substitution rate limits. Ad_129 was rejected for failing the secondary substitution rate limit (15.38% > 10%). The proposed creative comparison is awaiting approval and cannot affect today's spend.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8059,
+  "output_tokens": 713,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

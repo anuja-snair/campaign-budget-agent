@@ -1,0 +1,147 @@
+{
+ "case_id": "case_157",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-16",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1141",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1142",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_1141"
+    ],
+    [
+     "ad_98",
+     "scope_1141"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1141"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4851,
+   "output_tokens": 588,
+   "reading": "The request asks which existing ad to fund under the placement review, what to keep visible, and whether moving the first-order cue earlier reduces low-intent installs. Ad 98 is funded in scope_1141.",
+   "exclusions": [
+    {
+     "ad_id": "ad_99",
+     "scope_id": "scope_1142",
+     "reason": "Scope is ineligible (eligible=False).",
+     "source_id": "delivery_2046"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1141"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_99",
+     "scope_1142"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 9701,
+ "llm_raw": "{\n  \"reading\": \"The request asks which existing ad to fund under the placement review, what to keep visible, and whether moving the first-order cue earlier reduces low-intent installs. Ad 98 is funded in scope_1141.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_99\",\n      \"scope_id\": \"scope_1142\",\n      \"reason\": \"Scope is ineligible (eligible=False).\",\n      \"source_id\": \"delivery_2046\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_157\", \"detail\": \"Request for case_157 with $130 budget and success event fulfilled_first_app_order_from_new_install.\"},\n    {\"source_id\": \"scope_1141\", \"detail\": \"Eligible scope in Colorado with scope cap $130.\"},\n    {\"source_id\": \"scope_1142\", \"detail\": \"Ineligible scope in Texas (eligible=False).\"},\n    {\"source_id\": \"delivery_2044\", \"detail\": \"ad_97 in scope_1141: spend $513.18, secondary 7.41%.\"},\n    {\"source_id\": \"delivery_2045\", \"detail\": \"ad_98 in scope_1141: spend $513.18, secondary 7.02%.\"},\n    {\"source_id\": \"delivery_2046\", \"detail\": \"ad_99 in scope_1142: spend $625.02, secondary 7.25% in ineligible scope.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_98 in scope_1141.\",\n    \"Keep ad_98 visible as it meets the secondary limit with a 7.02% uninstall rate.\",\n    \"Data does not provide a direct A/B test isolating the cue timing.\"\n  ],\n  \"rationale\": \"Fund ad_98 in scope_1141 with $130 because it meets the secondary limit (7.02% <= 10%) and is in an eligible scope. Ad_97 is tied on primary but has a slightly higher uninstall rate (7.41%). Ad_99 is in an ineligible scope.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4851,
+  "output_tokens": 588,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

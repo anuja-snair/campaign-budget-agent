@@ -1,0 +1,162 @@
+{
+ "case_id": "case_320",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-14",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1407",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1408",
+     "eligible": 1,
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_117",
+     "scope_1407"
+    ],
+    [
+     "ad_118",
+     "scope_1408"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_538",
+    "ad-limit_539"
+   ],
+   "ignored": [
+    "ad-limit_537",
+    "ad-limit_540"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1407"
+     },
+     "allocation_usd": 55
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1408"
+     },
+     "allocation_usd": 85
+    }
+   ],
+   "unallocated": 10
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13603,
+   "output_tokens": 1027,
+   "reading": "The request asks how to split $150 across the two approved markets (California scope_1407 and Florida scope_1408) for retained Soundgear Clips orders, whether the proposed creative comparison should affect today's spend, and to give the current rollout allocation.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_117",
+     "scope": {
+      "scope_id": "scope_1407"
+     },
+     "allocation_usd": 55
+    },
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_1408"
+     },
+     "allocation_usd": 85
+    }
+   ],
+   "unallocated": 10,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": [
+    "ad_limit_538",
+    "ad_limit_539"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 37056,
+ "llm_raw": "{\n  \"reading\": \"The request asks how to split $150 across the two approved markets (California scope_1407 and Florida scope_1408) for retained Soundgear Clips orders, whether the proposed creative comparison should affect today's spend, and to give the current rollout allocation.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_117 (default first shot)\", \"ad_117 variant (first shot showing ear fit)\"],\n      \"varied\": [\"first shot of video\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"copy\", \"CTA\", \"offer\", \"spend per arm\", \"dates as relevant\"],\n      \"decision_rule\": \"Switch if cost per retained Soundgear Clips order improves and secondary return rate stays within the 10% limit after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_320\",\n      \"detail\": \"Request for $150 budget split across two approved markets for retained Soundgear Clips orders with a secondary return rate limit <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1407\",\n      \"detail\": \"California scope eligible=True, active limit ad_limit_538 for ad_117 is max $55, outcome-report_5056=110, secondary-report_2421=6.45%.\"\n    },\n    {\n      \"source_id\": \"scope_1408\",\n      \"detail\": \"Florida scope eligible=True, scope_cap=$130, active limit ad_limit_539 for ad_118 is max $85, outcome-report_5058=75, secondary-report_2422=6.67%.\"\n    },\n    {\n      \"source_id\": \"ad_limit_538\",\n      \"detail\": \"Ad limit for ad_117 in scope_1407: max $55.\"\n    },\n    {\n      \"source_id\": \"ad_limit_539\",\n      \"detail\": \"Ad limit for ad_118 in scope_1408: max $85.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5056\",\n      \"detail\": \"Ad 117 outcomes in scope_1407: 110 retained orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2421\",\n      \"detail\": \"Ad 117 secondary return rate in scope_1407: 6.45% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5058\",\n      \"detail\": \"Ad 118 outcomes in scope_1408: 75 retained orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2422\",\n      \"detail\": \"Ad 118 secondary return rate in scope_1408: 6.67% (meets <=10%).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The $150 budget is split as $55 for ad_117 in California (scope_1407) and $85 for ad_118 in Florida (scope_1408), leaving $10 unallocated.\",\n    \"The proposed creative comparison is awaiting approval and should not affect today's spend.\",\n    \"The current rollout allocation is $55 for scope_1407 and $85 for scope_1408.\"\n  ],\n  \"rationale\": \"The budget is allocated to eligible scopes with confirmed primary and secondary metrics meeting the return rate limit of 10% or less. Ad_117 receives $55 (capped by ad_limit_538) in California, and ad_118 receives $85 (capped by ad_limit_539) in Florida, totaling $140 with $10 unallocated. The proposed creative test is pending approval and does not alter today's spend.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13603,
+  "output_tokens": 1027,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

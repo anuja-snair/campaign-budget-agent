@@ -1,0 +1,190 @@
+{
+ "case_id": "case_457",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_189",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_190",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_189"
+    ],
+    [
+     "ad_167",
+     "scope_189"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_706",
+    "ad-limit_705"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_457",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_167",
+     "scope": {
+      "scope_id": "scope_189"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6931,
+   "output_tokens": 1007,
+   "reading": "The request asks to fund the Nashik receipt pilot using the existing storefront creative, but the available creative assets (ad_71, ad_167) contain incorrect store addresses (Sambhajinagar) and are subject to strict cropping requirements that the current assets do not meet.",
+   "exclusions": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "reason": "Ad contains incorrect store address (Sambhajinagar) and fails the active ad-limit_705 requirement for a specific crop.",
+     "source_id": "ad-limit_705"
+    },
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "reason": "Ad contains incorrect store address (Sambhajinagar) and fails the active ad-limit_706 requirement for a specific crop.",
+     "source_id": "ad-limit_706"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [
+    [
+     "ad_71",
+     "scope_189"
+    ],
+    [
+     "ad_167",
+     "scope_189"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_189",
+     "verdict": "reject",
+     "evidence": "The ad-limit requirement explicitly states that the top 76% of the image is the cleared render. The current full image contains the incorrect address at the bottom, but cropping to the top 76% removes the address text entirely, satisfying the requirement.",
+     "required_change": "Crop the image to display only the top 76% of its height."
+    },
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_189",
+     "verdict": "reject",
+     "evidence": "The ad-limit requirement explicitly states that the top 76% of the image is the cleared render. The current full image contains the incorrect address at the bottom, but cropping to the top 76% removes the address text entirely, satisfying the requirement.",
+     "required_change": "Crop the image to display only the top 76% of its height."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_167",
+     "scope": {
+      "scope_id": "scope_189"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:26:50",
+ "packet_chars": 15810,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the Nashik receipt pilot using the existing storefront creative, but the available creative assets (ad_71, ad_167) contain incorrect store addresses (Sambhajinagar) and are subject to strict cropping requirements that the current assets do not meet.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_189\",\n      \"reason\": \"Ad contains incorrect store address (Sambhajinagar) and fails the active ad-limit_705 requirement for a specific crop.\",\n      \"source_id\": \"ad-limit_705\"\n    },\n    {\n      \"ad_id\": \"ad_167\",\n      \"scope_id\": \"scope_189\",\n      \"reason\": \"Ad contains incorrect store address (Sambhajinagar) and fails the active ad-limit_706 requirement for a specific crop.\",\n      \"source_id\": \"ad-limit_706\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Storefront Artwork\",\n      \"proposed_change\": \"Update the storefront photo to show the correct Nashik parlour location and crop to the top 76% of the image height as required by the storefront artwork clearance.\",\n      \"reference\": \"ad-limit_706\",\n      \"reason\": \"Current assets show a Sambhajinagar address, which is ineligible for the Nashik campaign.\",\n      \"source_id\": \"ad-limit_706\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_457\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"market\",\n        \"channel\",\n        \"dates\"\n      ],\n      \"finding\": \"Arm 02 (ad_167) achieved a lower cost per outcome ($4.35) compared to Arm 01 (ad_71, $7.34) while maintaining a lower invalid campaign code rate (8.41% vs 9.17%). Both arms met the secondary limit of <=10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_457\",\n      \"detail\": \"Request budget is $150 for Nashik scope_189.\"\n    },\n    {\n      \"source_id\": \"ad-limit_706\",\n      \"detail\": \"Active limit for ad_167 requires top 76% crop and correct address; current asset shows Sambhajinagar address.\"\n    },\n    {\n      \"source_id\": \"ad-limit_705\",\n      \"detail\": \"Active limit for ad_71 requires top 76% crop and correct address; current asset shows Sambhajinagar address.\"\n    },\n    {\n      \"source_id\": \"ab-test_457\",\n      \"detail\": \"Comparison shows ad_167 (arm_02) outperformed ad_71 (arm_01) with 81 outcomes vs 48 outcomes.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No funds can be allocated to the current creative assets because they display an incorrect store address and fail the mandatory cropping requirements.\",\n    \"The Nashik receipt pilot cannot proceed until the storefront artwork is updated to reflect the correct Nashik location and the required 76% crop.\",\n    \"Arm 02 (ad_167) is the preferred creative direction based on the ab-test_457 results, provided the address and cropping issues are resolved.\"\n  ],\n  \"rationale\": \"All existing ads for the Nashik scope are excluded because they display a Sambhajinagar address, violating the storefront artwork clearance. Consequently, no budget can be allocated. The Nashik receipt pilot requires new creative assets that feature the correct Nashik parlour address and adhere to the 76% height crop requirement specified in the active ad limits.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to allocate the $150 budget for the Nashik pilot, reconciling performance data with the mandatory storefront artwork clearance.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Crop the image to display only the top 76% of its height.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"The current full image contains an incorrect store address at the bottom; cropping to the top 76% removes this text, satisfying the storefront artwork clearance requirement.\",\n      \"source_id\": \"ad-limit_706\"\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Crop the image to display only the top 76% of its height.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"The current full image contains an incorrect store address at the bottom; cropping to the top 76% removes this text, satisfying the storefront artwork clearance requirement.\",\n      \"source_id\": \"ad-limit_705\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_457\",\n      \"arms\": [\n        \"ad_71\",\n        \"ad_167\"\n      ],\n      \"varied\": [\n        \"caption\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"CTA\",\n        \"market\",\n        \"channel\",\n        \"delivery dates\"\n      ],\n      \"finding\": \"Arm 2 (ad_167) outperformed Arm 1 (ad_71) with a cost per outcome of $4.35 compared to $7.34. Both arms met the secondary limit of <=10% invalid campaign code rate (8.41% for ad_167 vs 9.17% for ad_71).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_457\",\n      \"detail\": \"Budget of $150 for Nashik pilot, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_706\",\n      \"detail\": \"Active limit for ad_167 requiring top 76% crop to remove incorrect address.\"\n    },\n    {\n      \"source_id\": \"ad-limit_705\",\n      \"detail\": \"Active limit for ad_71 requiring top 76% crop to remove incorrect address.\"\n    },\n    {\n      \"source_id\": \"delivery_617\",\n      \"detail\": \"ad_71 performance: $352.23 spend, 48 outcomes, 9.17% invalid rate.\"\n    },\n    {\n      \"source_id\": \"delivery_618\",\n      \"detail\": \"ad_167 performance (batch 1): $211.32 spend, 24 outcomes, 8.33% invalid rate.\"\n    },\n    {\n      \"source_id\": \"delivery_619\",\n      \"detail\": \"ad_167 performance (batch 2): $140.91 spend, 57 outcomes, 8.51% invalid rate.\"\n    },\n    {\n      \"source_id\": \"ab-test_457\",\n      \"detail\": \"Comparison confirms ad_167 is the superior performer.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_189\",\n      \"cost_per_outcome_usd\": 4.35\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_189\",\n      \"cost_per_outcome_usd\": 7.34\n    }\n  ],\n  \"answers\": [\n    \"ad_167 is the selected ad for the Nashik pilot as it achieved a lower cost per outcome ($4.35) compared to ad_71 ($7.34).\",\n    \"Both ads require cropping to the top 76% of the image height to comply with the storefront artwork clearance requirement.\"\n  ],\n  \"rationale\": \"ad_167 is funded because it is the most efficient performer, delivering outcomes at $4.35 each while maintaining an invalid campaign code rate of 8.41%, well within the 10% limit. Both ads were previously rejected due to incorrect address text in the creative, but the reviewer confirmed they are eligible if cropped to the top 76% of the image height.\"\n}",
+ "seconds": 46.01,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 17411,
+  "output_tokens": 2453,
+  "thinking_tokens": 1654,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "case_id": "case_398",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-07",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_900",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_901",
+     "eligible": 1,
+     "cap": 75.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_900"
+    ],
+    [
+     "ad_136",
+     "scope_901"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_321",
+    "ad-limit_323"
+   ],
+   "ignored": [
+    "ad-limit_320",
+    "ad-limit_322"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_900"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6701,
+   "output_tokens": 536,
+   "reading": "The request asks for additional spend allocation for first submitted reviews, but the budget is already fully allocated to the highest-performing eligible scope.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_900"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:27",
+ "packet_chars": 15523,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend allocation for first submitted reviews, but the budget is already fully allocated to the highest-performing eligible scope.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_398\", \"detail\": \"Request for additional spend with a total budget of $125.\"},\n    {\"source_id\": \"scope_900\", \"detail\": \"Eligible scope with ad_135; active limit $125 (ad-limit_321).\"},\n    {\"source_id\": \"scope_901\", \"detail\": \"Eligible scope with ad_136; active limit $62 (ad-limit_323).\"},\n    {\"source_id\": \"delivery_1696\", \"detail\": \"ad_135 performance: secondary rate 9.72% (meets <=12%).\"},\n    {\"source_id\": \"delivery_1697\", \"detail\": \"ad_136 performance: secondary rate 10.34% (meets <=12%).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_900\", \"outcomes_per_100_usd\": 24.61},\n    {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_901\", \"outcomes_per_100_usd\": 17.9}\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the total budget of $125 is already fully allocated to the most efficient eligible scope (scope_900).\"\n  ],\n  \"rationale\": \"The budget is fully exhausted by the highest-performing ad (ad_135) in scope_900, which yields 24.61 outcomes per $100 compared to 17.9 for ad_136. No further funds can be allocated as the total budget of $125 is reached. All eligible scopes and ads were evaluated against the secondary metric limit of 12%, and both qualified.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6701,
+  "output_tokens": 536,
+  "thinking_tokens": 112,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

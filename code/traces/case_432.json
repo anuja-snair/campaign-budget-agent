@@ -1,0 +1,155 @@
+{
+ "case_id": "case_432",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-09",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_552",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_553",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_23",
+     "scope_552"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_112"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_552"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8153,
+   "output_tokens": 612,
+   "reading": "The current cohort for ad_21 has a pending outcome report rather than a settled count of zero, so no creative test is recommended. We continue funding the only eligible ad with confirmed performance.",
+   "exclusions": [
+    {
+     "ad_id": "ad_21",
+     "scope_id": "scope_552",
+     "reason": "Outcome report is pending; cannot confirm primary metric.",
+     "source_id": "outcome-report_2411"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_552"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_21",
+     "scope_552"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:20",
+ "packet_chars": 21116,
+ "llm_raw": "{\n  \"reading\": \"The current cohort for ad_21 has a pending outcome report rather than a settled count of zero, so no creative test is recommended. We continue funding the only eligible ad with confirmed performance.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_21\",\n      \"scope_id\": \"scope_552\",\n      \"reason\": \"Outcome report is pending; cannot confirm primary metric.\",\n      \"source_id\": \"outcome-report_2411\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_432\",\n      \"detail\": \"Request budget of $135 and secondary metric limit of <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_552\",\n      \"detail\": \"Eligible scope with active ad limit of $67 for ad_23.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2410\",\n      \"detail\": \"Confirmed 50 outcomes for ad_23 in scope_552.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1224\",\n      \"detail\": \"Confirmed secondary rate of 6.06% for ad_23, meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2411\",\n      \"detail\": \"Pending outcome report for ad_21 in scope_552.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_552\",\n      \"pending_outcome_report_id\": \"outcome-report_2411\"\n    }\n  ],\n  \"answers\": [\n    \"We can commit $67 to ad_23 in scope_552, as it is the only eligible ad with confirmed outcomes meeting the secondary metric limit.\",\n    \"No creative test is recommended for ad_21 because its outcome report is pending, not settled at zero.\"\n  ],\n  \"rationale\": \"ad_23 is funded in scope_552 up to its $67 limit because it meets the secondary metric requirement (6.06% <= 8%). ad_21 is excluded from funding due to a pending outcome report. No creative test is proposed as the condition (settled count of zero) is not met.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16410,
+  "output_tokens": 1268,
+  "thinking_tokens": 3213,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

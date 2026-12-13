@@ -1,0 +1,164 @@
+{
+ "case_id": "case_15",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-20",
+   "budget": 171.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_39",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_58",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_73",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_99",
+     "eligible": 1,
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_99"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_99"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 101
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 9612,
+   "output_tokens": 718,
+   "reading": "The request asks to check which area B audience is bookable, explain the exclusions for the archive and area A inventory, and count eligible first app opens following new installs. The trap is to assume area A or ineligible scopes can be funded when they are blocked by eligibility or scope caps.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_39",
+     "reason": "Scope is ineligible (eligible=False)",
+     "source_id": "scope_39"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_58",
+     "reason": "Scope is ineligible (eligible=False)",
+     "source_id": "scope_58"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_73",
+     "reason": "Scope cap is $0",
+     "source_id": "scope_73"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_99"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 101,
+   "changed": false,
+   "excluded": [
+    "scope_58",
+    "scope_39",
+    "scope_73"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:13",
+ "packet_chars": 21767,
+ "llm_raw": "{\n  \"reading\": \"The request asks to check which area B audience is bookable, explain the exclusions for the archive and area A inventory, and count eligible first app opens following new installs. The trap is to assume area A or ineligible scopes can be funded when they are blocked by eligibility or scope caps.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_39\",\n      \"reason\": \"Scope is ineligible (eligible=False)\",\n      \"source_id\": \"scope_39\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_58\",\n      \"reason\": \"Scope is ineligible (eligible=False)\",\n      \"source_id\": \"scope_58\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_73\",\n      \"reason\": \"Scope cap is $0\",\n      \"source_id\": \"scope_73\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_15\",\n      \"detail\": \"Request budget is $171.0, objective is cost_per_outcome, success_event is eligible_attributed_first_app_open, secondary_metric is first_session_eligibility_rejection_rate <= 5%.\"\n    },\n    {\n      \"source_id\": \"scope_73\",\n      \"detail\": \"Scope 73 has eligible=True but scope_cap=$0, excluding it from funding.\"\n    },\n    {\n      \"source_id\": \"scope_99\",\n      \"detail\": \"Scope 99 has eligible=True and scope_cap=$70, with ad_63 qualifying with confirmed primary and secondary 4.0% <= 5%.\"\n    },\n    {\n      \"source_id\": \"scope_39\",\n      \"detail\": \"Scope 39 is excluded because eligible=False.\"\n    },\n    {\n      \"source_id\": \"scope_58\",\n      \"detail\": \"Scope 58 is excluded because eligible=False.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Area B English audience (scope_99) is bookable with a $70 scope cap, while Android Spanish area B (scope_58) is ineligible.\",\n    \"Area A iOS English (scope_73) is excluded due to a $0 scope cap, and Spanish area A (scope_39) is excluded for being ineligible.\",\n    \"One eligible first app open following a new install attributed to the ad is counted as the primary success event.\"\n  ],\n  \"rationale\": \"Only eligible scopes with confirmed meeting secondary metrics can be funded. Scope 99 funds ad_63 up to the $70 scope cap. Scopes 39 and 58 are ineligible, and scope 73 has a $0 scope cap.\"\n}",
+ "seconds": 22.84,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9612,
+  "output_tokens": 718,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "case_id": "case_59",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-24",
+   "budget": 135.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_340",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_341",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_737",
+    "ad-limit_739"
+   ],
+   "ignored": [
+    "ad-limit_738"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 135
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8091,
+   "output_tokens": 893,
+   "reading": "The request asks us to choose between two ad reservations (ad_101 and ad_102) in Los Angeles (scope_340) based on net value per the signed contribution terms, subtracting incentives and reservation prices, within the $135 budget. We must also check the settled historical secondary cancellation rates against the <=8% limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 135,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:55",
+ "packet_chars": 20144,
+ "llm_raw": "{\n  \"reading\": \"The request asks us to choose between two ad reservations (ad_101 and ad_102) in Los Angeles (scope_340) based on net value per the signed contribution terms, subtracting incentives and reservation prices, within the $135 budget. We must also check the settled historical secondary cancellation rates against the <=8% limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_59\", \"detail\": \"Request for net_value objective with $135 budget, incentive cost $0.55, secondary limit <=8%\"},\n    {\"source_id\": \"scope_340\", \"detail\": \"Eligible scope in US Los Angeles with scope cap $135\"},\n    {\"source_id\": \"ad-limit_737\", \"detail\": \"ad_101 contribution is $9.20 per qualifying order for $135 booking\"},\n    {\"source_id\": \"ad-limit_739\", \"detail\": \"ad_102 contribution is $6.30 per qualifying order for $135 booking\"},\n    {\"source_id\": \"delivery_831\", \"detail\": \"ad_102 historical delivery: spend $1024.2, outcomes 220, secondary 5.88%\"},\n    {\"source_id\": \"delivery_832\", \"detail\": \"ad_101 historical delivery: spend $1024.2, outcomes 160, secondary 6.19%\"},\n    {\"source_id\": \"secondary-report_900\", \"detail\": \"ad_102 secondary cancellation rate 5.88% meets <=8%\"},\n    {\"source_id\": \"secondary-report_901\", \"detail\": \"ad_101 secondary cancellation rate 6.19% meets <=8%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_340\", \"projected_outcomes\": 21},\n    {\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_340\", \"projected_outcomes\": 28}\n  ],\n  \"answers\": [\n    \"Ad_101 projects 21 qualifying outcomes, yielding a net value of $78.10 ($182.70 total contribution minus $11.55 incentives minus $135 reservation price).\",\n    \"Ad_102 projects 28 qualifying outcomes, yielding a net value of $47.05 ($176.40 total contribution minus $15.40 incentives minus $135 reservation price).\",\n    \"Ad_101 is the better economic booking inside the cancellation ceiling, providing higher net value ($78.10 vs $47.05).\"\n  ],\n  \"rationale\": \"Both ad_101 and ad_102 meet the secondary cancellation rate limit (6.19% and 5.88% respectively against <=8%). Projecting outcomes by multiplying the $135 reservation price by historical outcomes per dollar ($160/1024.2 for ad_101 and $220/1024.2 for ad_102) gives 21 outcomes for ad_101 and 28 for ad_102. Factoring in contribution ($9.20 and $6.30), incentives ($0.55), and the $135 reservation price, ad_101 delivers $78.10 net value while ad_102 delivers $47.05. Therefore, ad_101 is funded.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8091,
+  "output_tokens": 893,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

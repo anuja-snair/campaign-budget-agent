@@ -1,0 +1,161 @@
+{
+ "case_id": "case_205",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-15",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1392",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1393",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_1392"
+    ],
+    [
+     "ad_64",
+     "scope_1393"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_510",
+    "ad-limit_511"
+   ],
+   "ignored": [
+    "ad-limit_509",
+    "ad-limit_512"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1392"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1393"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6083,
+   "output_tokens": 572,
+   "reading": "The question asks to split $140 across the two approved markets (scope_1392 and scope_1393) for eligible first app opens, and whether a pending creative comparison should affect today's spend.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1392"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1393"
+     },
+     "allocation_usd": 55
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 13522,
+ "llm_raw": "{\n  \"reading\": \"The question asks to split $140 across the two approved markets (scope_1392 and scope_1393) for eligible first app opens, and whether a pending creative comparison should affect today's spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_205\", \"detail\": \"Request for $140 budget split across approved markets for case_205.\"},\n    {\"source_id\": \"scope_1392\", \"detail\": \"Scope 1392 cap is $140, ad_63 funded up to $85 active limit.\"},\n    {\"source_id\": \"scope_1393\", \"detail\": \"Scope 1393 cap is none, ad_64 funded with $55 to meet the $140 total budget.\"},\n    {\"source_id\": \"ad-limit_510\", \"detail\": \"ad_63 active limit of $85 in scope_1392.\"},\n    {\"source_id\": \"ad-limit_511\", \"detail\": \"ad_64 active limit of $80 in scope_1393.\"},\n    {\"source_id\": \"delivery_2390\", \"detail\": \"ad_63 delivery report showing confirmed outcome and secondary rate 2.8% meeting <=5.0%.\"},\n    {\"source_id\": \"delivery_2391\", \"detail\": \"ad_64 delivery report showing confirmed outcome and secondary rate 2.65% meeting <=5.0%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Split the $140 budget by allocating $85 to ad_63 in scope_1392 and $55 to ad_64 in scope_1393.\",\n    \"The proposed creative comparison is awaiting approval and cannot affect today's spend per cutoff rules.\"\n  ],\n  \"rationale\": \"Funded ad_63 in scope_1392 with $85 (hitting its active ad limit) and ad_64 in scope_1393 with the remaining $55 to reach the $140 total budget. Ad_164 was rejected due to failing the secondary metric limit. The pending creative comparison is awaiting approval and cannot impact today's spend.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 12308,
+  "output_tokens": 1322,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

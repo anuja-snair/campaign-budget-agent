@@ -1,0 +1,168 @@
+{
+ "case_id": "case_30",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-21",
+   "budget": 188.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_03",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_116",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_27",
+     "eligible": 1,
+     "cap": 81.0
+    },
+    {
+     "scope_id": "scope_71",
+     "eligible": 1,
+     "cap": 71.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_137",
+     "scope_27"
+    ],
+    [
+     "ad_138",
+     "scope_27"
+    ],
+    [
+     "ad_135",
+     "scope_71"
+    ],
+    [
+     "ad_137",
+     "scope_71"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_71"
+     },
+     "allocation_usd": 71
+    },
+    {
+     "ad_variant_id": "ad_137",
+     "scope": {
+      "scope_id": "scope_27"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 36
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 13292,
+   "output_tokens": 560,
+   "reading": "Cursor wants a booking across the US Northeast (scope_27) and West Coast (scope_71) using clearing ads that meet the secondary limit, and a testable instruction for developers.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_71"
+     },
+     "allocation_usd": 71
+    },
+    {
+     "ad_variant_id": "ad_137",
+     "scope": {
+      "scope_id": "scope_27"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 36,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:09:05",
+ "packet_chars": 29587,
+ "llm_raw": "{\n  \"reading\": \"Cursor wants a booking across the US Northeast (scope_27) and West Coast (scope_71) using clearing ads that meet the secondary limit, and a testable instruction for developers.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_30\", \"detail\": \"Request for case_30, budget $188.0, objective cost_per_outcome, success_event first_submitted_review_of_passing_agent_change, secondary_metric starter_review_test_failure_rate <= 16%\"},\n    {\"source_id\": \"scope_27\", \"detail\": \"Scope cap $81, eligible=True, ad_137 qualifies with secondary 6.67% and primary 3.93\"},\n    {\"source_id\": \"scope_71\", \"detail\": \"Scope cap $71, eligible=True, ad_135 qualifies with secondary 5.88% and primary 3.62\"},\n    {\"source_id\": \"secondary-report_543\", \"detail\": \"ad_137 secondary rate 6.67% (1/15) in scope_27\"},\n    {\"source_id\": \"secondary-report_552\", \"detail\": \"ad_135 secondary rate 5.88% (1/17) in scope_71\"},\n    {\"source_id\": \"outcome-report_972\", \"detail\": \"ad_137 outcomes 14 in scope_27\"},\n    {\"source_id\": \"outcome-report_988\", \"detail\": \"ad_135 outcomes 16 in scope_71\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Run the starter tests before submitting your first agent-change review.\",\n    \"Switch the copy when the verified review passes the exercise tests and the failure rate remains at or below 16%.\"\n  ],\n  \"rationale\": \"Funded ad_137 in scope_27 ($81) and ad_135 in scope_71 ($71) as they are eligible and meet both primary and secondary criteria. Other ads failed the secondary limit or had pending data. Unallocated budget is $36.\"\n}",
+ "seconds": 22.57,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13292,
+  "output_tokens": 560,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_635",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-11",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_654",
+     "eligible": 1,
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_654"
+    ],
+    [
+     "ad_140",
+     "scope_654"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_130"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_654"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6666,
+   "output_tokens": 729,
+   "reading": "The request asks to allocate the remaining $130 budget to the best-performing ad in scope_654, respecting the active ad limit on ad_140.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_140",
+     "scope_id": "scope_654",
+     "max_usd": 65,
+     "reason": "Active ad limit of $65 per delivery line.",
+     "source_id": "scope_654"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_654"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_140|scope_654": 65.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:33:08",
+ "packet_chars": 16315,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate the remaining $130 budget to the best-performing ad in scope_654, respecting the active ad limit on ad_140.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_140\",\n      \"scope_id\": \"scope_654\",\n      \"max_usd\": 65,\n      \"reason\": \"Active ad limit of $65 per delivery line.\",\n      \"source_id\": \"scope_654\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_635\",\n      \"detail\": \"Request for $130 allocation with success_event=first_verified_assigned_workflow_after_install and secondary_metric=workflow_verification_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_654\",\n      \"detail\": \"Scope cap is $130. ad_140 has an active limit of $65.\"\n    },\n    {\n      \"source_id\": \"delivery_1312\",\n      \"detail\": \"ad_139 performance: 21 outcomes, primary cost $5.09, secondary rate 10.53% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"delivery_1313\",\n      \"detail\": \"ad_140 performance: 12 outcomes, primary cost $8.91, secondary rate 9.82% (meets <=12%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope_id\": \"scope_654\",\n      \"outcomes_per_100_usd\": 19.64\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope_id\": \"scope_654\",\n      \"outcomes_per_100_usd\": 11.22\n    }\n  ],\n  \"answers\": [\n    \"We can commit the full $130 today by prioritizing ad_139, which has a lower cost per outcome ($5.09) compared to ad_140 ($8.91).\",\n    \"ad_140 is capped at $65, so we will allocate $65 to ad_140 and the remaining $65 to ad_139.\"\n  ],\n  \"rationale\": \"Both ads qualify as they meet the secondary metric limit of 12%. ad_139 is more efficient with a cost per outcome of $5.09 versus $8.91 for ad_140. We fund ad_140 up to its $65 limit and allocate the remaining $65 to ad_139 to maximize outcomes within the $130 budget.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6666,
+  "output_tokens": 729,
+  "thinking_tokens": 139,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

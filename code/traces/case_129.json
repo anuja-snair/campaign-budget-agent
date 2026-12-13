@@ -1,0 +1,138 @@
+{
+ "case_id": "case_129",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-18",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_383",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_25",
+     "scope_383"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_84"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_383"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5457,
+   "output_tokens": 622,
+   "reading": "The user asks whether we can commit the remaining $140 today for campaign_05. Ad_24 has a pending outcome report and does not qualify, whereas ad_25 qualifies with 11 confirmed outcomes and meets the secondary limit. We fund ad_25 up to its $70 cap, leaving $70 unallocated.",
+   "exclusions": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_383",
+     "reason": "Primary outcome report is pending as of cutoff date 2026-02-18",
+     "source_id": "delivery_896"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_383"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_24",
+     "scope_383"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 13309,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether we can commit the remaining $140 today for campaign_05. Ad_24 has a pending outcome report and does not qualify, whereas ad_25 qualifies with 11 confirmed outcomes and meets the secondary limit. We fund ad_25 up to its $70 cap, leaving $70 unallocated.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_24\",\n      \"scope_id\": \"scope_383\",\n      \"reason\": \"Primary outcome report is pending as of cutoff date 2026-02-18\",\n      \"source_id\": \"delivery_896\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_129\",\n      \"detail\": \"Request for case_129 with budget $140, as_of 2026-02-18, success_event unique_confirmed_intended_guide_download, secondary_metric failed_guide_delivery_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_383\",\n      \"detail\": \"Eligible scope with scope_cap=$140, containing ad_24 (pending) and ad_25 (active limit $70)\"\n    },\n    {\n      \"source_id\": \"delivery_896\",\n      \"detail\": \"ad_24 delivery on 2026-02-07 with spend $108.27, outcome pending (outcome-report_1820 settles 2026-02-22), secondary 5.83%\"\n    },\n    {\n      \"source_id\": \"delivery_897\",\n      \"detail\": \"ad_25 delivery on 2026-02-07 with spend $108.27, 11 confirmed outcomes, secondary 5.83%\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Can we commit the last $140 today? No, only $70 can be committed because ad_24 lacks confirmed outcomes as of the cutoff.\"\n  ],\n  \"rationale\": \"We fund ad_25 in scope_383 up to its $70 active limit because it has confirmed outcomes and meets the secondary rate limit. Ad_24 is excluded due to a pending outcome report. The remaining $70 of the requested $140 budget stays unallocated.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5457,
+  "output_tokens": 622,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "summary": "An ad for Square showing a cashier smiling at customers across a bar counter with payment hardware.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "cashier",
+   "action": "smiling and interacting with customers"
+  },
+  {
+   "count": 2,
+   "apparent role": "customers",
+   "action": "standing at the bar"
+  }
+ ],
+ "objects": [
+  "one tablet stand",
+  "one card reader",
+  "one glass"
+ ],
+ "setting": "Bar or restaurant counter with wooden background and shelving",
+ "text_in_creative": [
+  "Square",
+  "Switch to Square and get paid faster."
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Forward-facing composition with branding and headline text at the top and a photo of a bar setting at the bottom.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1493,
+  "output_tokens": 245,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+ "kind": "image",
+ "duration_s": null
+}

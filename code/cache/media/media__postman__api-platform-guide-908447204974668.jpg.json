@@ -1,0 +1,29 @@
+{
+ "summary": "An ad for Postman promoting an API platform engineering guide to help tame API sprawl. It features bold headline text, a subheading, a prominent orange CTA button, and an illustration of the guide cover on a gradient peach background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one illustrated guide book"
+ ],
+ "setting": "Gradient peach background with white space at the top and left",
+ "text_in_creative": [
+  "POSTMAN",
+  "A faster way to tame API sprawl.",
+  "Platform engineering tips for a growing API footprint.",
+  "Read the guide",
+  "API Platform Engineering: From API Sprawl to Governed by Default"
+ ],
+ "cta_on_screen": "Read the guide",
+ "notable_details": "Clean corporate graphic design with Postman branding colors (orange and white). The guide cover features isometric vector illustrations of a bank, a honeycomb icon, a dollar coin, and a Postman logo button.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1507,
+  "output_tokens": 246,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/postman/api-platform-guide-908447204974668.jpg",
+ "kind": "image",
+ "duration_s": null
+}

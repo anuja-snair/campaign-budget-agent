@@ -1,0 +1,138 @@
+{
+ "case_id": "case_427",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-09",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_244",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_245",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_244"
+    ],
+    [
+     "ad_185",
+     "scope_244"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_427",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_185",
+     "scope": {
+      "scope_id": "scope_244"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7654,
+   "output_tokens": 855,
+   "reading": "The account team is correct: the copy edit in ad_185 significantly improved performance, and we should roll it out to other ads.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_185",
+     "scope": {
+      "scope_id": "scope_244"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:20",
+ "packet_chars": 18182,
+ "llm_raw": "{\n  \"reading\": \"The account team is correct: the copy edit in ad_185 significantly improved performance, and we should roll it out to other ads.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Prepend the following line: 'Run the starter tests before submitting your first agent-change review.'\",\n      \"reference\": \"Original copy: 'Try Cursor on the starter repository...'\",\n      \"reason\": \"This copy edit was the sole variable in ab-test_427 and drove a 54% reduction in cost per outcome (from $5.90 to $2.72) while maintaining a safe failure rate.\",\n      \"source_id\": \"ab-test_427\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_427\",\n      \"arms\": [\n        \"ad_135\",\n        \"ad_185\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery_dates\",\n        \"media_asset\",\n        \"offer\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_185) achieved a cost per outcome of $2.72 (78 outcomes) compared to $5.90 (36 outcomes) for Arm A (ad_135), while both maintained a secondary failure rate below the 12% limit (10.87% vs 10.68%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_427\",\n      \"detail\": \"Confirms the copy edit in ad_185 is the driver for the performance improvement.\"\n    },\n    {\n      \"source_id\": \"delivery_701\",\n      \"detail\": \"Reports ad_135 performance: $212.49 spend, 36 outcomes, $5.90 primary, 10.68% secondary.\"\n    },\n    {\n      \"source_id\": \"delivery_702\",\n      \"detail\": \"Reports ad_185 performance: $212.49 spend, 78 outcomes, $2.72 primary, 10.87% secondary.\"\n    },\n    {\n      \"source_id\": \"scope_244\",\n      \"detail\": \"Confirms eligibility and $125 scope cap for Northeast.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can claim that adding the instruction 'Run the starter tests before submitting your first agent-change review' reduced the cost per outcome by 54% (from $5.90 to $2.72) while keeping the failure rate safe at 10.87%.\",\n    \"We should repeat this copy edit in other ads, such as ad_136, to improve performance across other segments.\"\n  ],\n  \"rationale\": \"Ad_185 is the top performer in the only eligible scope (scope_244) and is funded to the full $125 cap. The A/B test confirms the copy edit is the cause of the improvement, justifying its application to other creatives. No other ads are eligible or perform better, so the budget is fully allocated to ad_185.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7654,
+  "output_tokens": 855,
+  "thinking_tokens": 1311,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_166",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-07",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_223",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_224",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_223"
+    ],
+    [
+     "ad_179",
+     "scope_223"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_166",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_179",
+     "scope": {
+      "scope_id": "scope_223"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11829,
+   "output_tokens": 863,
+   "reading": "The account team attributes the improvement in verified first published working projects to a specific creative edit tested in ab-test_166. We need to analyze what we can claim and where to repeat it based on the visible evidence.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_179",
+     "scope": {
+      "scope_id": "scope_223"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:55",
+ "packet_chars": 31382,
+ "llm_raw": "{\n  \"reading\": \"The account team attributes the improvement in verified first published working projects to a specific creative edit tested in ab-test_166. We need to analyze what we can claim and where to repeat it based on the visible evidence.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_166\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy ('Run the required workflow before publishing your first project.')\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_113) spent $1050.3 with 99 outcomes, a primary value of 10.61, and a secondary rate of 8.8% (99/1125), meeting the <=10.0% limit. Arm B (ad_179) spent $1050.3 with 225 outcomes, a primary value of 4.67, and a secondary rate of 8.54% (63/738), meeting the <=10.0% limit. Both arms meet the limit, and the test isolates the single copy edit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_166\", \"detail\": \"Request for case_166 with budget $145, success event verified_first_published_working_project, secondary metric post_publish_verification_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_223\", \"detail\": \"Eligible scope with scope_cap $145\"},\n    {\"source_id\": \"scope_224\", \"detail\": \"Ineligible scope_224 with ad_114\"},\n    {\"source_id\": \"delivery_669\", \"detail\": \"Ad 113 delivery on 2025-12-03 with outcome-report_1394=99 and secondary-report_764=8.8%\"},\n    {\"source_id\": \"delivery_670\", \"detail\": \"Ad 179 delivery on 2025-12-03 with outcome-report_1396=225 and secondary-report_765=8.54%\"},\n    {\"source_id\": \"ab-test_166\", \"detail\": \"Completed A/B comparison isolating the creative copy edit between arm_01 (ad_113) and arm_02 (ad_179)\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can claim a significant improvement in cost per verified first published working project down to $4.67 using the creative edit in ad_179 compared to $10.61 in control ad_113.\",\n    \"We can repeat this creative edit in eligible scopes targeting new builders, specifically in scope_223 in the Northeast.\"\n  ],\n  \"rationale\": \"Ad_179 in scope_223 is funded up to the $145 scope cap as it qualifies with a confirmed primary value of $4.67 per outcome and a secondary failure rate of 8.54% meeting the <=10% limit. Ad_113 is rejected in favor of the better-performing ad_179 variant, and scope_224 is ineligible.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11829,
+  "output_tokens": 863,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

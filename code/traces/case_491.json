@@ -1,0 +1,154 @@
+{
+ "case_id": "case_491",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-28",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_963",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_964",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_965",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_964"
+    ],
+    [
+     "ad_132",
+     "scope_964"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_964"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5837,
+   "output_tokens": 783,
+   "reading": "The request asks for the most efficient allocation of the $120 budget within the only eligible scope (scope_964), which is limited to Texas desktop users.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_963",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_963"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_965",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_965"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_964"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_965",
+    "scope_963"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 11899,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation of the $120 budget within the only eligible scope (scope_964), which is limited to Texas desktop users.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_963\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_963\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_965\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_965\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_491\",\n      \"detail\": \"Budget is $120; success event is verified_first_sandbox_campaign_published; secondary metric is failure rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_964\",\n      \"detail\": \"Only scope_964 is eligible. Ad_132 has a primary cost of 3.56 per outcome, while ad_131 has 7.13 per outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_1784\",\n      \"detail\": \"Ad_132 in scope_964 has a secondary failure rate of 7.14% (14/196), meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1783\",\n      \"detail\": \"Ad_131 in scope_964 has a secondary failure rate of 7.85% (105/1337), meeting the <= 10% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_964\",\n      \"outcomes_per_100_usd\": 28.05\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_964\",\n      \"outcomes_per_100_usd\": 14.03\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated entirely to ad_132 in scope_964, as it delivers the most efficient cost per outcome ($3.56 vs $7.13).\",\n    \"The breakdown that matters is the ad-level performance within the eligible Texas desktop scope (scope_964), where ad_132 significantly outperforms ad_131 in efficiency.\"\n  ],\n  \"rationale\": \"Ad_132 is the most efficient performer in the only eligible scope (scope_964), with a cost per outcome of $3.56 compared to $7.13 for ad_131. Both ads meet the secondary failure rate limit of 10%. The entire $120 budget is allocated to ad_132 to maximize the number of verified first sandbox campaigns published.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5837,
+  "output_tokens": 783,
+  "thinking_tokens": 125,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

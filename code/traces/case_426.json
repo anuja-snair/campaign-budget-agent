@@ -1,0 +1,172 @@
+{
+ "case_id": "case_426",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-09",
+   "budget": 181.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_297",
+     "eligible": 1,
+     "cap": 76.0
+    },
+    {
+     "scope_id": "scope_298",
+     "eligible": 1,
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_297"
+    ],
+    [
+     "ad_23",
+     "scope_298"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_25"
+   ],
+   "ignored": [
+    "ad-limit_24",
+    "ad-limit_26"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_297"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_298"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 46
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8300,
+   "output_tokens": 783,
+   "reading": "The request asks to confirm if a creative adjustment to the booth cut is feasible and if the resulting data will be available for the December 13 review. The plan funds the eligible, high-performing ads in London and the West Midlands while excluding the underperforming ad in London.",
+   "exclusions": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_297",
+     "reason": "Secondary metric (10.17%) exceeds the 8% limit.",
+     "source_id": "delivery_767"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_297"
+     },
+     "allocation_usd": 58
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_298"
+     },
+     "allocation_usd": 77
+    }
+   ],
+   "unallocated": 46,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_23",
+     "scope_297"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": [
+    "ad_limit_25"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:25:20",
+ "packet_chars": 21668,
+ "llm_raw": "{\n  \"reading\": \"The request asks to confirm if a creative adjustment to the booth cut is feasible and if the resulting data will be available for the December 13 review. The plan funds the eligible, high-performing ads in London and the West Midlands while excluding the underperforming ad in London.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_23\",\n      \"scope_id\": \"scope_297\",\n      \"reason\": \"Secondary metric (10.17%) exceeds the 8% limit.\",\n      \"source_id\": \"delivery_767\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_22\",\n      \"element\": \"creative timeline\",\n      \"proposed_change\": \"Move the 'Look out for posters where you live' sign to 00:02–00:04.\",\n      \"reference\": \"00:06–00:08\",\n      \"reason\": \"Earlier placement of the call-to-action increases visibility within the 15s cut.\",\n      \"source_id\": \"ad_22\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_426\",\n      \"detail\": \"Budget of $181 and success criteria (confirmed_eligible_gift_claim, secondary <= 8%).\"\n    },\n    {\n      \"source_id\": \"ad_limit_25\",\n      \"detail\": \"Active limit for ad_21 in scope_297 is $58; defines timeline as 1 day delivery + 2 days review.\"\n    },\n    {\n      \"source_id\": \"delivery_765\",\n      \"detail\": \"ad_21 in scope_297 secondary rate 5.88% (meets limit).\"\n    },\n    {\n      \"source_id\": \"delivery_766\",\n      \"detail\": \"ad_23 in scope_298 secondary rate 6.25% (meets limit).\"\n    },\n    {\n      \"source_id\": \"delivery_767\",\n      \"detail\": \"ad_23 in scope_297 secondary rate 10.17% (fails limit).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_297\",\n      \"result_ready_date\": \"2026-12-13\"\n    }\n  ],\n  \"answers\": [\n    \"Yes, the creative change to move poster instructions earlier in the booth cut is feasible for ad_22.\",\n    \"Yes, if delivery begins on December 10, the results will be ready by the December 13 review (1 day delivery + 2 days review).\"\n  ],\n  \"rationale\": \"We fund ad_21 in London and ad_23 in the West Midlands as they meet the secondary metric limit of 8%. Ad_23 in London is excluded due to a 10.17% rejection rate. The timeline calculation confirms that starting delivery on December 10 allows for a full review period to conclude by December 13.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8300,
+  "output_tokens": 783,
+  "thinking_tokens": 1623,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

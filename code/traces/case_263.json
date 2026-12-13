@@ -1,0 +1,132 @@
+{
+ "case_id": "case_263",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-07",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_459",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_460",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_61",
+     "scope_459"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_99"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_459"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 3950,
+   "output_tokens": 633,
+   "reading": "The client asks whether to revise the next creative after a first verified two-channel cross-post launch, checking ad_58's eligibility for a follow-up creative test.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_459"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 68,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:46",
+ "packet_chars": 6230,
+ "llm_raw": "{\n  \"reading\": \"The client asks whether to revise the next creative after a first verified two-channel cross-post launch, checking ad_58's eligibility for a follow-up creative test.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy and CTA\",\n      \"proposed_change\": \"Update the copy to include the scheduling checklist and clarify dual-channel preview steps.\",\n      \"reference\": \"ad_58 copy\",\n      \"reason\": \"ad_58 has a pending outcome with a settled count of zero visible at cutoff (outcome-report_2091 settles 2026-04-12, but delivery_1013 outcome outcome-report_2090 is PENDING, while account note specifies testing ad_58 only if the current cohort has a settled count of zero).\",\n      \"source_id\": \"delivery_1013\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_263\",\n      \"detail\": \"Request parameters for budget ($135), success event (first_confirmed_two_channel_cross_post), and secondary metric (two_channel_publication_failure_rate <= 12).\"\n    },\n    {\n      \"source_id\": \"scope_459\",\n      \"detail\": \"Eligible scope with ad_61 allocated $67 under active limit ad-limit_99.\"\n    },\n    {\n      \"source_id\": \"delivery_1013\",\n      \"detail\": \"ad_58 on scope_459 has pending outcome outcome-report_2090, ineligible for funding today.\"\n    },\n    {\n      \"source_id\": \"delivery_1014\",\n      \"detail\": \"ad_61 on scope_459 has confirmed outcomes=44 and secondary rate 10.11%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can commit $67 to ad_61 in scope_459 today, leaving $68 unallocated.\",\n    \"A follow-up creative test for ad_58 should proceed since its current cohort outcome report is pending settlement with zero confirmed outcomes at cutoff.\"\n  ],\n  \"rationale\": \"Fund only eligible scopes with confirmed primary outcomes. ad_61 qualifies under scope_459 up to its $67 active limit. ad_58 is excluded today due to a pending outcome report, but qualifies for a follow-up creative test as requested.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 8004,
+  "output_tokens": 1439,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

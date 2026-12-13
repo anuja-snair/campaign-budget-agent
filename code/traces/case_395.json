@@ -1,0 +1,147 @@
+{
+ "case_id": "case_395",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-21",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_530",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_531",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_86",
+     "scope_530"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_530"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7066,
+   "output_tokens": 566,
+   "reading": "The request asks to allocate $120 to the best-performing creative in the eligible scope, subject to a 10% failure rate cap. Ad_86 is the only creative that meets the secondary metric constraint.",
+   "exclusions": [
+    {
+     "ad_id": "ad_85",
+     "scope_id": "scope_530",
+     "reason": "Secondary metric (11.0%) exceeds the 10% limit.",
+     "source_id": "secondary-report_1190"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_530"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_85",
+     "scope_530"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:26",
+ "packet_chars": 16534,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $120 to the best-performing creative in the eligible scope, subject to a 10% failure rate cap. Ad_86 is the only creative that meets the secondary metric constraint.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_85\",\n      \"scope_id\": \"scope_530\",\n      \"reason\": \"Secondary metric (11.0%) exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_1190\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_395\",\n      \"detail\": \"Request for $120 budget allocation.\"\n    },\n    {\n      \"source_id\": \"scope_530\",\n      \"detail\": \"Eligible scope for Hyderabad.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1190\",\n      \"detail\": \"ad_85 failure rate 11.0% (143/1300), fails limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1191\",\n      \"detail\": \"ad_86 failure rate 8.0% (104/1300), meets limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2336\",\n      \"detail\": \"ad_85 outcomes 221.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2338\",\n      \"detail\": \"ad_86 outcomes 156.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_86 is the only creative eligible for funding in scope_530, as it is the only one meeting the 10% failure rate cap.\"\n  ],\n  \"rationale\": \"Ad_86 is the only ad in scope_530 that meets the secondary metric limit of 10% (it is at 8.0%). Ad_85 is excluded because its failure rate of 11.0% exceeds the limit. Consequently, the entire $120 budget is allocated to ad_86.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7066,
+  "output_tokens": 566,
+  "thinking_tokens": 1051,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

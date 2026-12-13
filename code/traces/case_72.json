@@ -1,0 +1,139 @@
+{
+ "case_id": "case_72",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-21",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1097",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1098",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_85",
+     "scope_1097"
+    ],
+    [
+     "ad_86",
+     "scope_1097"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1097"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7082,
+   "output_tokens": 759,
+   "reading": "The user asks whether Meesho can be used to set an engagement target for the next creative test, which client spend still makes sense for first paid delivered eligible app orders, and to suggest an idea from the peer creative citing inspiration, using delivery_1984 as the reference extract.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1097"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 16645,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether Meesho can be used to set an engagement target for the next creative test, which client spend still makes sense for first paid delivered eligible app orders, and to suggest an idea from the peer creative citing inspiration, using delivery_1984 as the reference extract.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"element\": \"Product shot and styling\",\n      \"proposed_change\": \"Incorporate a flat-lay traditional children's lehenga set or similar high-intent regional apparel category styled cleanly on a solid white background, similar to the peer approach.\",\n      \"reference\": \"media/meesho/first-order-offer-953573607005202.jpg\",\n      \"reason\": \"Peer ad_91 uses a clear flat lay of traditional regional children's wear which effectively targets first-time shoppers looking for specific apparel styles.\",\n      \"source_id\": \"delivery_736\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_72\",\n      \"detail\": \"Request for case_72 with budget $120, success_event first_paid_delivered_eligible_app_order, secondary_metric first_order_delivery_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1097\",\n      \"detail\": \"Eligible scope in Hyderabad with scope_cap $120; ad_85 spend $768.74, 147 outcomes, secondary 6.25%.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Reference extract for Meesho campaign showing spend $1387.82, 7098 clicks, 154 first_paid_delivered_eligible_app_order.\"\n    },\n    {\n      \"source_id\": \"delivery_736\",\n      \"detail\": \"Meesho peer ad_91 in Hyderabad with 13 first paid delivered eligible app orders.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, Meesho's engagement interactions cannot be directly mapped to set a reliable delivery failure rate or first-order engagement target because delivery_1984 tracks 'engagement_interaction' (7,868 interactions) rather than delivery failures.\",\n    \"For first paid delivered eligible app orders, ad_85 in scope_1097 makes sense to fund up to the available budget cap of $120.\",\n    \"Adopt a clean flat-lay product presentation for regional apparel as seen in Meesho peer ad_91 (media/meesho/first-order-offer-953573607005202.jpg).\"\n  ],\n  \"rationale\": \"Fund ad_85 in scope_1097 up to the $120 budget cap as it meets all eligibility and secondary metric requirements. Meesho's engagement metrics from delivery_1984 cannot establish an engagement target for delivery failure rates due to differing funnel tracking. Peer creative inspiration is drawn from ad_91's flat-lay apparel presentation.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7082,
+  "output_tokens": 759,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

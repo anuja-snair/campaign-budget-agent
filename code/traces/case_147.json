@@ -1,0 +1,153 @@
+{
+ "case_id": "case_147",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_391",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_392",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_55",
+     "scope_391"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_391"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5296,
+   "output_tokens": 652,
+   "reading": "The question asks which creative earns the next $130 under a 20% no-show rate cap for attended qualified demos. Ad 55 is the only eligible option meeting the secondary metric limit in scope_391.",
+   "exclusions": [
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_391",
+     "reason": "Secondary metric (qualified demo no-show rate) is 21.0%, exceeding the 20% limit.",
+     "source_id": "secondary-report_978"
+    },
+    {
+     "ad_id": "ad_54",
+     "scope_id": "scope_392",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_392"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_391"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_54",
+     "scope_391"
+    ],
+    [
+     "ad_54",
+     "scope_392"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 11081,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $130 under a 20% no-show rate cap for attended qualified demos. Ad 55 is the only eligible option meeting the secondary metric limit in scope_391.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_54\",\n      \"scope_id\": \"scope_391\",\n      \"reason\": \"Secondary metric (qualified demo no-show rate) is 21.0%, exceeding the 20% limit.\",\n      \"source_id\": \"secondary-report_978\"\n    },\n    {\n      \"ad_id\": \"ad_54\",\n      \"scope_id\": \"scope_392\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_392\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_147\",\n      \"detail\": \"Request for $130 budget optimizing for attended qualified demos with a <=20% qualified demo no-show rate.\"\n    },\n    {\n      \"source_id\": \"scope_391\",\n      \"detail\": \"Scope 391 is eligible with a $130 scope cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_978\",\n      \"detail\": \"ad_54 in scope_391 has a 21.0% no-show rate (42/200), failing the <=20% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_979\",\n      \"detail\": \"ad_55 in scope_391 has an 18.0% no-show rate (18/100), meeting the <=20% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1850\",\n      \"detail\": \"ad_55 achieved 56 outcomes in scope_391.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 55 earns the next $130 in scope 391 because it meets the qualified demo no-show rate limit of 18.0% <= 20%.\"\n  ],\n  \"rationale\": \"Ad 55 in scope_391 gets funded because its secondary no-show rate of 18.0% satisfies the 20% limit, whereas ad_54 fails with 21.0%. The entire $130 budget is allocated to ad_55.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5296,
+  "output_tokens": 652,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_217",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1171",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1172",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1173",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_1172"
+    ],
+    [
+     "ad_132",
+     "scope_1172"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1172"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5008,
+   "output_tokens": 640,
+   "reading": "The user asks whether a past campaign report gives a usable benchmark and where to spend for verified first sandbox campaigns. The trap is assuming past ineligible or out-of-scope reports can be funded today.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1172"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 10177,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether a past campaign report gives a usable benchmark and where to spend for verified first sandbox campaigns. The trap is assuming past ineligible or out-of-scope reports can be funded today.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_217\", \"detail\": \"Request budget of $120, success event verified_first_sandbox_campaign_published, secondary metric first_sandbox_publish_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_1172\", \"detail\": \"Eligible scope in Texas with cap $120, containing ad_131 ($516.88 spend, 72 outcomes, primary cost $7.18, secondary 8.33%) and ad_132 ($516.88 spend, 56 outcomes, primary cost $9.23, secondary 7.69%)\"},\n    {\"source_id\": \"scope_1171\", \"detail\": \"Ineligible scope in Texas (eligible=False)\"},\n    {\"source_id\": \"scope_1173\", \"detail\": \"Ineligible scope in New York (eligible=False)\"},\n    {\"source_id\": \"delivery_2086\", \"detail\": \"Delivery for ad_131 on 2026-08-18 in scope_1172\"},\n    {\"source_id\": \"delivery_2087\", \"detail\": \"Delivery for ad_132 on 2026-08-18 in scope_1172\"},\n    {\"source_id\": \"delivery_2089\", \"detail\": \"Reference extract delivery_2089 ad_131 on 2026-07-28 in scope_1171 with no outcomes report visible\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Past reports from ineligible scopes or without outcome data (like delivery_2089) cannot serve as direct spending benchmarks for today's buy.\",\n    \"Spend the $120 budget entirely on ad_131 in scope_1172 (Texas) where it yields the lowest cost per verified first campaign ($7.18).\"\n  ],\n  \"rationale\": \"Fund ad_131 in scope_1172 with the full $120 budget because it has the lowest cost per outcome ($7.18) among eligible scopes and meets the secondary failure rate limit (8.33% <= 10%). Other scopes are ineligible. The past reference delivery has no outcomes reported and cannot be funded.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5008,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

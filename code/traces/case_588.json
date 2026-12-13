@@ -1,0 +1,180 @@
+{
+ "case_id": "case_588",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-25",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1353",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1354",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_219",
+     "scope_1353"
+    ],
+    [
+     "ad_218",
+     "scope_1353"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_934",
+    "ad-limit_933"
+   ],
+   "ignored": [
+    "ad-limit_931",
+    "ad-limit_932",
+    "ad-limit_929",
+    "ad-limit_930"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_588",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_219",
+     "scope": {
+      "scope_id": "scope_1353"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7021,
+   "output_tokens": 1298,
+   "reading": "The current handoff restricts the placement to the black SKU (`ad_218`), rendering the better-performing white SKU (`ad_219`) ineligible for this booking despite its success in the pilot.",
+   "exclusions": [
+    {
+     "ad_id": "ad_219",
+     "scope_id": "scope_1353",
+     "reason": "The active ad limit ad-limit_933 explicitly states the white SKU cannot be used in this booking, which is reserved for the black SKU.",
+     "source_id": "ad-limit_933"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_219",
+     "scope_id": "scope_1353",
+     "verdict": "uphold",
+     "evidence": "The placement requirement for scope_1353 explicitly states that the black SKU is reserved and the white SKU cannot be used. Ad_219 displays the white Nike Air Monarch IV, which violates this restriction.",
+     "required_change": "Replace the white SKU creative with the black SKU creative."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_218",
+     "scope": {
+      "scope_id": "scope_1353"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_219",
+     "scope_1353"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:22",
+ "packet_chars": 16871,
+ "llm_raw": "{\n  \"reading\": \"The current handoff restricts the placement to the black SKU (`ad_218`), rendering the better-performing white SKU (`ad_219`) ineligible for this booking despite its success in the pilot.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_219\",\n      \"scope_id\": \"scope_1353\",\n      \"reason\": \"The active ad limit ad-limit_933 explicitly states the white SKU cannot be used in this booking, which is reserved for the black SKU.\",\n      \"source_id\": \"ad-limit_933\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"reference\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"reason\": \"The current copy is generic; this variant aligns with the 'work' theme of the black SKU to potentially improve conversion.\",\n      \"source_id\": \"ad_93\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_588\",\n      \"arms\": [\n        \"ad_218\",\n        \"ad_219\"\n      ],\n      \"varied\": [\n        \"SKU presentation (Black vs White)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Both arms met the secondary return rate limit (<=10%). Arm 02 (ad_219) achieved a lower cost per outcome ($5.57) compared to Arm 01 (ad_218, $7.51), but Arm 02 is now ineligible due to the updated placement restriction.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Copy)\",\n        \"Test (Benefit-driven Copy)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"creative (black SKU)\",\n        \"CTA\",\n        \"offer\"\n      ],\n      \"decision_rule\": \"Switch to the new copy if the primary cost per outcome improves while the secondary return rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_588\",\n      \"detail\": \"Request for budget plan and A/B test proposal.\"\n    },\n    {\n      \"source_id\": \"ad-limit_934\",\n      \"detail\": \"Active limit for ad_218 confirming eligibility for the black SKU placement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_933\",\n      \"detail\": \"Active limit for ad_219 excluding the white SKU from this booking.\"\n    },\n    {\n      \"source_id\": \"ab-test_588\",\n      \"detail\": \"Completed test showing ad_219 (5.57 cost/outcome) outperformed ad_218 (7.51 cost/outcome).\"\n    },\n    {\n      \"source_id\": \"delivery_2337\",\n      \"detail\": \"Performance data for ad_218: $518.14 spend, 69 outcomes, 7.14% return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2336\",\n      \"detail\": \"Performance data for ad_219: $518.14 spend, 93 outcomes, 7.02% return rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope_id\": \"scope_1353\",\n      \"cost_per_retained_order_usd\": 7.51\n    },\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope_id\": \"scope_1353\",\n      \"cost_per_retained_order_usd\": 5.57\n    }\n  ],\n  \"answers\": [\n    \"The current handoff restricts the placement to the black SKU (`ad_218`), so `ad_219` is excluded.\",\n    \"The completed test `ab-test_588` showed `ad_219` had a lower cost per outcome ($5.57 vs $7.51), but it is ineligible for this booking.\",\n    \"The proposed edit is to update the copy of `ad_218` to 'Get the gear not afraid to put in the work. Nike Air Monarch IV' to test if more benefit-driven messaging improves performance.\"\n  ],\n  \"rationale\": \"The active ad limit for this booking restricts the placement to the black SKU (`ad_218`), making `ad_219` ineligible despite its superior performance in the pilot. I have allocated the full $125 budget to `ad_218`. A follow-up A/B test is proposed to optimize the copy for the black SKU while maintaining the approved presentation.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to match the current handoff to the actual shoe before choosing a budget plan, but the retailer inventory reservation for California (scope_1353) explicitly mandates the black SKU (ad_218) and prohibits the white SKU (ad_219).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_219\",\n      \"scope_id\": \"scope_1353\",\n      \"reason\": \"The signed trafficking handoff (ad-limit_934) reserves this placement exclusively for the black SKU; the white SKU (ad_219) is prohibited.\",\n      \"source_id\": \"ad-limit_934\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"element\": \"Visual Presentation\",\n      \"proposed_change\": \"Maintain the current black SKU presentation as required by the signed handoff.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"The current creative aligns with the retailer's inventory reservation for the black shoe.\",\n      \"source_id\": \"ad-limit_934\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_588\",\n      \"arms\": [\n        \"ad_218\",\n        \"ad_219\"\n      ],\n      \"varied\": [\n        \"SKU presentation (black vs white)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"Both arms met the secondary return rate limit (ad_218: 7.14%, ad_219: 7.02%). However, ad_219 is excluded from this placement due to the signed trafficking handoff, which mandates the black SKU (ad_218).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_218 (current)\",\n        \"ad_96 (new variant)\"\n      ],\n      \"varied\": [\n        \"Copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"creative visual (black shoe)\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch to ad_96 if it achieves a lower cost per retained order while maintaining a return rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_588\",\n      \"detail\": \"Request for budget plan with $125 cap and 10% return rate limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_934\",\n      \"detail\": \"Active limit for ad_218 in scope_1353: $125, mandates black SKU.\"\n    },\n    {\n      \"source_id\": \"ad-limit_933\",\n      \"detail\": \"Active limit for ad_219 in scope_1353: $125, prohibits white SKU.\"\n    },\n    {\n      \"source_id\": \"ab-test_588\",\n      \"detail\": \"Completed test showing ad_218 return rate 7.14% and ad_219 return rate 7.02%.\"\n    },\n    {\n      \"source_id\": \"delivery_2337\",\n      \"detail\": \"ad_218 performance: 69 outcomes, 7.14% return rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope_id\": \"scope_1353\",\n      \"return_rate_pct\": 7.14\n    }\n  ],\n  \"answers\": [\n    \"The retailer inventory reservation mandates the black SKU (ad_218) for this placement, prohibiting the white SKU (ad_219).\",\n    \"The completed A/B test (ab-test_588) confirmed both variants met the return rate limit, but only ad_218 is eligible for this placement.\",\n    \"The proposed edit is to test ad_96 against ad_218 to optimize copy while keeping the black shoe visual.\",\n    \"The plan allocates the full $125 budget to ad_218.\"\n  ],\n  \"rationale\": \"The signed trafficking handoff (ad-limit_934) restricts this placement to the black SKU, making ad_218 the only eligible choice. Although ad_219 performed well in the A/B test, it is excluded by the retailer's inventory reservation. The budget is fully allocated to ad_218 to maximize outcomes within the $125 scope cap.\"\n}",
+ "seconds": 44.4,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 17385,
+  "output_tokens": 2601,
+  "thinking_tokens": 2140,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

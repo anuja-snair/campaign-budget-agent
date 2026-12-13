@@ -1,0 +1,135 @@
+{
+ "case_id": "case_180",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-20",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_411",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_412",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_411"
+    ],
+    [
+     "ad_51",
+     "scope_411"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_411"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8257,
+   "output_tokens": 619,
+   "reading": "The question asks which creative earns the next $125 under net contribution optimization with an 8% late gift delivery rate cap. Ad 50 in scope_411 is the only eligible and funded option in the default plan.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_411"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 22207,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $125 under net contribution optimization with an 8% late gift delivery rate cap. Ad 50 in scope_411 is the only eligible and funded option in the default plan.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_180\", \"detail\": \"Request for case_180 optimizing for net value with budget USD 125 and secondary limit late_gift_delivery_rate <= 8%\"},\n    {\"source_id\": \"scope_411\", \"detail\": \"Scope 411 is eligible with scope_cap=$125\"},\n    {\"source_id\": \"scope_412\", \"detail\": \"Scope 412 is ineligible (eligible=False)\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Ad 50 at scope_411 qualifies with confirmed primary primary=4385.92 and confirmed secondary secondary=8.0%\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"Ad 51 at scope_411 has secondary=6.0% but lower primary return (2955.92) than ad_50\"},\n    {\"source_id\": \"outcome-report_1919\", \"detail\": \"Outcome report 209 units reported 2026-11-29 for ad_50\"},\n    {\"source_id\": \"secondary-report_1009\", \"detail\": \"Secondary report 52/650 = 8.0% reported 2026-11-28 for ad_50\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_411\", \"outcomes_per_100_usd\": 19.94},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_411\", \"outcomes_per_100_usd\": 14.69}\n  ],\n  \"answers\": [\n    \"Ad 50 earns the next $125 in scope_411.\"\n  ],\n  \"rationale\": \"Ad 50 in scope_411 gets funded because it is eligible, meets the 8% secondary limit exactly, and yields a higher net contribution per dollar than ad 51. Scope 412 is excluded due to ineligibility.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8257,
+  "output_tokens": 619,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

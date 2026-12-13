@@ -1,0 +1,32 @@
+{
+ "summary": "A woman with long reddish-brown braided hair opens a server rack unit with the NVIDIA logo visible on the hardware.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "technician or worker",
+   "action": "opening a server rack unit"
+  }
+ ],
+ "objects": [
+  "server racks",
+  "server hardware unit with NVIDIA logo"
+ ],
+ "setting": "data center or server room",
+ "text_in_creative": [
+  "NVIDIA"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Side-on framing, featuring a woman in a black top interacting with enterprise server hardware.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1491,
+  "output_tokens": 196,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+ "kind": "image",
+ "duration_s": null
+}

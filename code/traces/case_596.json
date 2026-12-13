@@ -1,0 +1,152 @@
+{
+ "case_id": "case_596",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-27",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_162",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_163",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_164",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_162"
+    ],
+    [
+     "ad_156",
+     "scope_162"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_596",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_162"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12482,
+   "output_tokens": 910,
+   "reading": "The request asks to identify the optimal ad for California bookings, but the challenger's apparent success is driven by ineligible prospecting outside the target cohort.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_162"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:39",
+ "packet_chars": 35869,
+ "llm_raw": "{\n  \"reading\": \"The request asks to identify the optimal ad for California bookings, but the challenger's apparent success is driven by ineligible prospecting outside the target cohort.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_596\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"market\",\n        \"channel\",\n        \"dates\"\n      ],\n      \"finding\": \"Arm 01 (ad_41) is more efficient in the eligible California scope (scope_162) with a cost per outcome of $7.28, compared to $8.74 for Arm 02 (ad_156). Arm 02's lower pooled cost of $3.47 is skewed by ineligible traffic in scope_164, which cannot be carried forward.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_596\",\n      \"detail\": \"Comparison of ad_41 and ad_156 performance.\"\n    },\n    {\n      \"source_id\": \"delivery_577\",\n      \"detail\": \"ad_41 performance in scope_162: $582.48 spend, 80 outcomes, $7.28 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_578\",\n      \"detail\": \"ad_156 performance in scope_162: $349.44 spend, 40 outcomes, $8.74 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_579\",\n      \"detail\": \"ad_156 performance in scope_164 (ineligible): $233.04 spend, 128 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_668\",\n      \"detail\": \"ad_41 secondary metric (return rate) 8.7% in scope_162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_669\",\n      \"detail\": \"ad_156 secondary metric (return rate) 8.0% in scope_162.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope_id\": \"scope_162\",\n      \"cost_per_outcome_usd\": 7.28\n    },\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"scope_id\": \"scope_162\",\n      \"cost_per_outcome_usd\": 8.74\n    }\n  ],\n  \"answers\": [\n    \"Ad_41 earns the next California booking due to its superior cost efficiency of $7.28 per outcome in the eligible scope.\",\n    \"No gain from the challenger (ad_156) can be carried forward to California, as its pooled performance advantage is derived entirely from ineligible prospecting in scope_164.\"\n  ],\n  \"rationale\": \"Ad_41 is the most efficient performer in the eligible California scope (scope_162) with a cost per outcome of $7.28, compared to $8.74 for ad_156. Although ad_156 shows strong pooled performance, that gain is driven by ineligible prospecting in scope_164. Therefore, ad_41 remains the optimal choice for the California booking.\"\n}",
+ "seconds": 0.07,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 25068,
+  "output_tokens": 1795,
+  "thinking_tokens": 3588,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

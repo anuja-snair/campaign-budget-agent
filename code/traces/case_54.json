@@ -1,0 +1,154 @@
+{
+ "case_id": "case_54",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-26",
+   "budget": 160.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_336",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_337",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_336"
+    ],
+    [
+     "ad_42",
+     "scope_336"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_713",
+    "ad-limit_715"
+   ],
+   "ignored": [
+    "ad-limit_714"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_336"
+     },
+     "allocation_usd": 71
+    },
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_336"
+     },
+     "allocation_usd": 89
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11583,
+   "output_tokens": 573,
+   "reading": "The request asks to select one California Fold8 switcher booking after checking returns and applying budget rules. We evaluate ad_41 and ad_42 in scope_336 under the $160 budget limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_336"
+     },
+     "allocation_usd": 71
+    },
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_336"
+     },
+     "allocation_usd": 89
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:55",
+ "packet_chars": 33566,
+ "llm_raw": "{\n  \"reading\": \"The request asks to select one California Fold8 switcher booking after checking returns and applying budget rules. We evaluate ad_41 and ad_42 in scope_336 under the $160 budget limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_54\", \"detail\": \"Request for case_54 with budget USD 160, objective max_confirmed_outcomes, success event retained_eligible_fold8_switcher_order, secondary metric eligible_fold8_return_rate <= 10%\"},\n    {\"source_id\": \"scope_336\", \"detail\": \"Eligible scope in US | California with scope_cap=$160\"},\n    {\"source_id\": \"ad-limit_713\", \"detail\": \"Active ad limit for ad_41: max $150\"},\n    {\"source_id\": \"ad-limit_715\", \"detail\": \"Active ad limit for ad_42: max $71\"},\n    {\"source_id\": \"outcome-report_1654\", \"detail\": \"ad_41 outcome report: 108 outcomes\"},\n    {\"source_id\": \"secondary-report_894\", \"detail\": \"ad_41 secondary report: 7.63% (90/1180), meeting <=10%\"},\n    {\"source_id\": \"outcome-report_1653\", \"detail\": \"ad_42 outcome report: 156 outcomes\"},\n    {\"source_id\": \"secondary-report_895\", \"detail\": \"ad_42 secondary report: 7.41% (72/972), meeting <=10%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Samsung can fund ad_42 at $71 and ad_41 at $89 to total the $160 budget.\"\n  ],\n  \"rationale\": \"Both ad_41 and ad_42 are eligible in scope_336 and meet the secondary return rate limit of <=10%. Ad_42 is booked up to its active limit of $71, and the remaining $89 of the $160 budget is allocated to ad_41, respecting its $150 limit and the shared scope cap.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11583,
+  "output_tokens": 573,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

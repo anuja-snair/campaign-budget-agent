@@ -1,0 +1,141 @@
+{
+ "case_id": "case_389",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_527",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_528",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_527"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_527"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5355,
+   "output_tokens": 654,
+   "reading": "The request asks to allocate the remaining $130 budget to the best-performing ad in the Northeast scope, specifically filtering by a 75% target company share requirement.",
+   "exclusions": [
+    {
+     "ad_id": "ad_55",
+     "scope_id": "scope_527",
+     "reason": "Secondary metric (72.0%) fails the required 75% threshold.",
+     "source_id": "secondary-report_2510"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_527"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_55",
+     "scope_527"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:58",
+ "packet_chars": 11523,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate the remaining $130 budget to the best-performing ad in the Northeast scope, specifically filtering by a 75% target company share requirement.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_55\",\n      \"scope_id\": \"scope_527\",\n      \"reason\": \"Secondary metric (72.0%) fails the required 75% threshold.\",\n      \"source_id\": \"secondary-report_2510\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_389\",\n      \"detail\": \"Budget is $130; success event is attended_qualified_token_spend_demo; secondary metric is target_company_share_of_booked_demos >= 75%.\"\n    },\n    {\n      \"source_id\": \"scope_527\",\n      \"detail\": \"Scope cap is $130. ad_54 secondary is 75.0% (meets limit). ad_55 secondary is 72.0% (fails limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2509\",\n      \"detail\": \"ad_54 secondary metric confirmed at 75.0% (60/80).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2510\",\n      \"detail\": \"ad_55 secondary metric confirmed at 72.0% (72/100).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope_id\": \"scope_527\",\n      \"cost_per_attended_qualified_demo_usd\": 4.17\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_527\",\n      \"cost_per_attended_qualified_demo_usd\": 3.29\n    }\n  ],\n  \"answers\": [\n    \"ad_54 is the only eligible ad for the Northeast scope because it is the only one meeting the 75% target company share requirement.\",\n    \"The entire $130 budget should be allocated to ad_54.\"\n  ],\n  \"rationale\": \"ad_54 is the only ad in scope_527 that meets the 75% secondary metric requirement, as ad_55 failed with 72%. Consequently, ad_54 receives the full $130 allocation. No other scopes are eligible for this buy.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5355,
+  "output_tokens": 654,
+  "thinking_tokens": 136,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

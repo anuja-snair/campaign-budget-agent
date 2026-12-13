@@ -1,0 +1,137 @@
+{
+ "case_id": "case_377",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-06",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1266",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1267",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_13",
+     "scope_1266"
+    ],
+    [
+     "ad_12",
+     "scope_1266"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1266"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11010,
+   "output_tokens": 900,
+   "reading": "The request asks whether Dunkin' can set an engagement target for the next creative test, which client spend makes sense for first fulfilled orders, and to suggest an idea from peer creative citing details. The trap is confusing peer engagement counts with our primary objective or secondary metric.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_1266"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 28794,
+ "llm_raw": "{\n  \"reading\": \"The request asks whether Dunkin' can set an engagement target for the next creative test, which client spend makes sense for first fulfilled orders, and to suggest an idea from peer creative citing details. The trap is confusing peer engagement counts with our primary objective or secondary metric.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"offer_and_visual\",\n      \"proposed_change\": \"Introduce a bundled breakfast deal or combo pairing featuring a popular item with clear pricing, inspired by Dunkin's ad_17.\",\n      \"reference\": \"trying Dunkin's $6 Meal Deal\",\n      \"reason\": \"Dunkin' ad_17 effectively drives user engagement and orders by highlighting a clear, bundled value proposition ($6 Meal Deal) directly in the copy and on-screen text.\",\n      \"source_id\": \"ad_17\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_377\", \"detail\": \"Request parameters for campaign_03 including budget $130, objective cost_per_outcome, success_event first_fulfilled_attributed_app_order, and secondary metric seven_day_uninstall_rate <= 10%\"},\n    {\"source_id\": \"scope_1266\", \"detail\": \"Eligible scope in Seattle with scope cap $130, funding ad_13\"},\n    {\"source_id\": \"scope_1267\", \"detail\": \"Ineligible scope in Boston with eligible=False\"},\n    {\"source_id\": \"delivery_2215\", \"detail\": \"Ad 13 delivery showing spend $1414.72, outcomes 320, and secondary report 39/598 = 6.52%\"},\n    {\"source_id\": \"delivery_2216\", \"detail\": \"Ad 12 delivery showing spend $1414.72, outcomes 256, and secondary report 60/780 = 7.69%\"},\n    {\"source_id\": \"delivery_2218\", \"detail\": \"Peer delivery reference extract showing spend $555.20, 80 outcomes, and 1296 engagement interactions\"},\n    {\"source_id\": \"ad_17\", \"detail\": \"Peer ad creative demonstrating a $6 meal deal bundle offer\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_1266\", \"outcomes_per_100_usd\": 22.62},\n    {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_1266\", \"outcomes_per_100_usd\": 18.1}\n  ],\n  \"answers\": [\n    \"Dunkin' delivery_2218 achieved 1,296 engagement interactions in Seattle, which can serve as a benchmark engagement target for future creative tests.\",\n    \"The client spend that makes sense is the full $130 budget allocated to ad_13 in scope_1266.\",\n    \"A bundled meal deal showcasing specific product pairings and pricing, inspired by Dunkin' ad_17, should be used for the next creative test.\"\n  ],\n  \"rationale\": \"Ad_13 in scope_1266 is fully eligible, meets the secondary uninstall rate limit (6.52% <= 10%), and yields the highest outcomes per $100 (22.62), making it the optimal choice to receive the full $130 budget. Scope_1267 is ineligible and excluded. Dunkin' ad_17 and delivery_2218 provide a valid engagement benchmark and bundle creative inspiration.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11010,
+  "output_tokens": 900,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

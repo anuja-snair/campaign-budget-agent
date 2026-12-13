@@ -1,0 +1,139 @@
+{
+ "case_id": "case_25",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-15",
+   "budget": 171.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_15",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_53",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_85",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_94",
+     "eligible": 1,
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_94"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_94"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 106
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 16911,
+   "output_tokens": 543,
+   "reading": "The user notes that Lovable's West Coast reviewer mistakenly treats a secondary rate exactly at the quality floor (94%) as a rejection. We apply the correct operator (>= 94%), fund supported spend in scope_94, and calculate the rate if one verified project failed review.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_94"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 106,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:08:28",
+ "packet_chars": 41429,
+ "llm_raw": "{\n  \"reading\": \"The user notes that Lovable's West Coast reviewer mistakenly treats a secondary rate exactly at the quality floor (94%) as a rejection. We apply the correct operator (>= 94%), fund supported spend in scope_94, and calculate the rate if one verified project failed review.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_25\", \"detail\": \"Request for case_25 with budget $171.0, success event verified_first_published_working_project, secondary metric published_workflow_verification_rate >= 94%\"},\n    {\"source_id\": \"scope_94\", \"detail\": \"US West Coast eligible scope, scope cap $65, ad_113 meets secondary rate of 94.0% (47/50) and qualifies for funding of $65\"},\n    {\"source_id\": \"secondary-report_462\", \"detail\": \"ad_113 secondary report showing 47/50 = 94.0% over 3d, meeting the >= 94% limit\"},\n    {\"source_id\": \"outcome-report_828\", \"detail\": \"ad_113 outcomes in scope_94: 15 outcomes\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_94\", \"rate_if_one_success_fails_pct\": 92.0}\n  ],\n  \"answers\": [\n    \"The supported spend of $65 is reserved for ad_113 in scope_94.\",\n    \"If one of the currently verified projects failed review with the cohort size held fixed, the rate becomes 92.0% (46/50).\"\n  ],\n  \"rationale\": \"We fund ad_113 in scope_94 up to the $65 cap because its secondary rate of exactly 94.0% meets the >= 94% requirement. Other ads fail the secondary threshold or have pending reports. The rate if one of the 47 verified projects failed review while holding the cohort denominator at 50 is 92.0%.\"\n}",
+ "seconds": 22.32,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 16911,
+  "output_tokens": 543,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

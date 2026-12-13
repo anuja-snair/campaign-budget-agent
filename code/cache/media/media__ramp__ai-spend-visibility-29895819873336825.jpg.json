@@ -1,0 +1,44 @@
+{
+ "summary": "An ad image for Ramp featuring software UI elements displaying AI token spend insights, highlighting spend visibility and tracking features.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one software dashboard showing AI token spend insights",
+  "two smaller floating UI cards showing Cursor spend and output tokens"
+ ],
+ "setting": "Abstract blurred green and grey background",
+ "text_in_creative": [
+  "ramp",
+  "AI spend changed. Know why.",
+  "Trace changes by provider and model.",
+  "Insights",
+  "AI token spend",
+  "Overview",
+  "Briefing",
+  "API keys",
+  "People",
+  "Total spend",
+  "$106K ->",
+  "+ 32%",
+  "Price per million tokens",
+  "$9.51 ->",
+  "- 1.17%",
+  "Cursor",
+  "$1,090",
+  "2.46B",
+  "Output tokens"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Clean B2B SaaS aesthetic with dark text on a gradient green background, featuring Ramp logo in the top left.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1492,
+  "output_tokens": 300,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+ "kind": "image",
+ "duration_s": null
+}

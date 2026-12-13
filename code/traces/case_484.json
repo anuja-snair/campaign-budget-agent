@@ -1,0 +1,165 @@
+{
+ "case_id": "case_484",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-18",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_957",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_958",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_959",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_960",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_957"
+    ],
+    [
+     "ad_64",
+     "scope_959"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_957"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6201,
+   "output_tokens": 816,
+   "reading": "The request asks for the most efficient allocation for eligible first app opens, which requires ranking eligible scopes by cost per outcome while ensuring the secondary metric (rejection rate) remains below 5%.",
+   "exclusions": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_958",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_958"
+    },
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_960",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_960"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_957"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_64",
+     "scope_960"
+    ],
+    [
+     "ad_63",
+     "scope_958"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 13676,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for eligible first app opens, which requires ranking eligible scopes by cost per outcome while ensuring the secondary metric (rejection rate) remains below 5%.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_63\",\n      \"scope_id\": \"scope_958\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_958\"\n    },\n    {\n      \"ad_id\": \"ad_64\",\n      \"scope_id\": \"scope_960\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_960\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_484\",\n      \"detail\": \"Request budget is $140, objective is cost per eligible attributed first app open, secondary metric is install_eligibility_rejection_rate <= 5%.\"\n    },\n    {\n      \"source_id\": \"scope_957\",\n      \"detail\": \"ad_63 in scope_957 is eligible, primary cost is 5.21, secondary rate is 2.67% (meets <=5%).\"\n    },\n    {\n      \"source_id\": \"scope_959\",\n      \"detail\": \"ad_64 in scope_959 is eligible, primary cost is 7.38, secondary rate is 3.07% (meets <=5%).\"\n    },\n    {\n      \"source_id\": \"scope_958\",\n      \"detail\": \"ad_63 in scope_958 is ineligible (eligible=False).\"\n    },\n    {\n      \"source_id\": \"scope_960\",\n      \"detail\": \"ad_64 in scope_960 is ineligible (eligible=False).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope_id\": \"scope_957\",\n      \"cost_per_outcome_usd\": 5.21\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_959\",\n      \"cost_per_outcome_usd\": 7.38\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_63 in scope_957, as it delivers the most efficient cost per eligible first app open at $5.21 compared to $7.38 for ad_64 in scope_959.\",\n    \"The breakdown that matters is the eligible scope (scope_957 vs scope_959) because only eligible scopes are permitted for this campaign.\"\n  ],\n  \"rationale\": \"The default plan is correct. Only scope_957 and scope_959 are eligible for funding. Comparing the two, ad_63 in scope_957 has a lower cost per outcome ($5.21) than ad_64 in scope_959 ($7.38). Both meet the secondary metric limit of 5%. Therefore, the entire $140 budget is allocated to ad_63 in scope_957.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6201,
+  "output_tokens": 816,
+  "thinking_tokens": 119,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

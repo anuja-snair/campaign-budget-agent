@@ -1,0 +1,157 @@
+{
+ "case_id": "case_212",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-18",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_772",
+     "eligible": 1,
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_773",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_124",
+     "scope_772"
+    ],
+    [
+     "ad_123",
+     "scope_772"
+    ],
+    [
+     "ad_124",
+     "scope_773"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_217",
+    "ad-limit_216"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_772"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_773"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5944,
+   "output_tokens": 786,
+   "reading": "The request asks which creative version to fund, where, and how much based on net contribution from retained Coastal Collection orders. The trap is to rely on unverified deck rankings instead of confirmed delivery reports and scope caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_772"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_773"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 13249,
+ "llm_raw": "{\n  \"reading\": \"The request asks which creative version to fund, where, and how much based on net contribution from retained Coastal Collection orders. The trap is to rely on unverified deck rankings instead of confirmed delivery reports and scope caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_212\", \"detail\": \"Request contract specifying objective net_value, success event retained_eligible_coastal_collection_order, and budget $155.\"},\n    {\"source_id\": \"scope_772\", \"detail\": \"Scope 772 in New York with scope cap $77, eligible=True.\"},\n    {\"source_id\": \"scope_773\", \"detail\": \"Scope 773 in Massachusetts with scope cap $35, eligible=True.\"},\n    {\"source_id\": \"ad-limit_217\", \"detail\": \"Active ad limit for ad_123 in scope_772 capping at $77.\"},\n    {\"source_id\": \"ad-limit_216\", \"detail\": \"Active ad limit for ad_124 in scope_772 capping at $77.\"},\n    {\"source_id\": \"delivery_1496\", \"detail\": \"Confirmed delivery for ad_124 on scope_772 with outcome-report_3147=110 and secondary-report_1565=5.56%.\"},\n    {\"source_id\": \"delivery_1497\", \"detail\": \"Confirmed delivery for ad_123 on scope_772 with outcome-report_3149=176 and secondary-report_1566=6.25%.\"},\n    {\"source_id\": \"delivery_1498\", \"detail\": \"Confirmed delivery for ad_124 on scope_773 with outcome-report_3151=77 and secondary-report_1567=4.55%.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_772\", \"outcomes_per_100_usd\": 14.27},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_772\", \"outcomes_per_100_usd\": 8.92},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_773\", \"outcomes_per_100_usd\": 5.87}\n  ],\n  \"answers\": [\n    \"Fund ad_123 in scope_772 with $77 and ad_124 in scope_773 with $35.\",\n    \"Leave $43 unallocated from the $155 budget.\"\n  ],\n  \"rationale\": \"Fund ad_123 in scope_772 up to its active limit of $77 and ad_124 in scope_773 up to the scope cap of $35 based on confirmed primary outcomes and secondary return rates meeting the 8% limit. Other options are constrained by scope caps and active ad limits, leaving $43 unallocated.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5944,
+  "output_tokens": 786,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

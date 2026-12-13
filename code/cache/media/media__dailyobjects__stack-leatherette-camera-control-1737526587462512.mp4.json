@@ -1,0 +1,162 @@
+{
+ "summary": "A product showcase video displaying various colors and features of DailyObjects leatherette phone cases, including built-in kickstands and magnetic accessories.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "A dark red phone case materializing against a light background.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:02",
+   "end": "00:06",
+   "visual": "A maroon phone case assembling from particles.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:06",
+   "end": "00:08",
+   "visual": "Close-up of the camera cutout and side button on a maroon phone case.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:08",
+   "end": "00:10",
+   "visual": "Close-up of the bottom corner with logo detail.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:10",
+   "end": "00:12",
+   "visual": "Side profile showing volume buttons.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:12",
+   "end": "00:14",
+   "visual": "Three phone cases stacked vertically in different colors (maroon, beige, dark grey).",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:14",
+   "end": "00:16",
+   "visual": "Four phone cases stacked vertically including black.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:16",
+   "end": "00:18",
+   "visual": "Close-up comparison of logos on black and maroon cases.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:18",
+   "end": "00:20",
+   "visual": "Side profiles of four phone cases showing branding text.",
+   "on_screen_text": "Daily Objects"
+  },
+  {
+   "start": "00:20",
+   "end": "00:22",
+   "visual": "Top-down view of stacked phone cases showing camera bumps.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:22",
+   "end": "00:24",
+   "visual": "Diagonal cascade of multiple phone cases.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:24",
+   "end": "00:26",
+   "visual": "A black phone case over a maroon background piece.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:26",
+   "end": "00:28",
+   "visual": "Close-up of a brown case side profile.",
+   "on_screen_text": "Daily Objects"
+  },
+  {
+   "start": "00:28",
+   "end": "00:30",
+   "visual": "Back of a brown case with a magnetic card wallet attached.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:30",
+   "end": "00:34",
+   "visual": "Demonstration of a built-in kickstand on a maroon phone case.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:34",
+   "end": "00:38",
+   "visual": "A dark grey phone case with a blue magnetic pop socket/grip attached.",
+   "on_screen_text": "Daily Objects"
+  },
+  {
+   "start": "00:38",
+   "end": "00:40",
+   "visual": "Four case sides arranged in a cross shape.",
+   "on_screen_text": "Daily Objects"
+  },
+  {
+   "start": "00:40",
+   "end": "00:42",
+   "visual": "Four case bottoms arranged in a square.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:42",
+   "end": "00:44",
+   "visual": "Radial burst pattern of case side profiles.",
+   "on_screen_text": "Daily Objects"
+  },
+  {
+   "start": "00:44",
+   "end": "00:46",
+   "visual": "Five cases lined up diagonally.",
+   "on_screen_text": "Dä"
+  },
+  {
+   "start": "00:46",
+   "end": "00:48",
+   "visual": "Cases arranged around the border of a white screen.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:48",
+   "end": "00:49",
+   "visual": "End card with brand logo on white background.",
+   "on_screen_text": "Dä"
+  }
+ ],
+ "product_first_visible": "00:02",
+ "people": [],
+ "objects": [
+  "multiple leatherette phone cases in various colors",
+  "built-in kickstand",
+  "magnetic card wallet",
+  "magnetic phone grip"
+ ],
+ "setting": "Minimalist studio background with clean white and grey gradients.",
+ "text_in_creative": [
+  "Dä",
+  "Daily Objects"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Features multiple color variants (maroon, black, beige, dark grey, blue) and demonstrates functional features like a kickstand and magnetic accessories. Clean, high-end product rendering style.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 28116,
+  "output_tokens": 1506,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+ "kind": "video",
+ "duration_s": 49.63
+}

@@ -1,0 +1,191 @@
+{
+ "case_id": "case_552",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-16",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1013",
+     "eligible": 1,
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_1014",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_1013"
+    ],
+    [
+     "ad_64",
+     "scope_1013"
+    ],
+    [
+     "ad_64",
+     "scope_1014"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_424",
+    "ad-limit_425"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1013"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1014"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5956,
+   "output_tokens": 880,
+   "reading": "The request asks to fund the most efficient creative based on attributed first app opens, while respecting the budget and secondary metric limits.",
+   "exclusions": [
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1014",
+     "reason": "Budget exhausted by more efficient placements in scope_1013.",
+     "source_id": "case_552"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_64",
+     "scope_1014"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1014",
+     "verdict": "reject",
+     "evidence": "The exclusion is based on historical spend ($1188.6), which does not count against the cap for new spend in the upcoming booking. The ad meets the performance criteria and is eligible for the placement.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1013"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_1014"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": [
+    "reviewer_note"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:29:23",
+ "packet_chars": 13099,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the most efficient creative based on attributed first app opens, while respecting the budget and secondary metric limits.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_64\",\n      \"scope_id\": \"scope_1014\",\n      \"reason\": \"Budget exhausted by more efficient placements in scope_1013.\",\n      \"source_id\": \"case_552\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_552\",\n      \"detail\": \"Total budget of $140.\"\n    },\n    {\n      \"source_id\": \"ad-limit_424\",\n      \"detail\": \"ad_63 in scope_1013 capped at $70.\"\n    },\n    {\n      \"source_id\": \"ad-limit_425\",\n      \"detail\": \"ad_64 in scope_1013 capped at $70.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3905\",\n      \"detail\": \"ad_63 in scope_1013 confirmed 210 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1927\",\n      \"detail\": \"ad_63 in scope_1013 secondary metric 2.56% <= 5%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3907\",\n      \"detail\": \"ad_64 in scope_1013 confirmed 126 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1928\",\n      \"detail\": \"ad_64 in scope_1013 secondary metric 2.61% <= 5%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3909\",\n      \"detail\": \"ad_64 in scope_1014 confirmed 84 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1929\",\n      \"detail\": \"ad_64 in scope_1014 secondary metric 1.89% <= 5%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope_id\": \"scope_1013\",\n      \"cost_per_outcome_usd\": 5.33\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_1013\",\n      \"cost_per_outcome_usd\": 8.88\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_1014\",\n      \"cost_per_outcome_usd\": 14.15\n    }\n  ],\n  \"answers\": [\n    \"Fund ad_63 and ad_64 in scope_1013 with $70 each, as they are the most efficient performers.\"\n  ],\n  \"rationale\": \"We prioritize ad_63 and ad_64 in scope_1013 due to their lower cost per eligible first app open compared to scope_1014. Both ads in scope_1013 meet the secondary metric limit of 5%. The total budget of $140 is fully allocated to these two placements, leaving no remaining budget for scope_1014.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to allocate budget to eligible ads based on performance, with a reviewer clarification that historical spend does not disqualify ad_64 from scope_1014.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_552\", \"detail\": \"Request for budget allocation of $140 for eligible attributed first app opens.\"},\n    {\"source_id\": \"scope_1013\", \"detail\": \"Scope cap is $70; ad_63 and ad_64 are eligible.\"},\n    {\"source_id\": \"scope_1014\", \"detail\": \"Scope cap is $35; ad_64 is eligible.\"},\n    {\"source_id\": \"delivery_1858\", \"detail\": \"ad_63 in scope_1013: 210 outcomes, cost $5.33/outcome, secondary 2.56%.\"},\n    {\"source_id\": \"delivery_1859\", \"detail\": \"ad_64 in scope_1013: 126 outcomes, cost $8.88/outcome, secondary 2.61%.\"},\n    {\"source_id\": \"delivery_1860\", \"detail\": \"ad_64 in scope_1014: 84 outcomes, cost $14.15/outcome, secondary 1.89%.\"},\n    {\"source_id\": \"reviewer_note\", \"detail\": \"Reviewer overturned exclusion of ad_64 in scope_1014, confirming historical spend does not impact eligibility.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_1013\", \"cost_per_outcome_usd\": 5.33},\n    {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1013\", \"cost_per_outcome_usd\": 8.88},\n    {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1014\", \"cost_per_outcome_usd\": 14.15}\n  ],\n  \"answers\": [\n    \"We should fund ad_63 in scope_1013 with $70 and ad_64 in scope_1014 with $35.\"\n  ],\n  \"rationale\": \"ad_63 is the most efficient performer in scope_1013 ($5.33/outcome) and is funded to the $70 cap. ad_64 is funded in scope_1014 up to the $35 cap, as it is the only eligible ad for that scope and meets the secondary metric limit of 1.89% (<= 5%). Historical spend does not impact eligibility for new budget.\"\n}",
+ "seconds": 42.93,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 13951,
+  "output_tokens": 1685,
+  "thinking_tokens": 3545,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

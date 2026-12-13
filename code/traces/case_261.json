@@ -1,0 +1,161 @@
+{
+ "case_id": "case_261",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-28",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_804",
+     "eligible": 1,
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_805",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_804"
+    ],
+    [
+     "ad_05",
+     "scope_804"
+    ],
+    [
+     "ad_05",
+     "scope_805"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_234",
+    "ad-limit_235"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_804"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_805"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6060,
+   "output_tokens": 660,
+   "reading": "The question asks which creative version to fund, where, and how much based on verified eligible kit requests. The default plan allocates $60 to ad_05 in scope_804 and $35 to ad_05 in scope_805, leaving $25 unallocated from the $120 budget.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_804"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_805"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:46",
+ "packet_chars": 14135,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative version to fund, where, and how much based on verified eligible kit requests. The default plan allocates $60 to ad_05 in scope_804 and $35 to ad_05 in scope_805, leaving $25 unallocated from the $120 budget.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_261\", \"detail\": \"Request for case_261 with objective cost_per_outcome and success event confirmed_eligible_kit_request.\"},\n    {\"source_id\": \"scope_804\", \"detail\": \"Scope 804 in New York City with scope cap $60, containing ad_01 and ad_05.\"},\n    {\"source_id\": \"scope_805\", \"detail\": \"Scope 805 in Chicago with scope cap $35, containing ad_05.\"},\n    {\"source_id\": \"delivery_1551\", \"detail\": \"ad_01 delivery on 2025-03-10 with spend $328.35 and 75 outcomes.\"},\n    {\"source_id\": \"delivery_1552\", \"detail\": \"ad_05 delivery on 2025-03-10 in scope_804 with spend $328.35 and 105 outcomes.\"},\n    {\"source_id\": \"delivery_1553\", \"detail\": \"ad_05 delivery on 2025-03-10 in scope_805 with spend $348.90 and 60 outcomes.\"},\n    {\"source_id\": \"outcome-report_3264\", \"detail\": \"Outcome report for ad_05 in scope_804 showing 105 confirmed outcomes.\"},\n    {\"source_id\": \"secondary-report_1621\", \"detail\": \"Secondary metric report for ad_05 in scope_804 showing 9.38% rejection rate, meeting <=12% limit.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_05 with $60 in scope_804 (New York City) and $35 in scope_805 (Chicago).\"\n  ],\n  \"rationale\": \"Fund ad_05 in New York City (scope_804) up to its cap of $60 and in Chicago (scope_805) up to its cap of $35 because it meets the secondary metric limit and achieves lower cost per outcome than ad_01. Ad_01 is outranked by ad_05. Remaining budget of $25 stays unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6060,
+  "output_tokens": 660,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

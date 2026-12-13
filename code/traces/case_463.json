@@ -1,0 +1,159 @@
+{
+ "case_id": "case_463",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-24",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_940",
+     "eligible": 1,
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_941",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_92",
+     "scope_940"
+    ],
+    [
+     "ad_93",
+     "scope_940"
+    ],
+    [
+     "ad_93",
+     "scope_941"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_358",
+    "ad-limit_359"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_940"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_941"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5561,
+   "output_tokens": 867,
+   "reading": "The request asks to fund ads for retained Air Monarch IV orders, using the available budget and scope capacity. The default plan is correct as it respects all active ad limits and scope caps while prioritizing the most efficient ad-scope combinations.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_940"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_941"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:32",
+ "packet_chars": 11533,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund ads for retained Air Monarch IV orders, using the available budget and scope capacity. The default plan is correct as it respects all active ad limits and scope caps while prioritizing the most efficient ad-scope combinations.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_463\", \"detail\": \"Request for retained Air Monarch IV orders with a $125 budget and 10% return rate limit.\"},\n    {\"source_id\": \"scope_940\", \"detail\": \"Scope cap is $62. Ad_92 (spend $662.3, 200 outcomes, 6.67% return rate) and ad_93 (spend $662.3, 140 outcomes, 7.5% return rate) both qualify.\"},\n    {\"source_id\": \"scope_941\", \"detail\": \"Scope cap is $35. Ad_93 (spend $703.7, 110 outcomes, 4.76% return rate) qualifies.\"},\n    {\"source_id\": \"ad-limit_358\", \"detail\": \"Ad_92 in scope_940 is capped at $62.\"},\n    {\"source_id\": \"ad-limit_359\", \"detail\": \"Ad_93 in scope_940 is capped at $62.\"},\n    {\"source_id\": \"delivery_1753\", \"detail\": \"Ad_92 in scope_940: 200 outcomes, 6.67% return rate (meets <=10%).\"},\n    {\"source_id\": \"delivery_1754\", \"detail\": \"Ad_93 in scope_940: 140 outcomes, 7.5% return rate (meets <=10%).\"},\n    {\"source_id\": \"delivery_1755\", \"detail\": \"Ad_93 in scope_941: 110 outcomes, 4.76% return rate (meets <=10%).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_940\", \"outcomes_per_100_usd\": 30.2},\n    {\"ad_variant_id\": \"ad_93\", \"scope_id\": \"scope_940\", \"outcomes_per_100_usd\": 21.14},\n    {\"ad_variant_id\": \"ad_93\", \"scope_id\": \"scope_941\", \"outcomes_per_100_usd\": 15.63}\n  ],\n  \"answers\": [\n    \"Fund ad_92 in scope_940 with $62 and ad_93 in scope_941 with $35.\",\n    \"The remaining $28 of the $125 budget is unallocated because all eligible scope capacity is exhausted.\"\n  ],\n  \"rationale\": \"Ad_92 in scope_940 is the most efficient performer (30.2 outcomes/$100) and is funded to its $62 cap. Ad_93 in scope_941 is the next most efficient option (15.63 outcomes/$100) and is funded to its $35 cap. Ad_93 in scope_940 is rejected because its efficiency (21.14 outcomes/$100) is lower than ad_92 in the same scope, and the scope cap is already fully utilized by the higher-performing ad_92.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5561,
+  "output_tokens": 867,
+  "thinking_tokens": 122,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

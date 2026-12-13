@@ -1,0 +1,179 @@
+{
+ "case_id": "case_625",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-24",
+   "budget": 155.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1375",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_1376",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_75",
+     "scope_1375"
+    ],
+    [
+     "ad_76",
+     "scope_1375"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_695",
+    "ad-limit_692"
+   ],
+   "ignored": [
+    "ad-limit_694",
+    "ad-limit_696",
+    "ad-limit_691",
+    "ad-limit_693"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 5
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6452,
+   "output_tokens": 557,
+   "reading": "The request asks to book a dealer-calendar placement in Greater London, requiring a specific creative trim in the artwork, and to identify the necessary cue for future assets.",
+   "exclusions": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "reason": "Creative does not display the required 'E-Tech Electric' trim in the artwork, violating the condition set in ad-limit_695.",
+     "source_id": "ad-limit_695"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_1375",
+     "verdict": "uphold",
+     "evidence": "The ad-limit_695 requirement explicitly states the artwork must show the 'E-Tech Electric' trim. The provided creative for ad_75 only displays 'RENAULT KANGOO VAN' in the text overlay and does not include the 'E-Tech Electric' designation in the artwork.",
+     "required_change": "Add 'E-Tech Electric' to the artwork text overlay."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_1375"
+     },
+     "allocation_usd": 128
+    }
+   ],
+   "unallocated": 27,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_75",
+     "scope_1375"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:57",
+ "packet_chars": 14804,
+ "llm_raw": "{\n  \"reading\": \"The request asks to book a dealer-calendar placement in Greater London, requiring a specific creative trim in the artwork, and to identify the necessary cue for future assets.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_75\",\n      \"scope_id\": \"scope_1375\",\n      \"reason\": \"Creative does not display the required 'E-Tech Electric' trim in the artwork, violating the condition set in ad-limit_695.\",\n      \"source_id\": \"ad-limit_695\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_695\",\n      \"detail\": \"Requirement for ad_75: must show 'E-Tech Electric' trim in artwork.\"\n    },\n    {\n      \"source_id\": \"ad-limit_692\",\n      \"detail\": \"Requirement for ad_76: must show 'E-Tech Electric' trim in artwork; limit is $128.\"\n    },\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Creative description shows 'RENAULT KANGOO VAN' but lacks 'E-Tech Electric' trim.\"\n    },\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"Creative description confirms 'RENAULT KANGOO E-TECH ELECTRIC' text is present.\"\n    },\n    {\n      \"source_id\": \"scope_1375\",\n      \"detail\": \"Scope cap is $155.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_76 is the only unit eligible for reservation as it meets the creative trim requirement.\",\n    \"Future dealer-calendar artwork must explicitly include the 'E-Tech Electric' trim text within the image itself.\"\n  ],\n  \"rationale\": \"Ad_76 is the only eligible unit that meets the creative requirement of displaying the 'E-Tech Electric' trim in the artwork. Ad_75 is excluded because its creative only displays 'KANGOO VAN'. Ad_76 is funded up to its active limit of $128, leaving $27 unallocated within the $155 scope cap.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to book a dealer-calendar placement in Greater London, requiring a comparison of two eligible ads against specific creative constraints. The primary constraint is that the artwork must explicitly show the 'E-Tech Electric' trim, not just a generic Kangoo.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_75\",\n      \"scope_id\": \"scope_1375\",\n      \"reason\": \"The creative for ad_75 fails the mandatory trim-identification requirement; the vision model confirms it shows a generic 'RENAULT KANGOO VAN' without the E-Tech Electric branding in the artwork.\",\n      \"source_id\": \"ad-limit_695\"\n    }\n  ],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_76\",\n      \"scope_id\": \"scope_1375\",\n      \"max_usd\": 128,\n      \"reason\": \"The active ad limit for ad_76 restricts spend to $128, which is the maximum allowable for this specific creative unit in this placement.\",\n      \"source_id\": \"ad-limit_692\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"artwork\",\n      \"proposed_change\": \"Update the artwork to include the 'E-Tech Electric' badge or model-specific visual cues.\",\n      \"reference\": \"creative summary: 'RENAULT KANGOO VAN' text only\",\n      \"reason\": \"The current artwork fails the mandatory trim-identification requirement for the dealer-calendar placement.\",\n      \"source_id\": \"ad-limit_695\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_625\",\n      \"detail\": \"Request for Greater London dealer-calendar placement with $155 budget and 18% no-show limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_695\",\n      \"detail\": \"Active limit for ad_75 requires E-Tech Electric trim in artwork; ad_75 fails this.\"\n    },\n    {\n      \"source_id\": \"ad-limit_692\",\n      \"detail\": \"Active limit for ad_76 caps spend at $128; ad_76 meets the trim requirement.\"\n    },\n    {\n      \"source_id\": \"delivery_2367\",\n      \"detail\": \"ad_76 secondary metric (no-show rate) is 14.29% (29/203), which meets the <=18% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2366\",\n      \"detail\": \"ad_75 secondary metric (no-show rate) is 14.0% (35/250), which meets the <=18% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_1375\",\n      \"dealer_no_show_rate_pct\": 14.29\n    }\n  ],\n  \"answers\": [\n    \"Only ad_76 can be reserved because ad_75 fails the mandatory requirement to display the E-Tech Electric trim in the artwork.\",\n    \"Future dealer-calendar artwork must include the 'E-Tech Electric' badge or specific trim-identifying visual cues to comply with the placement sign-off.\",\n    \"One attended test drive is counted per eligible business.\"\n  ],\n  \"rationale\": \"Ad_76 is the only eligible unit that meets the creative requirement to display the E-Tech Electric trim in the artwork. Ad_75 was excluded because its artwork only displays 'RENAULT KANGOO VAN'. Ad_76 is funded up to its active limit of $128, leaving $27 unallocated.\"\n}",
+ "seconds": 44.68,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 16155,
+  "output_tokens": 1628,
+  "thinking_tokens": 1689,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

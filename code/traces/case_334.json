@@ -1,0 +1,161 @@
+{
+ "case_id": "case_334",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-10",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_850",
+     "eligible": 1,
+     "cap": 67.0
+    },
+    {
+     "scope_id": "scope_851",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_850"
+    ],
+    [
+     "ad_23",
+     "scope_850"
+    ],
+    [
+     "ad_23",
+     "scope_851"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_280",
+    "ad-limit_281"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_850"
+     },
+     "allocation_usd": 67
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_851"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 33
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8208,
+   "output_tokens": 579,
+   "reading": "The question asks which creative version to fund, where, and how much based on confirmed free-gift claims within available room.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_850"
+     },
+     "allocation_usd": 67
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_851"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 33,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 21150,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative version to fund, where, and how much based on confirmed free-gift claims within available room.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_334\", \"detail\": \"Request for case_334 with budget $135, success_event confirmed_eligible_gift_claimed, secondary_metric rejected_eligible_area_claim_rate <= 8%\"},\n    {\"source_id\": \"scope_850\", \"detail\": \"Scope cap $67, ad_23 qualifies with spend and confirmed metrics\"},\n    {\"source_id\": \"scope_851\", \"detail\": \"Scope cap $35, ad_23 qualifies with spend and confirmed metrics\"},\n    {\"source_id\": \"ad-limit_280\", \"detail\": \"ad_21 max $67 in scope_850\"},\n    {\"source_id\": \"ad-limit_281\", \"detail\": \"ad_23 max $67 in scope_850\"},\n    {\"source_id\": \"delivery_1616\", \"detail\": \"ad_21 on scope_850: spend $1119.43, outcomes 104, secondary 4.08% <= 8%\"},\n    {\"source_id\": \"delivery_1617\", \"detail\": \"ad_23 on scope_850: spend $1119.43, outcomes 182, secondary 5.26% <= 8%\"},\n    {\"source_id\": \"delivery_1618\", \"detail\": \"ad_23 on scope_851: spend $1189.5, outcomes 65, secondary 6.12% <= 8%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_23 in scope_850 for $67 and scope_851 for $35, leaving $33 unallocated.\"\n  ],\n  \"rationale\": \"Ad_23 is funded in scope_850 ($67) and scope_851 ($35) because it meets all eligibility, outcome, and secondary metric criteria with lower cost per outcome than ad_21. Unallocated budget remains $33 due to scope caps and total budget limits.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8208,
+  "output_tokens": 579,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

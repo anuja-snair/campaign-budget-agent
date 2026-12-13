@@ -1,0 +1,125 @@
+{
+ "case_id": "case_470",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-24",
+   "budget": 135.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_564",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_565",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_740",
+    "ad-limit_742"
+   ],
+   "ignored": [
+    "ad-limit_741"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 135
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8049,
+   "output_tokens": 801,
+   "reading": "The request asks to evaluate the net value of two potential $135 reservations for the Los Angeles campaign and allocate the budget only if the net value is positive.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 135,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "dropped analyzed comparison comp_001: not visible at cutoff"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:37",
+ "packet_chars": 20067,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the net value of two potential $135 reservations for the Los Angeles campaign and allocate the budget only if the net value is positive.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"comp_001\",\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"finance_terms\"\n      ],\n      \"held_fixed\": [\n        \"scope_564\",\n        \"budget_135\"\n      ],\n      \"finding\": \"Ad 101 projects 19 outcomes with a net value of -$35.25. Ad 102 projects 14 outcomes with a net value of -$44.00. Neither reservation yields positive net value.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_470\",\n      \"detail\": \"Request for net_value evaluation of $135 reservations.\"\n    },\n    {\n      \"source_id\": \"ad-limit_740\",\n      \"detail\": \"Ad 101 finance terms: $5.85 contribution per order.\"\n    },\n    {\n      \"source_id\": \"ad-limit_742\",\n      \"detail\": \"Ad 102 finance terms: $7.10 contribution per order.\"\n    },\n    {\n      \"source_id\": \"delivery_1173\",\n      \"detail\": \"Ad 101 historical performance: 144 outcomes per $988.47 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_1172\",\n      \"detail\": \"Ad 102 historical performance: 108 outcomes per $988.47 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1242\",\n      \"detail\": \"Ad 101 secondary rate 6.19% meets <=8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1241\",\n      \"detail\": \"Ad 102 secondary rate 5.88% meets <=8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_564\",\n      \"projected_net_value_usd\": -35.25\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_564\",\n      \"projected_net_value_usd\": -44.00\n    }\n  ],\n  \"answers\": [\n    \"Neither reservation is worth reserving as both result in negative net value.\"\n  ],\n  \"rationale\": \"Both ads were evaluated for the $135 reservation using the provided finance terms and historical outcome rates. Ad 101 projects a net value of -$35.25, and Ad 102 projects a net value of -$44.00. Since neither reservation offers positive net value, the budget remains unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8049,
+  "output_tokens": 801,
+  "thinking_tokens": 1353,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

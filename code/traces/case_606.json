@@ -1,0 +1,154 @@
+{
+ "case_id": "case_606",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-20",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1363",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1364",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1365",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_1364"
+    ],
+    [
+     "ad_51",
+     "scope_1364"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1364"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8487,
+   "output_tokens": 752,
+   "reading": "The past report delivery_2352 is not a usable benchmark because it lacks outcome data and belongs to an ineligible scope. We will allocate the full budget to the most efficient eligible ad in scope_1364.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1363",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1363"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1365",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1365"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_1364"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1365",
+    "scope_1363"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 22847,
+ "llm_raw": "{\n  \"reading\": \"The past report delivery_2352 is not a usable benchmark because it lacks outcome data and belongs to an ineligible scope. We will allocate the full budget to the most efficient eligible ad in scope_1364.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1363\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1363\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1365\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1365\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2352\",\n      \"detail\": \"Reference extract delivery_2352 (ad_50, scope_1363) has no outcome or secondary metric reports visible, making it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"delivery_2349\",\n      \"detail\": \"ad_50 in scope_1364 achieved 180 outcomes with a 4.44% late gift delivery rate (meets <=8% limit).\"\n    },\n    {\n      \"source_id\": \"delivery_2350\",\n      \"detail\": \"ad_51 in scope_1364 achieved 140 outcomes with a 6.52% late gift delivery rate (meets <=8% limit).\"\n    },\n    {\n      \"source_id\": \"case_606\",\n      \"detail\": \"Budget of $125 allocated to the most efficient eligible ad (ad_50) in scope_1364.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1364\",\n      \"outcomes_per_100_usd\": 13.63\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1364\",\n      \"outcomes_per_100_usd\": 10.6\n    }\n  ],\n  \"answers\": [\n    \"No, delivery_2352 is not a usable benchmark because it lacks outcome data and belongs to an ineligible scope.\",\n    \"Spend the full $125 budget on ad_50 in scope_1364, which is the most efficient eligible option with 13.63 outcomes per $100.\"\n  ],\n  \"rationale\": \"We fund ad_50 in scope_1364 because it is the most efficient eligible ad, delivering 13.63 outcomes per $100 compared to 10.6 for ad_51. Other scopes are ineligible. The reference delivery_2352 provides no performance data and cannot serve as a benchmark.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8487,
+  "output_tokens": 752,
+  "thinking_tokens": 1228,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

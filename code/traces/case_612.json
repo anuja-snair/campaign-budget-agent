@@ -1,0 +1,178 @@
+{
+ "case_id": "case_612",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-13",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1371",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1372",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_196",
+     "scope_1371"
+    ],
+    [
+     "ad_197",
+     "scope_1371"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_801",
+    "ad-limit_802"
+   ],
+   "ignored": [
+    "ad-limit_797",
+    "ad-limit_798",
+    "ad-limit_799",
+    "ad-limit_800"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_612",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_197",
+     "scope": {
+      "scope_id": "scope_1371"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10278,
+   "output_tokens": 1163,
+   "reading": "The request asks to evaluate the performance of two video cuts in the Dallas–Fort Worth placement and allocate the $145 budget, while proposing a follow-up test on the winning creative.",
+   "exclusions": [
+    {
+     "ad_id": "ad_196",
+     "scope_id": "scope_1371",
+     "reason": "Lower outcome volume (19 vs 26) and higher cost per outcome compared to ad_197.",
+     "source_id": "delivery_2360"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_196",
+     "scope_1371"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_196",
+     "scope_id": "scope_1371",
+     "verdict": "reject",
+     "evidence": "Historical performance does not justify excluding an ad from a new booking. The ad complies with all creative requirements, including the legible price and four-line qualifier shown at 00:08.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_197",
+     "scope": {
+      "scope_id": "scope_1371"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:11",
+ "packet_chars": 28626,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the performance of two video cuts in the Dallas–Fort Worth placement and allocate the $145 budget, while proposing a follow-up test on the winning creative.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_196\",\n      \"scope_id\": \"scope_1371\",\n      \"reason\": \"Lower outcome volume (19 vs 26) and higher cost per outcome compared to ad_197.\",\n      \"source_id\": \"delivery_2360\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Get Started' against the current 'Shop Now' CTA.\",\n      \"reference\": \"CTA button at end of video\",\n      \"reason\": \"To determine if a more action-oriented CTA improves conversion rates on the winning creative.\",\n      \"source_id\": \"ab-test_612\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_612\",\n      \"arms\": [\n        \"ad_197\",\n        \"ad_196\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"video asset\"\n      ],\n      \"finding\": \"ad_197 (Shop Now) delivered 26 outcomes with a 6.45% transfer failure rate, while ad_196 (Learn More) delivered 19 outcomes with a 7.35% transfer failure rate. Both arms met the secondary limit of <=10%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Shop Now\",\n        \"Get Started\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"offer\",\n        \"destination\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch if primary outcome volume increases and secondary transfer failure rate remains <=10% after both arms settle.\",\n      \"estimated_cost_usd\": 100,\n      \"available_for_test_usd\": 0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_612\",\n      \"detail\": \"Request for DFW placement and success criteria.\"\n    },\n    {\n      \"source_id\": \"delivery_2361\",\n      \"detail\": \"ad_197 performance: $599.76 spend, 26 outcomes, 6.45% secondary rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2360\",\n      \"detail\": \"ad_196 performance: $599.76 spend, 19 outcomes, 7.35% secondary rate.\"\n    },\n    {\n      \"source_id\": \"ad-limit_802\",\n      \"detail\": \"ad_197 limit $145 effective 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_801\",\n      \"detail\": \"ad_196 limit $145 effective 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"video-segment_538\",\n      \"detail\": \"ad_197 pricing and qualifier visible 00:08–00:10.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"ad_197 is the winning creative and is approved for the $145 budget.\",\n    \"The pricing and four-line qualifier are legible from 00:08–00:10 in the video.\",\n    \"ad_197 outperformed ad_196 by delivering 26 outcomes versus 19, with a lower transfer failure rate of 6.45%.\"\n  ],\n  \"rationale\": \"ad_197 is funded because it achieved a higher volume of qualifying outcomes (26) compared to ad_196 (19) at the same spend level, while maintaining a lower transfer failure rate (6.45% vs 7.35%). Both ads meet the secondary limit of <=10%. ad_196 is excluded due to lower efficiency. The proposed test will evaluate a new CTA on the winning creative.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to reconcile two delivered ad variants for a Dallas–Fort Worth placement and decide on a reservation. The default plan incorrectly excluded ad_196, which is eligible and meets all performance criteria.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Test 'Learn More' vs 'Shop Now' on the rollout-ready creative (ad_197) to optimize conversion.\",\n      \"reference\": \"00:08–00:10\",\n      \"reason\": \"The current pilot showed a CTA difference between variants; isolating this variable will clarify if the 'Shop Now' CTA in ad_197 is driving the higher outcome volume compared to ad_196.\",\n      \"source_id\": \"ab-test_612\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_612\",\n      \"arms\": [\n        \"ad_197\",\n        \"ad_196\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_197 (arm_01) delivered 26 outcomes at a 6.45% failure rate, while ad_196 (arm_02) delivered 19 outcomes at a 7.35% failure rate. Both arms meet the <=10% secondary limit. ad_197 is the higher-performing variant.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_197_ShopNow\",\n        \"ad_197_LearnMore\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to the CTA with the lower cost per outcome if the secondary failure rate remains <=10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_612\",\n      \"detail\": \"Request for Dallas–Fort Worth four-line placement with $145 budget.\"\n    },\n    {\n      \"source_id\": \"scope_1371\",\n      \"detail\": \"Eligible scope with $145 cap; ad_196 and ad_197 both qualify.\"\n    },\n    {\n      \"source_id\": \"delivery_2360\",\n      \"detail\": \"ad_196 performance: 19 outcomes, 7.35% failure rate (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"delivery_2361\",\n      \"detail\": \"ad_197 performance: 26 outcomes, 6.45% failure rate (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_801\",\n      \"detail\": \"ad_196 limit $145; creative confirmed legible at 00:08.\"\n    },\n    {\n      \"source_id\": \"ad-limit_802\",\n      \"detail\": \"ad_197 limit $145; creative confirmed legible at 00:08.\"\n    },\n    {\n      \"source_id\": \"ab-test_612\",\n      \"detail\": \"Comparison of ad_196 and ad_197 confirming both meet secondary limits.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope_id\": \"scope_1371\",\n      \"outcomes_per_100_usd\": 4.34\n    },\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"scope_id\": \"scope_1371\",\n      \"outcomes_per_100_usd\": 3.17\n    }\n  ],\n  \"answers\": [\n    \"Both ad_196 and ad_197 are eligible and meet the secondary failure rate limit of <=10%.\",\n    \"ad_197 outperformed ad_196 with 26 outcomes versus 19, and a lower failure rate of 6.45% versus 7.35%.\",\n    \"The proposed test isolates the CTA to determine if 'Shop Now' is the primary driver of the higher outcome volume observed in ad_197.\"\n  ],\n  \"rationale\": \"Both ad_196 and ad_197 are eligible and meet all performance criteria, including the secondary failure rate limit. ad_197 is the higher-performing variant and is prioritized for the $145 allocation. The previous exclusion of ad_196 was incorrect as it meets all creative and performance requirements. A follow-up A/B test on the CTA is recommended to further optimize the rollout.\"\n}",
+ "seconds": 46.06,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 35311,
+  "output_tokens": 2529,
+  "thinking_tokens": 1859,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

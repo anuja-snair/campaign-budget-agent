@@ -1,0 +1,131 @@
+{
+ "case_id": "case_151",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-21",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_394",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_395",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_124",
+     "scope_394"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_394"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5759,
+   "output_tokens": 581,
+   "reading": "The question asks which creative earns the next $155 under a net contribution objective while capping the return rate at 8%. The trap is that ad_123 failed the return rate constraint (9.0% vs <=8.0% limit), leaving ad_124 as the only eligible ad in scope_394.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_394"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 12795,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $155 under a net contribution objective while capping the return rate at 8%. The trap is that ad_123 failed the return rate constraint (9.0% vs <=8.0% limit), leaving ad_124 as the only eligible ad in scope_394.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_151\", \"detail\": \"Request for case_151 with $155 budget, net_value objective, success_event retained_eligible_coastal_collection_order, secondary_metric coastal_collection_return_rate <= 8%.\"},\n    {\"source_id\": \"scope_394\", \"detail\": \"Eligible scope with scope_cap=$155 containing ad_123 and ad_124.\"},\n    {\"source_id\": \"secondary-report_983\", \"detail\": \"ad_123 secondary return rate in scope_394 is 36/400 = 9.0%, failing the <=8% limit.\"},\n    {\"source_id\": \"secondary-report_984\", \"detail\": \"ad_124 secondary return rate in scope_394 is 18/300 = 6.0%, meeting the <=8% limit.\"},\n    {\"source_id\": \"delivery_914\", \"detail\": \"ad_123 delivery details in scope_394.\"},\n    {\"source_id\": \"delivery_915\", \"detail\": \"ad_124 delivery details in scope_394.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_394\", \"outcomes_per_100_usd\": 14.23}\n  ],\n  \"answers\": [\n    \"ad_124 earns the next $155 because ad_123 exceeds the 8% return rate limit.\"\n  ],\n  \"rationale\": \"Ad_124 is funded for the next $155 in scope_394 because it meets the return rate limit of 6.0% (<=8%). Ad_123 is excluded due to a 9.0% return rate from secondary-report_983.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5759,
+  "output_tokens": 581,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

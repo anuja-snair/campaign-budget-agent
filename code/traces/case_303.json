@@ -1,0 +1,155 @@
+{
+ "case_id": "case_303",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-15",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1225",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1226",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_1225"
+    ],
+    [
+     "ad_34",
+     "scope_1225"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_668",
+    "ad-limit_671"
+   ],
+   "ignored": [
+    "ad-limit_667",
+    "ad-limit_669",
+    "ad-limit_670",
+    "ad-limit_672"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_1225"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12470,
+   "output_tokens": 505,
+   "reading": "The question asks whether we can use the existing gallery or only the in-hand shot for Mumbai, based on the placement note and color choices requirement, and requests the amount and surviving cards. Ad 33 uses the full gallery (starting with multiple colors) and meets requirements under active ad-limit_668.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_1225"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 34786,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether we can use the existing gallery or only the in-hand shot for Mumbai, based on the placement note and color choices requirement, and requests the amount and surviving cards. Ad 33 uses the full gallery (starting with multiple colors) and meets requirements under active ad-limit_668.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_303\", \"detail\": \"Request for case_303 with $150 budget and success event retained_eligible_stack_case_order.\"},\n    {\"source_id\": \"scope_1225\", \"detail\": \"Eligible scope Mumbai with $150 scope cap.\"},\n    {\"source_id\": \"ad-limit_668\", \"detail\": \"Active limit for ad_33 allowing full Stack Leatherette gallery starting with color choices and keeping in-hand frame.\"},\n    {\"source_id\": \"ad-limit_671\", \"detail\": \"Active limit for ad_34 with same placement sign-off.\"},\n    {\"source_id\": \"outcome-report_4538\", \"detail\": \"Confirmed outcomes for ad_33: 112.\"},\n    {\"source_id\": \"secondary-report_2200\", \"detail\": \"Confirmed secondary rate for ad_33: 8.0%, meeting <=10% limit.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can use the existing gallery because the active placement sign-off (ad-limit_668) for Mumbai explicitly permits the full Stack Leatherette gallery starting with color choices.\",\n    \"The allocated amount is $150.\",\n    \"The cards that should survive a refresh are the initial multi-color gallery card and the later dark-red in-hand frame.\"\n  ],\n  \"rationale\": \"Ad 33 is funded in scope_1225 with $150 up to the scope cap, as its primary and secondary metrics are confirmed and it complies with active placement limits permitting the full color gallery.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12470,
+  "output_tokens": 505,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

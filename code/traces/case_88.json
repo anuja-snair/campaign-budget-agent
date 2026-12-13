@@ -1,0 +1,159 @@
+{
+ "case_id": "case_88",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-27",
+   "budget": 166.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_289",
+     "eligible": 1,
+     "cap": 99.0
+    },
+    {
+     "scope_id": "scope_290",
+     "eligible": 1,
+     "cap": 68.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_289"
+    ],
+    [
+     "ad_05",
+     "scope_290"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_13"
+   ],
+   "ignored": [
+    "ad-limit_12",
+    "ad-limit_14"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_289"
+     },
+     "allocation_usd": 81
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_290"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 17
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6169,
+   "output_tokens": 709,
+   "reading": "The request asks to approve the next IKEA bookings in New York City and Chicago based on current eligibility and performance, and determine whether the remaining budget can fund the New York City model-check opening test including setup and settlement within the deadline.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_289"
+     },
+     "allocation_usd": 81
+    },
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_290"
+     },
+     "allocation_usd": 68
+    }
+   ],
+   "unallocated": 17,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:52",
+ "packet_chars": 14711,
+ "llm_raw": "{\n  \"reading\": \"The request asks to approve the next IKEA bookings in New York City and Chicago based on current eligibility and performance, and determine whether the remaining budget can fund the New York City model-check opening test including setup and settlement within the deadline.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_88\", \"detail\": \"Request for IKEA bookings in NYC and Chicago and test budget feasibility with as_of 2026-01-27, budget $166, success event confirmed_eligible_kit_request, secondary metric kit_eligibility_rejection_rate <= 12%\"},\n    {\"source_id\": \"scope_289\", \"detail\": \"NYC scope cap $99, active ad-limit_13 for ad_01 max $81 starting 2026-01-26\"},\n    {\"source_id\": \"scope_290\", \"detail\": \"Chicago scope cap $68, ad_05 qualifies with spend $91 yielding outcomes=15 and secondary 8.89%\"},\n    {\"source_id\": \"ad-limit_13\", \"detail\": \"Active limit for ad_01 in scope_289 sets max $81; notes test slot January 28, media floor $22 per arm, setup $6, delivery days and reporting days.\"},\n    {\"source_id\": \"delivery_753\", \"detail\": \"ad_01 delivery on 2026-01-16: spend $91, outcomes=21, secondary=8.33%\"},\n    {\"source_id\": \"delivery_754\", \"detail\": \"ad_05 delivery on 2026-01-16: spend $91, outcomes=15, secondary=8.89%\"},\n    {\"source_id\": \"delivery_755\", \"detail\": \"ad_05 delivery on 2026-01-16 in NYC fails secondary at 14.29%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Approved bookings allocate $81 to ad_01 in New York City (scope_289) and $68 to ad_05 in Chicago (scope_290), totaling $149.\",\n    \"The remaining unallocated budget is $17, which is insufficient to cover the New York test cost of $50 ($22 media per arm plus $6 setup).\"\n  ],\n  \"rationale\": \"Ad_01 in NYC and ad_05 in Chicago are funded because they meet eligibility, primary outcome confirmation, and secondary rejection rate limits under their respective scope caps. Ad_05 in NYC is rejected due to failing the secondary metric (14.29%). The remaining unallocated budget of $17 cannot cover the required $50 test cost ($22 per arm for two arms plus $6 setup), so the test cannot be bought.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6169,
+  "output_tokens": 709,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

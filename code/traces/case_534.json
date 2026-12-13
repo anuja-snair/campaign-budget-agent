@@ -1,0 +1,154 @@
+{
+ "case_id": "case_534",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1330",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1331",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1332",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_1331"
+    ],
+    [
+     "ad_132",
+     "scope_1331"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1331"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5013,
+   "output_tokens": 772,
+   "reading": "The request asks for a benchmark from past reports and a spending plan for the sandbox campaign. Past campaign reports are not usable benchmarks because they reflect different market conditions and eligibility, and only the current eligible scope (scope_1331) can be funded.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1330",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1330"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1332",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1332"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1331"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1330",
+    "scope_1332"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:10",
+ "packet_chars": 10206,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from past reports and a spending plan for the sandbox campaign. Past campaign reports are not usable benchmarks because they reflect different market conditions and eligibility, and only the current eligible scope (scope_1331) can be funded.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1330\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1330\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1332\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1332\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_534\",\n      \"detail\": \"Request defines success_event as verified_first_sandbox_campaign_published and secondary_metric as first_sandbox_publish_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1331\",\n      \"detail\": \"Scope 1331 is the only eligible scope with a cap of $120.\"\n    },\n    {\n      \"source_id\": \"delivery_2305\",\n      \"detail\": \"ad_131 in scope_1331 has a confirmed primary cost of 7.54 and secondary failure rate of 8.33% (20/240), meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2306\",\n      \"detail\": \"ad_132 in scope_1331 has a confirmed primary cost of 9.70 and secondary failure rate of 7.69% (20/260), meeting the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_1331\",\n      \"cost_per_outcome_usd\": 7.54\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_1331\",\n      \"cost_per_outcome_usd\": 9.70\n    }\n  ],\n  \"answers\": [\n    \"Past campaign reports are not usable benchmarks as they reflect different market eligibility and conditions.\",\n    \"Spend the full $120 budget on ad_131 in scope_1331, as it has the lowest cost per outcome ($7.54 vs $9.70).\"\n  ],\n  \"rationale\": \"Only scope_1331 is eligible for this campaign. Within this scope, ad_131 and ad_132 both meet the secondary failure rate limit of 10%. ad_131 is selected for the full $120 allocation because it has a lower cost per outcome ($7.54) compared to ad_132 ($9.70).\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5013,
+  "output_tokens": 772,
+  "thinking_tokens": 122,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

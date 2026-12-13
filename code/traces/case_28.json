@@ -1,0 +1,168 @@
+{
+ "case_id": "case_28",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-18",
+   "budget": 177.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_22",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_62",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_81",
+     "eligible": 1,
+     "cap": 76.0
+    },
+    {
+     "scope_id": "scope_86",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_129",
+     "scope_22"
+    ],
+    [
+     "ad_128",
+     "scope_22"
+    ],
+    [
+     "ad_127",
+     "scope_81"
+    ],
+    [
+     "ad_129",
+     "scope_81"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_81"
+     },
+     "allocation_usd": 76
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_22"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 23
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 14189,
+   "output_tokens": 416,
+   "reading": "The request asks to fund eligible placements for Hershey's Creme Bars in the Northeast and Midwest, ensuring the secondary metric (substitution rate <= 9%) is met based on data available by the cutoff date.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_81"
+     },
+     "allocation_usd": 76
+    },
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_22"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 23,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:08:50",
+ "packet_chars": 32478,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund eligible placements for Hershey's Creme Bars in the Northeast and Midwest, ensuring the secondary metric (substitution rate <= 9%) is met based on data available by the cutoff date.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_28\", \"detail\": \"Request for case_28 with budget $177.0, success_event=retained_order_with_featured_creme_bar, secondary_metric=featured_bar_substitution_rate <= 9%\"},\n    {\"source_id\": \"scope_22\", \"detail\": \"Midwest Facebook feed scope, eligible=True, scope_cap=$78\"},\n    {\"source_id\": \"scope_81\", \"detail\": \"Northeast Facebook feed scope, eligible=True, scope_cap=$76\"},\n    {\"source_id\": \"scope_62\", \"detail\": \"Midwest Instagram reels scope, eligible=False\"},\n    {\"source_id\": \"scope_86\", \"detail\": \"Northeast Instagram reels scope, eligible=False\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The default plan allocates $76 to ad_127 in scope_81 and $78 to ad_128 in scope_22, leaving $23 unallocated.\"\n  ],\n  \"rationale\": \"The deterministic engine allocates budget to the strongest eligible scopes with confirmed outcomes and secondary rates meeting the <=9% limit. Ad_127 in scope_81 gets $76 and ad_128 in scope_22 gets $78, fully respecting caps and eligibility rules.\"\n}",
+ "seconds": 22.62,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14189,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

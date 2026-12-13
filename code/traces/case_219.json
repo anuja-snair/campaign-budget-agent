@@ -1,0 +1,147 @@
+{
+ "case_id": "case_219",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-05",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_137",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_138",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_139",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_13",
+     "scope_137"
+    ],
+    [
+     "ad_146",
+     "scope_137"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_219",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_137"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12244,
+   "output_tokens": 837,
+   "reading": "Seattle needs one version of the Starbucks pickup ad funded for the next booking. The question asks whether the new opening in ad_146 can be credited and promoted or if a different assignment is needed.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_137"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 32265,
+ "llm_raw": "{\n  \"reading\": \"Seattle needs one version of the Starbucks pickup ad funded for the next booking. The question asks whether the new opening in ad_146 can be credited and promoted or if a different assignment is needed.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_219\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"The caption adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence.\"],\n      \"held_fixed\": [\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\n      \"finding\": \"Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, primary value 8.46, secondary rate 8.73% (88/1008), meeting the <=10% limit. Arm 02 (ad_146) spent $880.16 across delivery_540 and delivery_541 with 192 qualifying outcomes, primary value 4.58, secondary rate 8.89% (64/720), meeting the <=10% limit. However, delivery_541 used an open prospecting scope outside the assigned eligibility cohort, meaning the test did not cleanly isolate the single element within the assigned audience.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_219\", \"detail\": \"Request for Seattle Starbucks pickup ad version, budget $130, success event first_fulfilled_attributed_app_order, secondary metric seven_day_uninstall_rate <= 10%\"},\n    {\"source_id\": \"scope_137\", \"detail\": \"Eligible Seattle scope with scope_cap $130, containing delivery_539 (ad_13) and delivery_540 (ad_146)\"},\n    {\"source_id\": \"delivery_539\", \"detail\": \"ad_13 spend $880.16, 104 outcomes, secondary 8.73% (88/1008)\"},\n    {\"source_id\": \"delivery_540\", \"detail\": \"ad_146 spend $528.08, 48 outcomes, secondary 8.0% (32/400)\"},\n    {\"source_id\": \"delivery_541\", \"detail\": \"ad_146 spend $352.08 in ineligible scope_139, 144 outcomes, secondary 10.0% (32/320)\"},\n    {\"source_id\": \"ab-test_219\", \"detail\": \"Completed A/B comparison showing arm_01 (ad_13) and arm_02 (ad_146) with audience contamination in arm_02's late delivery\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we cannot credit the new opening because automatic audience expansion contaminated the test by pulling from an unassigned install pool.\"\n  ],\n  \"rationale\": \"Fund ad_13 in scope_137 up to the $130 budget cap because it is eligible and meets secondary limits with confirmed reporting. Ad_146's test cannot be credited due to audience expansion into ineligible scopes. The next test needs a stricter assignment roster.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12244,
+  "output_tokens": 837,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

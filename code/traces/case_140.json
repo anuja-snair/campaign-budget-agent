@@ -1,0 +1,138 @@
+{
+ "case_id": "case_140",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-08",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1132",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1133",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1134",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_1133"
+    ],
+    [
+     "ad_114",
+     "scope_1133"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1133"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11192,
+   "output_tokens": 567,
+   "reading": "The question asks if delivery_2035 provides a usable benchmark and where to spend. Delivery_2035 has no report visible as of cutoff, so it is not a usable benchmark.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_113",
+     "scope": {
+      "scope_id": "scope_1133"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 29462,
+ "llm_raw": "{\n  \"reading\": \"The question asks if delivery_2035 provides a usable benchmark and where to spend. Delivery_2035 has no report visible as of cutoff, so it is not a usable benchmark.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_140\", \"detail\": \"Request budget is $145, success event is verified_first_published_working_project, secondary metric is post_publish_verification_failure_rate <= 10%.\"},\n    {\"source_id\": \"delivery_2035\", \"detail\": \"Refers to ad_113 in scope_1132 on 2026-01-07 with spend $435.24, but outcome and secondary reports have no report visible.\"},\n    {\"source_id\": \"delivery_2032\", \"detail\": \"ad_113 in scope_1133 has spend $460.86, outcome-report_4270=102, secondary-report_2092=7.32%.\"},\n    {\"source_id\": \"delivery_2033\", \"detail\": \"ad_114 in scope_1133 has spend $460.86, outcome-report_4272=78, secondary-report_2093=6.38%.\"},\n    {\"source_id\": \"delivery_2034\", \"detail\": \"ad_114 in scope_1134 has spend $542.76, outcome-report_4274=162, secondary-report_2094=7.83%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2035 is not a usable benchmark because it has no outcome or secondary reports visible as of the cutoff.\",\n    \"Spend should be allocated to scope_1133 on ad_113, which is the eligible scope meeting the criteria.\"\n  ],\n  \"rationale\": \"We fund ad_113 in scope_1133 with $145 following the default plan because it is eligible with confirmed outcomes and meets the secondary limit. Delivery_2035 is rejected as a benchmark due to missing reports.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11192,
+  "output_tokens": 567,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

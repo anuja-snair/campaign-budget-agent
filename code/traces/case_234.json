@@ -1,0 +1,138 @@
+{
+ "case_id": "case_234",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-07",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_787",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_788",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_789",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_788"
+    ],
+    [
+     "ad_114",
+     "scope_788"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_788"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11996,
+   "output_tokens": 538,
+   "reading": "The request asks where the next spend should be backed by the most efficient qualified delivery for verified first published working projects. The trap is to look at ineligible scopes or scopes with $0 caps like scope_787.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_788"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 31136,
+ "llm_raw": "{\n  \"reading\": \"The request asks where the next spend should be backed by the most efficient qualified delivery for verified first published working projects. The trap is to look at ineligible scopes or scopes with $0 caps like scope_787.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_234\", \"detail\": \"Budget is $145, objective is cost_per_outcome, success_event is verified_first_published_working_project, secondary_metric is post_publish_verification_failure_rate <= 10%.\"},\n    {\"source_id\": \"scope_788\", \"detail\": \"Eligible scope with scope_cap=$145. Ad ad_114 qualifies with primary 5.25 USD/outcome and secondary 6.67%.\"},\n    {\"source_id\": \"scope_787\", \"detail\": \"Eligible scope with scope_cap=$0, cannot be funded.\"},\n    {\"source_id\": \"scope_789\", \"detail\": \"Ineligible scope (eligible=False), cannot be funded.\"},\n    {\"source_id\": \"outcome-report_3207\", \"detail\": \"Ad ad_114 in scope_788 yielded 230 outcomes reported on 2025-11-30.\"},\n    {\"source_id\": \"secondary-report_1594\", \"detail\": \"Ad ad_114 in scope_788 secondary failure rate is 30/450 = 6.67% (meets <=10%).\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed in scope_788 using ad_114.\"\n  ],\n  \"rationale\": \"Scope_788 is eligible and has a $145 cap, while scope_787 has a $0 cap and scope_789 is ineligible. Within scope_788, ad_114 qualifies with a lower cost per outcome ($5.25) than ad_113 ($12.08) and meets the secondary failure rate limit (6.67% <= 10%).\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11996,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

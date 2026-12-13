@@ -1,0 +1,148 @@
+{
+ "case_id": "case_342",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-25",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_859",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_860",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_861",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_102",
+     "scope_860"
+    ],
+    [
+     "ad_101",
+     "scope_860"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_860"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8735,
+   "output_tokens": 459,
+   "reading": "The question asks where to fund the next spend for the most efficient qualified delivery of fulfilled paid featured-drink orders. The default plan allocates the $135 budget to ad_101 at scope_860.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_860"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 20888,
+ "llm_raw": "{\n  \"reading\": \"The question asks where to fund the next spend for the most efficient qualified delivery of fulfilled paid featured-drink orders. The default plan allocates the $135 budget to ad_101 at scope_860.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_342\", \"detail\": \"Request for case_342 with budget $135, objective cost_per_outcome, success event fulfilled_paid_featured_tiramisu_drink_order, secondary metric paid_pickup_cancellation_rate <= 8%\"},\n    {\"source_id\": \"scope_860\", \"detail\": \"Eligible scope with cap $135, ad_101 primary 6.62, secondary 5.58% meets limit\"},\n    {\"source_id\": \"outcome-report_3435\", \"detail\": \"ad_101 outcomes 152 in scope_860\"},\n    {\"source_id\": \"secondary-report_1702\", \"detail\": \"ad_101 secondary rate 5.58% in scope_860\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend of $135 should be backed by ad_101 at scope_860 (US | Los Angeles | Facebook | desktop | web) as it provides the most efficient qualified delivery at a primary cost of $6.62 per outcome.\"\n  ],\n  \"rationale\": \"Fund ad_101 at scope_860 with the full $135 budget because it is an eligible scope with a confirmed primary cost of $6.62 and a secondary cancellation rate of 5.58%, meeting the <=8% limit. Other scopes either have higher costs, are ineligible, or lack available cap capacity.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8735,
+  "output_tokens": 459,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

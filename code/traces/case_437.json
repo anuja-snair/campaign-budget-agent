@@ -1,0 +1,153 @@
+{
+ "case_id": "case_437",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-08",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_237",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_238",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_127",
+     "scope_237"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_437",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_237"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8560,
+   "output_tokens": 905,
+   "reading": "The request asks to evaluate the A/B test results for ad_183 (the treatment) to determine if it can be deployed in the Northeast, but the treatment's secondary metric report is pending and will not settle until after the decision deadline.",
+   "exclusions": [
+    {
+     "ad_id": "ad_183",
+     "scope_id": "scope_237",
+     "reason": "Secondary metric report (secondary-report_788) is pending and settles on 2026-05-13, which is after the 2026-05-12 decision deadline.",
+     "source_id": "delivery_691"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_237"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_183",
+     "scope_237"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:30",
+ "packet_chars": 21127,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the A/B test results for ad_183 (the treatment) to determine if it can be deployed in the Northeast, but the treatment's secondary metric report is pending and will not settle until after the decision deadline.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_183\",\n      \"scope_id\": \"scope_237\",\n      \"reason\": \"Secondary metric report (secondary-report_788) is pending and settles on 2026-05-13, which is after the 2026-05-12 decision deadline.\",\n      \"source_id\": \"delivery_691\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_437\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm 01 (ad_127) is confirmed with a primary value of 5.83 and a secondary rate of 8.79% (meets <=10%). Arm 02 (ad_183) has a confirmed primary value of 3.55 but a pending secondary metric (secondary-report_788), preventing a conclusive comparison before the deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_437\",\n      \"detail\": \"Request specifies success_event as retained_order_with_featured_creme_bar and secondary_metric as featured_bar_substitution_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_237\",\n      \"detail\": \"Scope cap is $160; ad_127 is eligible and meets secondary criteria (8.79% <= 10%).\"\n    },\n    {\n      \"source_id\": \"delivery_691\",\n      \"detail\": \"ad_183 secondary-report_788 is PENDING, settling 2026-05-13, which exceeds the 2026-05-12 decision deadline.\"\n    },\n    {\n      \"source_id\": \"ab-test_437\",\n      \"detail\": \"Comparison confirms ad_127 (Arm 01) meets secondary criteria, while ad_183 (Arm 02) remains unverified.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope_id\": \"scope_237\",\n      \"cushion_to_limit_pp\": 1.21\n    }\n  ],\n  \"answers\": [\n    \"The team cannot apply the proposed creative edit (ad_183) in the Northeast because the secondary metric report is pending and will not settle until after the decision deadline.\"\n  ],\n  \"rationale\": \"Ad_127 is the only eligible ad with a confirmed secondary metric meeting the 10% limit. Ad_183 is excluded because its secondary metric report is pending until 2026-05-13, missing the 2026-05-12 deadline. The plan continues funding ad_127 in scope_237 up to the $160 cap.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 17225,
+  "output_tokens": 2004,
+  "thinking_tokens": 254,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "case_id": "case_516",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1325",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1326",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_1325"
+    ],
+    [
+     "ad_11",
+     "scope_1325"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_1325"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5686,
+   "output_tokens": 823,
+   "reading": "The request asks to fund an ad in scope_1325 that meets the specific AirPods Max 2 creative requirement; ad_11 is the only eligible candidate that satisfies this, while ad_09 fails the creative requirement.",
+   "exclusions": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_1325",
+     "reason": "Creative does not feature AirPods Max 2 as required for placement approval.",
+     "source_id": "delivery_2298"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_1325",
+     "verdict": "uphold",
+     "evidence": "The creative for ad_09 features the Apple Watch Series 12, not the AirPods Max 2 required by the placement approval guidelines.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_1325"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_09",
+     "scope_1325"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 12603,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund an ad in scope_1325 that meets the specific AirPods Max 2 creative requirement; ad_11 is the only eligible candidate that satisfies this, while ad_09 fails the creative requirement.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_09\",\n      \"scope_id\": \"scope_1325\",\n      \"reason\": \"Creative does not feature AirPods Max 2 as required for placement approval.\",\n      \"source_id\": \"delivery_2298\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Prepend 'Check holiday pickup availability for this item before you order.' to the existing copy.\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2...\",\n      \"reason\": \"The current copy lacks the urgency of holiday pickup availability, which is a key driver for gifting shoppers in this window.\",\n      \"source_id\": \"case_516\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_516\",\n      \"detail\": \"Request requires AirPods Max 2 creative for placement approval in scope_1325.\"\n    },\n    {\n      \"source_id\": \"scope_1325\",\n      \"detail\": \"Scope cap is $125.\"\n    },\n    {\n      \"source_id\": \"delivery_2299\",\n      \"detail\": \"ad_11 in scope_1325: 170 outcomes, 2.94% secondary rate (15/510), meets <=6% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2298\",\n      \"detail\": \"ad_09 in scope_1325: 170 outcomes, 4.17% secondary rate (20/480), meets <=6% limit but fails creative requirement.\"\n    },\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Creative description confirms AirPods Max 2 imagery.\"\n    },\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"Creative description confirms Apple Watch Series 12 imagery.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1325\",\n      \"secondary_rate_pct\": 2.94,\n      \"cushion_to_limit_pp\": 3.06\n    }\n  ],\n  \"answers\": [\n    \"Fund ad_11 in scope_1325 as it is the only ad meeting the AirPods Max 2 creative requirement.\",\n    \"Exclude ad_09 from scope_1325 because it features an Apple Watch rather than the required AirPods Max 2.\",\n    \"Holiday pickup availability should lead the ad copy to better serve gifting shoppers.\"\n  ],\n  \"rationale\": \"ad_11 is the only eligible ad in scope_1325 that meets the mandatory AirPods Max 2 creative requirement and the secondary metric limit. ad_09 is excluded for failing the creative requirement. Adding holiday pickup availability to the copy is recommended to improve relevance for the December gifting window.\"\n}",
+ "seconds": 21.85,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 8708,
+  "output_tokens": 923,
+  "thinking_tokens": 1230,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "case_id": "case_358",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-13",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_509",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_510",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_140",
+     "scope_509"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_509"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7056,
+   "output_tokens": 635,
+   "reading": "The question asks which GitHub creative to extend for developers in the Northeast under scope_509. Ad_140 meets the 82% quality floor (84.44%) and is eligible, whereas ad_139 fails (78.16%).",
+   "exclusions": [
+    {
+     "ad_id": "ad_139",
+     "scope_id": "scope_509",
+     "reason": "Secondary metric 78.16% is below the required 82.0%",
+     "source_id": "secondary-report_2520"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_509"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_139",
+     "scope_509"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 17405,
+ "llm_raw": "{\n  \"reading\": \"The question asks which GitHub creative to extend for developers in the Northeast under scope_509. Ad_140 meets the 82% quality floor (84.44%) and is eligible, whereas ad_139 fails (78.16%).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_139\",\n      \"scope_id\": \"scope_509\",\n      \"reason\": \"Secondary metric 78.16% is below the required 82.0%\",\n      \"source_id\": \"secondary-report_2520\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_358\",\n      \"detail\": \"Request for case_358 with budget $130, success_event first_verified_assigned_workflow_after_install, secondary_metric correct_practice_org_share_of_workflow_starts >= 82%\"\n    },\n    {\n      \"source_id\": \"scope_509\",\n      \"detail\": \"Eligible scope in US Northeast with scope cap $130\"\n    },\n    {\n      \"source_id\": \"secondary-report_2520\",\n      \"detail\": \"ad_139 secondary metric is 78.16% (68/87), failing the 82% limit\"\n    },\n    {\n      \"source_id\": \"secondary-report_2521\",\n      \"detail\": \"ad_140 secondary metric is 84.44% (76/90), meeting the >=82% limit\"\n    },\n    {\n      \"source_id\": \"outcome-report_2265\",\n      \"detail\": \"ad_140 primary outcomes count is 90\"\n    },\n    {\n      \"source_id\": \"outcome-report_2263\",\n      \"detail\": \"ad_139 primary outcomes count is 120\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Extend ad_140 for developers in the Northeast as it is the only creative meeting the 82% practice workspace quality floor.\"\n  ],\n  \"rationale\": \"Ad_140 is funded in scope_509 with $130 because it meets the 82% secondary quality floor with an 84.44% audited rate. Ad_139 is excluded due to failing the secondary metric at 78.16%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7056,
+  "output_tokens": 635,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

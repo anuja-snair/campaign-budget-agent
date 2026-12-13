@@ -1,0 +1,137 @@
+{
+ "case_id": "case_176",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-28",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1154",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1155",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_1154"
+    ],
+    [
+     "ad_42",
+     "scope_1154"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1154"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11264,
+   "output_tokens": 869,
+   "reading": "The request asks whether Google Pixel's engagement data in delivery_2064 can set an engagement target for the next creative test, which client spend makes sense for retained Fold8 switcher orders, one peer creative idea, and the counting rule. The trap is using peer data or ineligible scopes to fund ads.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1154"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 32411,
+ "llm_raw": "{\n  \"reading\": \"The request asks whether Google Pixel's engagement data in delivery_2064 can set an engagement target for the next creative test, which client spend makes sense for retained Fold8 switcher orders, one peer creative idea, and the counting rule. The trap is using peer data or ineligible scopes to fund ads.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"messaging and ecosystem compatibility\",\n      \"proposed_change\": \"Introduce a smartwatch notification or glowing highlight element inspired by Pixel's HiLight messaging feature to showcase cross-platform connectivity.\",\n      \"reference\": \"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\",\n      \"reason\": \"Pixel ad_44 successfully leverages messaging feature previews with engaging visual cues like the 'You're glowing' smartwatch notification.\",\n      \"source_id\": \"delivery_2064\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_176\", \"detail\": \"Request parameters including budget $160, objective cost_per_outcome, success event retained_eligible_fold8_switcher_order, and secondary metric eligible_fold8_return_rate <= 10%\"},\n    {\"source_id\": \"scope_1154\", \"detail\": \"Eligible scope with scope_cap $160 containing ad_41 and ad_42\"},\n    {\"source_id\": \"outcome-report_4331\", \"detail\": \"Confirmed outcomes (195) for ad_41 in scope_1154 reported on 2026-03-25\"},\n    {\"source_id\": \"secondary-report_2116\", \"detail\": \"Confirmed secondary return rate (7.69%) for ad_41 in scope_1154 meeting the <=10% limit\"},\n    {\"source_id\": \"delivery_2064\", \"detail\": \"Google Pixel reference delivery showing 6210 engagement interactions\"}\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope_id\": \"scope_1154\",\n      \"outcomes_per_100_usd\": 16.18\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope_id\": \"scope_1154\",\n      \"outcomes_per_100_usd\": 11.86\n    }\n  ],\n  \"answers\": [\n    \"Google Pixel engagement data from delivery_2064 cannot directly set an engagement target because engagement is not the campaign's success event.\",\n    \"Client spend of $160 makes sense for ad_41 in scope_1154 based on its lower cost per outcome ($6.18 vs $8.43 for ad_42).\",\n    \"Inspired by ad_44, we suggest incorporating a smartwatch notification or visual messaging preview into future creatives.\",\n    \"Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.\"\n  ],\n  \"rationale\": \"Ad_41 is funded in scope_1154 up to the $160 scope cap because it delivers a lower cost per retained Fold8 switcher order ($6.18) than ad_42 ($8.43) while meeting the secondary return rate limit of 7.69%. Google Pixel metrics from delivery_2064 are external and cannot set targets for Samsung's conversion objective.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11264,
+  "output_tokens": 869,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

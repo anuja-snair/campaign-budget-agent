@@ -1,0 +1,179 @@
+{
+ "case_id": "case_20",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-27",
+   "budget": 191.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_09",
+     "eligible": 1,
+     "cap": 74.0
+    },
+    {
+     "scope_id": "scope_18",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_34",
+     "eligible": 1,
+     "cap": 94.0
+    },
+    {
+     "scope_id": "scope_78",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_87",
+     "scope_09"
+    ],
+    [
+     "ad_89",
+     "scope_09"
+    ],
+    [
+     "ad_86",
+     "scope_09"
+    ],
+    [
+     "ad_87",
+     "scope_34"
+    ],
+    [
+     "ad_89",
+     "scope_34"
+    ],
+    [
+     "ad_86",
+     "scope_34"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_34"
+     },
+     "allocation_usd": 94
+    },
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_09"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 23
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 12077,
+   "output_tokens": 535,
+   "reading": "Flipkart wants to evaluate payday ads performance after order starts in Hyderabad and Pune. Only eligible scopes with confirmed primary and secondary metrics can be funded, respecting the budget and caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_34"
+     },
+     "allocation_usd": 94
+    },
+    {
+     "ad_variant_id": "ad_87",
+     "scope": {
+      "scope_id": "scope_09"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 23,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:50",
+ "packet_chars": 28276,
+ "llm_raw": "{\n  \"reading\": \"Flipkart wants to evaluate payday ads performance after order starts in Hyderabad and Pune. Only eligible scopes with confirmed primary and secondary metrics can be funded, respecting the budget and caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_20\", \"detail\": \"Request for case_20 with budget $191.0, success event first_paid_delivered_eligible_app_order, secondary metric first_delivery_failure_rate <= 11%\"},\n    {\"source_id\": \"scope_09\", \"detail\": \"Pune eligible scope cap $74, ad_87 qualifies with spend $64, 18 outcomes, secondary 5.26%\"},\n    {\"source_id\": \"scope_34\", \"detail\": \"Hyderabad eligible scope cap $94, ad_87 qualifies with spend $56, 20 outcomes, secondary 4.76%\"},\n    {\"source_id\": \"delivery_328\", \"detail\": \"ad_87 on scope_09 delivered spend $64, 52 order starts, 18 outcomes\"},\n    {\"source_id\": \"delivery_318\", \"detail\": \"ad_87 on scope_34 delivered spend $56, 37 order starts, 20 outcomes\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 87 achieved 52 order starts in Pune (scope_09) with 18 delivered orders (34.6% delivery share of observed order starts) and 37 order starts in Hyderabad (scope_34) with 20 delivered orders (54.1% delivery share).\",\n    \"The two bookings fund ad_87 for $74 in scope_09 (Pune) and $94 in scope_34 (Hyderabad).\"\n  ],\n  \"rationale\": \"Funded ad_87 in scope_09 ($74) and scope_34 ($94) as they are eligible, meet the secondary failure rate limit, and provide the best cost per outcome. Other ads either failed the secondary limit or were in ineligible scopes. Remaining budget of $23 stays unallocated.\"\n}",
+ "seconds": 22.83,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12077,
+  "output_tokens": 535,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

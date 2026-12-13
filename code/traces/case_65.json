@@ -1,0 +1,127 @@
+{
+ "case_id": "case_65",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-09",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_347",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_348",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_347"
+    ],
+    [
+     "ad_61",
+     "scope_347"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_347"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 3865,
+   "output_tokens": 644,
+   "reading": "The client asks why scheduled announcements differ from final results, which happens because scheduled posts take time to settle and confirm. The remaining $135 should fund ad_58 in scope_347, which has the lowest cost per outcome ($4.36).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_347"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 5921,
+ "llm_raw": "{\n  \"reading\": \"The client asks why scheduled announcements differ from final results, which happens because scheduled posts take time to settle and confirm. The remaining $135 should fund ad_58 in scope_347, which has the lowest cost per outcome ($4.36).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_65\", \"detail\": \"Budget is $135, objective is cost_per_outcome, success_event is first_confirmed_two_channel_cross_post, secondary_metric is two_channel_publication_failure_rate <= 12%\"},\n    {\"source_id\": \"scope_347\", \"detail\": \"Eligible scope with cap $135, containing ad_58 ($4.36 primary cost, 9.38% secondary) and ad_61 ($5.90 primary cost, 9.3% secondary)\"},\n    {\"source_id\": \"delivery_840\", \"detail\": \"ad_58 in scope_347 yielded 288 scheduled announcements and 69 confirmed outcomes by cutoff\"},\n    {\"source_id\": \"outcome-report_1686\", \"detail\": \"69 confirmed outcomes reported for ad_58 on 2026-04-01\"},\n    {\"source_id\": \"secondary-report_909\", \"detail\": \"Secondary failure rate for ad_58 is 9.38% (27/288), meeting the <=12% limit\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_347\", \"outcomes_per_100_usd\": 22.94},\n    {\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_347\", \"outcomes_per_100_usd\": 16.96}\n  ],\n  \"answers\": [\n    \"Announcements scheduled differ from final results because scheduled posts require time to settle and confirm across both channels.\",\n    \"The next $135 should go to ad_58 in scope_347, which achieved the lowest cost per outcome at $4.36.\"\n  ],\n  \"rationale\": \"Allocate the remaining $135 to ad_58 in scope_347 because it delivers the best primary cost ($4.36 per outcome) while safely meeting the secondary failure rate limit (9.38% against 12%). Ad_61 is less efficient ($5.90), and scope_348 is ineligible.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 3865,
+  "output_tokens": 644,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

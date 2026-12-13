@@ -1,0 +1,128 @@
+{
+ "case_id": "case_139",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-24",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_386",
+     "eligible": 1,
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_42",
+     "scope_386"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_85"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_386"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10915,
+   "output_tokens": 556,
+   "reading": "The question asks if we can commit the remaining $160 today for case_139, noting the stakeholder's request for retained Fold8 switcher orders and the requirement of at least 9 confirmed outcomes before funding an unproven option. Ad_42 has 11 confirmed outcomes and meets the secondary limit, whereas ad_41 has pending outcomes.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_386"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:37",
+ "packet_chars": 31653,
+ "llm_raw": "{\n  \"reading\": \"The question asks if we can commit the remaining $160 today for case_139, noting the stakeholder's request for retained Fold8 switcher orders and the requirement of at least 9 confirmed outcomes before funding an unproven option. Ad_42 has 11 confirmed outcomes and meets the secondary limit, whereas ad_41 has pending outcomes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_139\", \"detail\": \"Request case ID with budget $160, objective cost_per_outcome, success_event retained_eligible_fold8_switcher_order, secondary metric eligible_fold8_return_rate <= 10%\"},\n    {\"source_id\": \"scope_386\", \"detail\": \"Eligible scope with cap $160\"},\n    {\"source_id\": \"ad-limit_85\", \"detail\": \"Active ad limit on ad_42 max $80\"},\n    {\"source_id\": \"outcome-report_1831\", \"detail\": \"Confirmed 11 outcomes for ad_42 on scope_386\"},\n    {\"source_id\": \"secondary-report_971\", \"detail\": \"Secondary return rate 7.41% for ad_42, meeting <=10%\"},\n    {\"source_id\": \"outcome-report_1832\", \"detail\": \"Pending outcomes for ad_41 on scope_386\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_386\", \"outcomes_per_100_usd\": 15.11}\n  ],\n  \"answers\": [\n    \"Yes, we can commit the $160 budget by funding ad_42 up to its $80 active limit in scope_386, while ad_41 remains unproven due to pending outcomes.\"\n  ],\n  \"rationale\": \"Ad_42 meets all eligibility criteria with 11 confirmed outcomes and a 7.41% return rate, satisfying the active ad limit of $80. Ad_41 has pending outcome reports and does not qualify today. The default plan correctly allocates $80 to ad_42.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10915,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

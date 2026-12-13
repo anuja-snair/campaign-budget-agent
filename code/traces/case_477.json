@@ -1,0 +1,179 @@
+{
+ "case_id": "case_477",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-04",
+   "budget": 130.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_568",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_569",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_13",
+     "scope_568"
+    ],
+    [
+     "ad_12",
+     "scope_568"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_719",
+    "ad-limit_721"
+   ],
+   "ignored": [
+    "ad-limit_720"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_13",
+     "scope": {
+      "scope_id": "scope_568"
+     },
+     "allocation_usd": 57
+    },
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_568"
+     },
+     "allocation_usd": 73
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 2612,
+   "output_tokens": 732,
+   "reading": "The request asks to select one of two fixed Starbucks pickup bookings in Seattle to maximize fulfilled first app orders, using a specific projection formula, while respecting the uninstall ceiling.",
+   "exclusions": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_568",
+     "reason": "Seattle has two fixed bookings but only one can be reserved; ad_12 is projected to support more outcomes (18) than ad_13 (12).",
+     "source_id": "case_477"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_568",
+     "verdict": "uphold",
+     "evidence": "The client request requires selecting the block expected to support the most fulfilled first app orders. For ad_12: ($116 / $1183.49) * 187 = 18.33, which rounds down to 18. For ad_13: ($57 / $1183.49) * 253 = 12.18, which rounds down to 12. Since ad_12 is projected to support more outcomes (18) than ad_13 (12), and only one booking can be reserved, the exclusion of ad_13 is correct.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_568"
+     },
+     "allocation_usd": 116
+    }
+   ],
+   "unallocated": 14,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_13",
+     "scope_568"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:37",
+ "packet_chars": 29973,
+ "llm_raw": "{\n  \"reading\": \"The request asks to select one of two fixed Starbucks pickup bookings in Seattle to maximize fulfilled first app orders, using a specific projection formula, while respecting the uninstall ceiling.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_13\",\n      \"scope_id\": \"scope_568\",\n      \"reason\": \"Seattle has two fixed bookings but only one can be reserved; ad_12 is projected to support more outcomes (18) than ad_13 (12).\",\n      \"source_id\": \"case_477\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_477\",\n      \"detail\": \"Request specifies Seattle has two fixed bookings and can reserve only one, and defines the projection formula: (quoted budget / historical spend) * historical outcomes.\"\n    },\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"Ad_12 active limit is $116; historical spend $1183.49, outcomes 187. Projection: ($116 / $1183.49) * 187 = 18.32, rounded to 18.\"\n    },\n    {\n      \"source_id\": \"ad-limit_721\",\n      \"detail\": \"Ad_13 active limit is $57; historical spend $1183.49, outcomes 253. Projection: ($57 / $1183.49) * 253 = 12.18, rounded to 12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1248\",\n      \"detail\": \"Ad_12 secondary rate 7.14% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1247\",\n      \"detail\": \"Ad_13 secondary rate 7.89% (<= 10% limit).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_568\",\n      \"projected_outcomes\": 18\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_568\",\n      \"projected_outcomes\": 12\n    }\n  ],\n  \"answers\": [\n    \"Ad_12 is the selected block as it is projected to support 18 fulfilled first app orders, compared to 12 for ad_13.\"\n  ],\n  \"rationale\": \"Ad_12 is selected because it supports more projected outcomes (18) than ad_13 (12) based on the required calculation. Both ads meet the secondary uninstall rate limit of 10%, but only one booking slot is available in Seattle.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to select one of two available Starbucks pickup bookings in Seattle to maximize fulfilled first app orders, subject to a $130 budget and a 10% uninstall ceiling.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_13\",\n      \"scope_id\": \"scope_568\",\n      \"reason\": \"Seattle has two fixed bookings but only one can be reserved; ad_12 is projected to deliver more outcomes (18) than ad_13 (12).\",\n      \"source_id\": \"case_477\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_477\",\n      \"detail\": \"Budget is $130; ad_12 is the selected block at $116, leaving $14 unallocated.\"\n    },\n    {\n      \"source_id\": \"delivery_1179\",\n      \"detail\": \"ad_12 historical performance: 187 outcomes from $1183.49 spend, 7.14% uninstall rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1178\",\n      \"detail\": \"ad_13 historical performance: 253 outcomes from $1183.49 spend, 7.89% uninstall rate.\"\n    },\n    {\n      \"source_id\": \"ad-limit_719\",\n      \"detail\": \"ad_12 limit is $116.\"\n    },\n    {\n      \"source_id\": \"ad-limit_721\",\n      \"detail\": \"ad_13 limit is $57.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_568\",\n      \"projected_outcomes\": 18\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_568\",\n      \"projected_outcomes\": 12\n    }\n  ],\n  \"answers\": [\n    \"The block for ad_12 is selected as it is projected to support 18 fulfilled first app orders, compared to 12 for ad_13.\"\n  ],\n  \"rationale\": \"Ad_12 is selected because it is projected to deliver more outcomes (18) than ad_13 (12) based on the provided formula. Ad_13 is excluded to comply with the constraint of reserving only one of the two available blocks. Both ads meet the secondary uninstall rate limit of 10%.\"\n}",
+ "seconds": 69.97,
+ "used_model": true,
+ "usage": {
+  "calls": 4,
+  "input_tokens": 33164,
+  "output_tokens": 2315,
+  "thinking_tokens": 35217,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

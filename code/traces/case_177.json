@@ -1,0 +1,130 @@
+{
+ "case_id": "case_177",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_408",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_408"
+    ],
+    [
+     "ad_51",
+     "scope_408"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_89"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_408"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7926,
+   "output_tokens": 785,
+   "reading": "The user asks if we can commit the last $125 today for campaign_11 in scope_408, respecting the budget, eligibility, ad limits, and secondary metric constraints. The deterministic plan allocates the full $125 to ad_50.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_408"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 21534,
+ "llm_raw": "{\n  \"reading\": \"The user asks if we can commit the last $125 today for campaign_11 in scope_408, respecting the budget, eligibility, ad limits, and secondary metric constraints. The deterministic plan allocates the full $125 to ad_50.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_177\",\n      \"detail\": \"Request for committing the last $125 today with objective net_value and secondary metric late_gift_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_408\",\n      \"detail\": \"Eligible scope with scope_cap=$125 containing ad_50 (active limit None, spend $119.68, outcomes=22) and ad_51 (active limit $62, spend $119.68, outcomes=13).\"\n    },\n    {\n      \"source_id\": \"delivery_935\",\n      \"detail\": \"ad_50 delivery on 2026-12-05 with spend $119.68, 99 playset orders, and 22 confirmed outcomes via outcome-report_1911.\"\n    },\n    {\n      \"source_id\": \"delivery_936\",\n      \"detail\": \"ad_51 delivery on 2026-12-05 with spend $119.68, 88 playset orders, and 13 confirmed outcomes via outcome-report_1909.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1004\",\n      \"detail\": \"ad_50 secondary metric late_gift_delivery_rate is 6.06% (6/99), meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1005\",\n      \"detail\": \"ad_51 secondary metric late_gift_delivery_rate is 5.68% (5/88), meeting the <=8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_408\",\n      \"outcomes_per_100_usd\": 18.38\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_408\",\n      \"outcomes_per_100_usd\": 10.86\n    }\n  ],\n  \"answers\": [\n    \"Yes, we can commit the last $125 today to ad_50 in scope_408, as it is fully eligible and meets all constraints.\"\n  ],\n  \"rationale\": \"Ad_50 in scope_408 is fully eligible with confirmed outcomes and secondary metrics well within the 8% limit, generating 22 outcomes for $119.68 spend. Ad_51 is constrained by an active ad limit of $62. Therefore, the remaining $125 budget is allocated entirely to ad_50.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7926,
+  "output_tokens": 785,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

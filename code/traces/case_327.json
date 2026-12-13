@@ -1,0 +1,130 @@
+{
+ "case_id": "case_327",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-17",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_492",
+     "eligible": 1,
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_86",
+     "scope_492"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_104"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_492"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6755,
+   "output_tokens": 573,
+   "reading": "The user asks if we can commit the remaining $120 budget today, but scope_492 has a shared cap of $120 and ad_86 already has an active limit of $60 which leaves only $60 available for funding under current limits.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_492"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 15897,
+ "llm_raw": "{\n  \"reading\": \"The user asks if we can commit the remaining $120 budget today, but scope_492 has a shared cap of $120 and ad_86 already has an active limit of $60 which leaves only $60 available for funding under current limits.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_327\",\n      \"detail\": \"Requested budget is $120 with success event first_paid_delivered_eligible_app_order and secondary metric first_order_delivery_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_492\",\n      \"detail\": \"Scope cap is $120.\"\n    },\n    {\n      \"source_id\": \"ad-limit_104\",\n      \"detail\": \"ad_86 active limit is max $60.\"\n    },\n    {\n      \"source_id\": \"delivery_1064\",\n      \"detail\": \"ad_85 outcome report outcome-report_2206 is PENDING (settles 2026-11-21) and cannot be used today.\"\n    },\n    {\n      \"source_id\": \"delivery_1065\",\n      \"detail\": \"ad_86 has confirmed outcomes=13 and secondary rate 8.22% <= 10%, qualifying it for funding up to its $60 limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_492\",\n      \"outcomes_per_100_usd\": 15.81\n    }\n  ],\n  \"answers\": [\n    \"No, we cannot commit the full $120 today because ad_86 is capped at $60 by its active limit, leaving only $60 fundable under current constraints.\"\n  ],\n  \"rationale\": \"We fund ad_86 up to its $60 active limit because it meets all criteria with confirmed outcomes and a passing secondary rate. ad_85 is rejected today due to pending outcome reports. The remaining $60 of the requested $120 cannot be allocated due to the ad-level cap.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6755,
+  "output_tokens": 573,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

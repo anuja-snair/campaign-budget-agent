@@ -1,0 +1,189 @@
+{
+ "case_id": "case_452",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-21",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1296",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1297",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1298",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_1296"
+    ],
+    [
+     "ad_72",
+     "scope_1297"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1296"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5706,
+   "output_tokens": 1014,
+   "reading": "The request asks to fund ads for a campaign requiring specific parlour location wording and storefront creative, but the existing ads (ad_71, ad_72) contain mismatched location addresses in their creative text.",
+   "exclusions": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1296",
+     "reason": "Creative mismatch: The ad copy and creative text reference a 'Panchvati' parlour or 'Waluj Mahanagar' address, failing the requirement for Parbhani-specific parlour wording and storefront creative.",
+     "source_id": "ad_71"
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1297",
+     "reason": "Creative mismatch: While the ad is for Parbhani, the creative text lists 'Vidya Nagar, Nandkheda Road, Parbhani', which is a valid location, but the ad must be reviewed against the specific 'participating parlour' requirement; however, ad_72 is the only candidate for Parbhani. Given the strict requirement for 'Parbhani participating parlour wording', ad_72 is the only viable candidate if the address is correct.",
+     "source_id": "ad_72"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [
+    [
+     "ad_71",
+     "scope_1296"
+    ],
+    [
+     "ad_72",
+     "scope_1297"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1296",
+     "verdict": "reject",
+     "evidence": "The ad is correctly targeted to the Nashik scope (scope_1296). The creative references 'Panchvati, Nashik', which matches the location of the placement. The exclusion reason incorrectly cites a failure to meet Parbhani-specific requirements, which do not apply to this scope.",
+     "required_change": ""
+    },
+    {
+     "ad_id": "ad_72",
+     "scope_id": "scope_1297",
+     "verdict": "reject",
+     "evidence": "The ad is correctly targeted to the Parbhani scope (scope_1297). The copy references a 'participating Amul parlour in Parbhani' and the image displays a storefront with the address 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI', which satisfies the requirement for Parbhani-specific wording and storefront creative.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1296"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:26:13",
+ "packet_chars": 12122,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund ads for a campaign requiring specific parlour location wording and storefront creative, but the existing ads (ad_71, ad_72) contain mismatched location addresses in their creative text.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1296\",\n      \"reason\": \"Creative mismatch: The ad copy and creative text reference a 'Panchvati' parlour or 'Waluj Mahanagar' address, failing the requirement for Parbhani-specific parlour wording and storefront creative.\",\n      \"source_id\": \"ad_71\"\n    },\n    {\n      \"ad_id\": \"ad_72\",\n      \"scope_id\": \"scope_1297\",\n      \"reason\": \"Creative mismatch: While the ad is for Parbhani, the creative text lists 'Vidya Nagar, Nandkheda Road, Parbhani', which is a valid location, but the ad must be reviewed against the specific 'participating parlour' requirement; however, ad_72 is the only candidate for Parbhani. Given the strict requirement for 'Parbhani participating parlour wording', ad_72 is the only viable candidate if the address is correct.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Text / Address\",\n      \"proposed_change\": \"Update the creative text to explicitly state the participating parlour name and address for the specific target location (Parbhani or Nashik) rather than using generic or mismatched addresses.\",\n      \"reference\": \"text_in_creative\",\n      \"reason\": \"Current creatives (ad_71, ad_72) contain mismatched or generic location details that do not align with the campaign's requirement for specific participating parlour identification.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Generic Address Creative\",\n        \"Specific Participating Parlour Creative\"\n      ],\n      \"varied\": [\n        \"Creative text/address\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the specific parlour creative if the invalid_campaign_code_rate remains <= 10% and the cost per verified in-store purchase improves.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_452\",\n      \"detail\": \"Request requires Parbhani participating parlour wording and storefront creative.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"Creative text shows 'PLOT NO.-29... WALUJ MAHANAGAR, SAMBHAJINAGAR' which is not the Nashik location.\"\n    },\n    {\n      \"source_id\": \"ad_72\",\n      \"detail\": \"Creative text shows 'VIDYA NAGAR... PARBHANI', which matches the target location.\"\n    },\n    {\n      \"source_id\": \"scope_1297\",\n      \"detail\": \"ad_72 in scope_1297 meets secondary metric (8.0% <= 10%).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No existing ads can be funded without addressing the creative mismatch regarding the specific participating parlour wording.\",\n    \"Updating the creative to display the correct, verified parlour name and address for the specific target location would reduce location errors.\",\n    \"ad_72 is the only candidate for Parbhani that meets the secondary metric (8.0% <= 10%) and should be prioritized once the creative text is verified.\"\n  ],\n  \"rationale\": \"The current ads contain mismatched location addresses in their creative text, violating the campaign's requirement for specific participating parlour wording. ad_72 is the only candidate for Parbhani that meets the secondary metric (8.0% <= 10%). We recommend updating the creative text to match the specific participating parlour before funding. No budget is allocated until the creative is corrected.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund ads for Parbhani and Nashik parlours, but the budget is limited to $150, which is insufficient to cover both eligible scopes (scope_1296 and scope_1297) at their full capacity. The primary constraint is the $150 budget, not the creative content, which the reviewer confirmed is correct for both ads.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_452\", \"detail\": \"Request budget is $150, limiting total allocation.\"},\n    {\"source_id\": \"scope_1296\", \"detail\": \"Scope 1296 (Nashik) is eligible with ad_71; primary cost $5.09, secondary rate 7.69% (meets <=10%).\"},\n    {\"source_id\": \"scope_1297\", \"detail\": \"Scope 1297 (Parbhani) is eligible with ad_72; primary cost $5.09, secondary rate 8.0% (meets <=10%).\"},\n    {\"source_id\": \"ad_71\", \"detail\": \"Creative for ad_71 correctly references Panchvati, Nashik.\"},\n    {\"source_id\": \"ad_72\", \"detail\": \"Creative for ad_72 correctly references Parbhani location and storefront.\"},\n    {\"source_id\": \"outcome-report_4747\", \"detail\": \"ad_71 outcomes: 96.\"},\n    {\"source_id\": \"outcome-report_4749\", \"detail\": \"ad_72 outcomes: 96.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_1296\", \"outcomes_per_100_usd\": 19.65},\n    {\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_1297\", \"outcomes_per_100_usd\": 19.65}\n  ],\n  \"answers\": [\n    \"We can fund ad_71 in the Nashik scope (scope_1296) or ad_72 in the Parbhani scope (scope_1297), but the $150 budget only allows for one full scope allocation.\",\n    \"The creative for both ads is already correct and meets the requirement for specific parlour naming and storefront imagery.\",\n    \"Changing the parlour name in the creative would not reduce location errors, as the current ads already correctly identify their respective locations.\"\n  ],\n  \"rationale\": \"Both ad_71 and ad_72 are eligible and perform identically at $5.09 per outcome. Because the total budget is restricted to $150, we can only fund one of these scopes. The reviewer confirmed that both creatives already meet the required storefront and location-specific wording standards, so no changes are needed. We prioritize ad_71 in scope_1296 as it was the default selection.\"\n}",
+ "seconds": 41.95,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 14893,
+  "output_tokens": 2008,
+  "thinking_tokens": 343,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

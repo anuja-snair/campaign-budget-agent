@@ -1,0 +1,131 @@
+{
+ "case_id": "case_225",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-19",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_431",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_432",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_432"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_91"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_432"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5420,
+   "output_tokens": 590,
+   "reading": "The user asks to commit the remaining $150 budget today. Scope 431 is pending outcomes before cutoff and cannot be funded, while scope 432 qualifies with an active ad limit of $75, leaving $75 unallocated.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_432"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 11469,
+ "llm_raw": "{\n  \"reading\": \"The user asks to commit the remaining $150 budget today. Scope 431 is pending outcomes before cutoff and cannot be funded, while scope 432 qualifies with an active ad limit of $75, leaving $75 unallocated.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_225\", \"detail\": \"Request for $150 budget, objective cost_per_outcome, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10%\"},\n    {\"source_id\": \"scope_431\", \"detail\": \"Eligible scope with spend $67.94, outcomes pending (report outcome-report_1989 settles 2026-05-22 after cutoff), secondary 7.56%\"},\n    {\"source_id\": \"scope_432\", \"detail\": \"Eligible scope with ad_71, spend $67.94, outcomes 10 (confirmed), secondary 7.96%, active ad limit $75\"},\n    {\"source_id\": \"ad-limit_91\", \"detail\": \"Active ad limit of $75 on ad_71 in scope_432\"},\n    {\"source_id\": \"outcome-report_1988\", \"detail\": \"Confirmed 10 outcomes for ad_71 on scope_432 reported 2026-05-11\"},\n    {\"source_id\": \"secondary-report_1040\", \"detail\": \"Confirmed secondary metric 7.96% for ad_71 on scope_432\"},\n    {\"source_id\": \"secondary-report_1039\", \"detail\": \"Confirmed secondary metric 7.56% for ad_72 on scope_431\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we cannot commit the full $150 today because scope 431 has pending outcomes reported after the cutoff and only scope_432 qualifies for $75 under its ad limit.\"\n  ],\n  \"rationale\": \"We fund ad_71 in scope_432 up to its $75 active limit because it has confirmed outcomes and meets the secondary limit. Scope 431 is rejected due to pending outcome reports settling after the cutoff. The remaining $75 stays unallocated.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5420,
+  "output_tokens": 590,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

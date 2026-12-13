@@ -1,0 +1,33 @@
+{
+ "summary": "An ad creative showing a woman standing next to a white chest of drawers with open drawers, gesturing negatively with her finger.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "presenter",
+   "action": "standing next to a chest of drawers, pointing index finger forward in a gesture of warning or denial"
+  }
+ ],
+ "objects": [
+  "one white chest of drawers with open drawers",
+  "one stuffed animal",
+  "one lamp",
+  "one framed photo",
+  "decorative objects on top of the drawers"
+ ],
+ "setting": "plain grey studio background and floor",
+ "text_in_creative": [],
+ "cta_on_screen": null,
+ "notable_details": "Full-length vertical frame showing a woman in a red cardigan and purple top next to furniture with open drawers.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1538,
+  "output_tokens": 232,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+ "kind": "image",
+ "duration_s": null
+}

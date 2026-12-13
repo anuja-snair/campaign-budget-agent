@@ -1,0 +1,137 @@
+{
+ "summary": "Two sisters document their experience participating in a 5K running event, featuring JBL audio products like the Soundgear Sense earbuds throughout their training and race day.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:04",
+   "visual": "A woman talking to the camera while walking outdoors in a residential area.",
+   "on_screen_text": "Signed up for a 5K with my runner sister... accidentally joined training camp"
+  },
+  {
+   "start": "00:04",
+   "end": "00:12",
+   "visual": "Two sisters talking and joking indoors in a hotel room.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:12",
+   "end": "00:16",
+   "visual": "A woman putting on running gear and spraying perfume in a room.",
+   "on_screen_text": "...her two seconds later"
+  },
+  {
+   "start": "00:16",
+   "end": "00:24",
+   "visual": "The two sisters talking and trying out different earbuds indoors.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:24",
+   "end": "00:28",
+   "visual": "One of the women putting on her earbuds outside near a branded tent.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:28",
+   "end": "00:30",
+   "visual": "A woman talking to the camera under a clear blue sky.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:30",
+   "end": "00:32",
+   "visual": "Wide shot of crowds of runners at the starting area of a race.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:32",
+   "end": "00:36",
+   "visual": "POV shot of one sister filming the other as they walk on a sidewalk.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:36",
+   "end": "00:38",
+   "visual": "The two sisters jogging down a suburban street while filming.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:38",
+   "end": "00:40",
+   "visual": "Shot of the runners' shadows cast on the asphalt road.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:40",
+   "end": "00:42",
+   "visual": "A woman resting her hands on her knees after running, smiling at the camera.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:42",
+   "end": "00:44",
+   "visual": "The two sisters high-fiving each other after the race.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:44",
+   "end": "00:46",
+   "visual": "A branded JBL display kiosk outdoors with shelves of products.",
+   "on_screen_text": "HEAR YOUR WORLD TO YOUR SOUND"
+  },
+  {
+   "start": "00:46",
+   "end": "00:48",
+   "visual": "The two sisters posing together and smiling at the camera outdoors.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:48",
+   "end": "00:52",
+   "visual": "Containers filled with promotional keychains and accessories on a table.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:52",
+   "end": "00:53",
+   "visual": "The two sisters laughing and hugging outdoors after the event.",
+   "on_screen_text": ""
+  }
+ ],
+ "product_first_visible": "00:18",
+ "people": [
+  {
+   "count": 2,
+   "role": "content creators / sisters",
+   "action": "talking, running, and testing audio products"
+  }
+ ],
+ "objects": [
+  "one phone showing text",
+  "earbuds and charging cases",
+  "running vests",
+  "promotional keychains and trinkets"
+ ],
+ "setting": "Suburban streets, hotel room, and an outdoor event area with branded JBL tents.",
+ "text_in_creative": [
+  "Signed up for a 5K with my runner sister... accidentally joined training camp",
+  "...her two seconds later",
+  "CELSIUS",
+  "SAUNA PUBLIC",
+  "SALTY",
+  "HEAR YOUR WORLD TO YOUR SOUND",
+  "JBL"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Vertical video format (9:16), UGC-style influencer vlog format, features JBL audio products naturally integrated into a fitness/running lifestyle context.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 30329,
+  "output_tokens": 1276,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/jbl/soundgear-sisters-training-1022795287549995.mp4",
+ "kind": "video",
+ "duration_s": 53.94
+}

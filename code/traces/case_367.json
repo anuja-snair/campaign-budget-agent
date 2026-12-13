@@ -1,0 +1,149 @@
+{
+ "case_id": "case_367",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-03",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_879",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_880",
+     "eligible": 1,
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_12",
+     "scope_880"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_301",
+    "ad-limit_303"
+   ],
+   "ignored": [
+    "ad-limit_300",
+    "ad-limit_302"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_880"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10861,
+   "output_tokens": 630,
+   "reading": "The request asks which additional spend can be used for first fulfilled orders before the next operating cutoff, constrained by a $130 budget and a 10% seven-day uninstall rate limit.",
+   "exclusions": [
+    {
+     "ad_id": "ad_13",
+     "scope_id": "scope_879",
+     "reason": "Active ad limit restricts spend to $0 due to local pickup slot availability.",
+     "source_id": "ad-limit_301"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_12",
+     "scope": {
+      "scope_id": "scope_880"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_13",
+     "scope_879"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 28558,
+ "llm_raw": "{\n  \"reading\": \"The request asks which additional spend can be used for first fulfilled orders before the next operating cutoff, constrained by a $130 budget and a 10% seven-day uninstall rate limit.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_13\",\n      \"scope_id\": \"scope_879\",\n      \"reason\": \"Active ad limit restricts spend to $0 due to local pickup slot availability.\",\n      \"source_id\": \"ad-limit_301\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_367\",\n      \"detail\": \"Request details including budget $130, success event, and secondary metric.\"\n    },\n    {\n      \"source_id\": \"scope_879\",\n      \"detail\": \"Seattle scope with eligible=True and scope_cap=$130.\"\n    },\n    {\n      \"source_id\": \"scope_880\",\n      \"detail\": \"Boston scope with eligible=True and scope_cap=$130.\"\n    },\n    {\n      \"source_id\": \"ad-limit_301\",\n      \"detail\": \"Active ad limit for ad_13 in scope_879 setting max spend to $0.\"\n    },\n    {\n      \"source_id\": \"ad-limit_303\",\n      \"detail\": \"Active ad limit for ad_12 in scope_880 setting max spend to $65.\"\n    },\n    {\n      \"source_id\": \"delivery_1664\",\n      \"detail\": \"Seattle delivery report for ad_13 with spend $742.91 and secondary rate 7.41%.\"\n    },\n    {\n      \"source_id\": \"delivery_1665\",\n      \"detail\": \"Boston delivery report for ad_12 with spend $742.91 and secondary rate 6.45%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can use $65 of additional spend for ad_12 in the Boston scope (scope_880) before the next operating cutoff.\"\n  ],\n  \"rationale\": \"Seattle scope_879 is excluded because ad_13 has an active limit of $0 due to local pickup slot constraints. Boston scope_880 qualifies with ad_12 up to its approved backup capacity limit of $65, meeting both the primary outcome criteria and the 10% secondary uninstall rate limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10861,
+  "output_tokens": 630,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

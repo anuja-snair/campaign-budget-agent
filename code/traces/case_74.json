@@ -1,0 +1,130 @@
+{
+ "case_id": "case_74",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-05",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_352",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_127",
+     "scope_352"
+    ],
+    [
+     "ad_128",
+     "scope_352"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_74"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_352"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7380,
+   "output_tokens": 473,
+   "reading": "The user asks if $160 can be committed today for campaign_27, respecting the requirement of at least 11 confirmed outcomes and secondary metric limits. Scope_352 contains two eligible ads (ad_127 and ad_128).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_127",
+     "scope": {
+      "scope_id": "scope_352"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 17848,
+ "llm_raw": "{\n  \"reading\": \"The user asks if $160 can be committed today for campaign_27, respecting the requirement of at least 11 confirmed outcomes and secondary metric limits. Scope_352 contains two eligible ads (ad_127 and ad_128).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_74\", \"detail\": \"Request for $160 budget on campaign_27 with objective cost_per_outcome and success event retained_order_with_featured_creme_bar.\"},\n    {\"source_id\": \"scope_352\", \"detail\": \"Eligible scope with cap=none, containing ad_127 and ad_128.\"},\n    {\"source_id\": \"ad-limit_74\", \"detail\": \"Active ad limit for ad_128 of max $80.\"},\n    {\"source_id\": \"delivery_848\", \"detail\": \"ad_127 spend $77.56, outcomes 22, primary 3.53, secondary 7.27%.\"},\n    {\"source_id\": \"delivery_849\", \"detail\": \"ad_128 spend $77.56, outcomes 13, primary 5.97, secondary 8.11%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Yes, the remaining budget of $160 can be committed today to ad_127 in scope_352.\"\n  ],\n  \"rationale\": \"We fund ad_127 in scope_352 with the entire $160 because it has a lower cost per outcome ($3.53 vs $5.97) and fully qualifies with confirmed outcomes exceeding the minimum of 11. Ad_128 is capped at $80 by its active limit and is less efficient.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7380,
+  "output_tokens": 473,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

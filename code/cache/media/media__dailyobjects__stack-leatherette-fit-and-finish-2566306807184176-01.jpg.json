@@ -1,0 +1,27 @@
+{
+ "summary": "This is a product advertisement showcasing multiple smartphones in different colored leatherette cases stacked diagonally. The text highlights the product name and its refined design.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "multiple smartphones with leatherette cases"
+ ],
+ "setting": "Minimalist off-white background",
+ "text_in_creative": [
+  "Stack Leatherette",
+  "A Finer Way To Stack",
+  "DÂ"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Diagonal arrangement of phones in various colors (black, blue, red, beige) showing interchangeable camera module surrounds. Clean, minimalist product shot.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1500,
+  "output_tokens": 181,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+ "kind": "image",
+ "duration_s": null
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_152",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-17",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1138",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1139",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1140",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_1139"
+    ],
+    [
+     "ad_34",
+     "scope_1139"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1139"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12205,
+   "output_tokens": 614,
+   "reading": "The user asks if a past campaign report provides a usable benchmark and where to spend for retained eligible case orders. The request targets delivery_2043 as the reference, but scope_1138 is ineligible and has no outcome report visible.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_1139"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 33978,
+ "llm_raw": "{\n  \"reading\": \"The user asks if a past campaign report provides a usable benchmark and where to spend for retained eligible case orders. The request targets delivery_2043 as the reference, but scope_1138 is ineligible and has no outcome report visible.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_152\", \"detail\": \"Request for case_152 with budget $150, success event retained_eligible_stack_case_order, secondary metric eligible_case_return_rate <= 10%\"},\n    {\"source_id\": \"scope_1139\", \"detail\": \"Eligible scope in Mumbai with scope cap $150, funding ad_33\"},\n    {\"source_id\": \"scope_1138\", \"detail\": \"Ineligible scope in Mumbai with delivery_2043 having no outcome report visible at cutoff\"},\n    {\"source_id\": \"scope_1140\", \"detail\": \"Ineligible scope in Delhi NCR with outcome-report_4291=150 and secondary-report_2100=7.48%\"},\n    {\"source_id\": \"delivery_2040\", \"detail\": \"ad_33 spend $328.55, 165 orders, outcome-report_4287=100, secondary-report_2098=6.06%\"},\n    {\"source_id\": \"delivery_2041\", \"detail\": \"ad_34 spend $328.55, 220 orders, outcome-report_4289=80, secondary-report_2099=6.82%\"},\n    {\"source_id\": \"delivery_2043\", \"detail\": \"Reference extract delivery_2043 on scope_1138 with spend $310.3 and no report visible\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2043 lacks a visible outcome report at the cutoff and cannot serve as a usable benchmark.\",\n    \"Spend the $150 budget entirely on scope_1139 with ad_33.\"\n  ],\n  \"rationale\": \"Fund scope_1139 with ad_33 up to the $150 budget because it is eligible, confirmed, and meets the secondary return rate limit. Delivery_2043 in scope_1138 has no visible outcome report and cannot be used. The remaining scopes are ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12205,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "summary": "An animated cartoon advertisement featuring festive characters and reindeer dancing before revealing Red Bull cans in a miniature sleigh, ending with the brand tagline.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:03",
+   "visual": "Animated illustration of people and reindeer dancing under fairy lights.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:03",
+   "end": "00:04",
+   "visual": "Close-up of a character holding a Red Bull can.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:04",
+   "end": "00:06",
+   "visual": "Two Red Bull cans sitting in a pink sleigh.",
+   "on_screen_text": "Red Bull gives you wiiings."
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 2,
+   "apparent_role": "partygoers/dancers",
+   "action": "dancing"
+  }
+ ],
+ "objects": [
+  {
+   "count": 2,
+   "name": "reindeer characters"
+  },
+  {
+   "count": 2,
+   "name": "Red Bull cans"
+  },
+  {
+   "count": 1,
+   "name": "miniature sleigh"
+  }
+ ],
+ "setting": "Plain white background with festive fairy lights",
+ "text_in_creative": "Red Bull Zero, The Pink Edition Sugarfree Forest Fruits, Red Bull gives you wiiings.",
+ "cta_on_screen": null,
+ "notable_details": "Hand-drawn cartoon illustration style, vibrant festive colors, features Red Bull Zero and The Pink Edition variants.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 6919,
+  "output_tokens": 450,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/red-bull/festive-plans-2-4732549503647523.mp4",
+ "kind": "video",
+ "duration_s": 6.02
+}

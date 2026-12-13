@@ -1,0 +1,90 @@
+{
+ "summary": "A dynamic 15-second commercial showcasing Hershey's Creme Bars with various people enjoying them on a subway train and platform.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:03",
+   "visual": "A blonde woman on a subway train holds up a Hershey's bar, then takes a bite.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:03",
+   "end": "00:04",
+   "visual": "The blonde woman poses and dances slightly inside the subway car.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:04",
+   "end": "00:06",
+   "visual": "A woman with dark hair and bangs poses against a subway pole holding onto the overhead rail.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:06",
+   "end": "00:08",
+   "visual": "A man and a woman sitting on the subway train, with the man holding a Hershey's bar and pointing upward.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:08",
+   "end": "00:09",
+   "visual": "A quick spinning shot of a woman in the subway.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:09",
+   "end": "00:12",
+   "visual": "A woman with dark curly hair and bleached eyebrows poses on a subway platform with a train passing behind her.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:12",
+   "end": "00:15",
+   "visual": "Two hands holding up two different Hershey's Creme Bars against a blurred subway background.",
+   "on_screen_text": "NEW HERSHEY'S Creme Bars"
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "consumer",
+   "action": "holding and eating a Hershey's bar on a subway"
+  },
+  {
+   "count": 1,
+   "apparent_role": "consumer",
+   "action": "posing on a subway"
+  },
+  {
+   "count": 2,
+   "apparent_role": "consumers",
+   "action": "sitting on a subway train, holding a candy bar"
+  },
+  {
+   "count": 1,
+   "apparent_role": "consumer",
+   "action": "posing on a subway platform"
+  }
+ ],
+ "objects": [
+  "Hershey's Creme Bars"
+ ],
+ "setting": "Subway train interior and underground subway platform",
+ "text_in_creative": [
+  "HERSHEY'S",
+  "NEW HERSHEY'S Creme Bars"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Vertical video format, fast-paced cuts, features multiple diverse actors modeling in a gritty urban subway environment.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 16642,
+  "output_tokens": 784,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+ "kind": "video",
+ "duration_s": 15.02
+}

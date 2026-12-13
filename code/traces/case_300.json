@@ -1,0 +1,139 @@
+{
+ "case_id": "case_300",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-25",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1223",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1224",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_1223"
+    ],
+    [
+     "ad_108",
+     "scope_1223"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1223"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12787,
+   "output_tokens": 760,
+   "reading": "The request asks whether Square can be used to set an engagement target for the next creative test, which client spend makes sense for first completed assigned test-mode checkouts based on delivery_2159, a suggestion from peer creative with its inspiring detail, and credits the merchant's first completed checkout on the assigned Payment Link in test mode.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1223"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:34",
+ "packet_chars": 37219,
+ "llm_raw": "{\n  \"reading\": \"The request asks whether Square can be used to set an engagement target for the next creative test, which client spend makes sense for first completed assigned test-mode checkouts based on delivery_2159, a suggestion from peer creative with its inspiring detail, and credits the merchant's first completed checkout on the assigned Payment Link in test mode.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"visual\",\n      \"proposed_change\": \"Incorporate a real-world merchant checkout setup photo or motion blur transaction similar to the Square peer ad.\",\n      \"reference\": \"bottom photo section showing motion blur of a transaction\",\n      \"reason\": \"Peer ad 110 uses a relatable real-world bakery/cafe counter scene that resonates with small merchants.\",\n      \"source_id\": \"delivery_744\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_300\", \"detail\": \"Request parameters including budget $140, success event first_completed_assigned_test_mode_checkout, secondary metric live_misrouting_rate <= 2%\"},\n    {\"source_id\": \"scope_1223\", \"detail\": \"Eligible scope with scope cap $140 and active ad ad_107 funded at $140\"},\n    {\"source_id\": \"outcome-report_4529\", \"detail\": \"ad_107 outcomes 108 in scope_1223\"},\n    {\"source_id\": \"secondary-report_2197\", \"detail\": \"ad_107 secondary rate 0.0% over 210 sessions\"},\n    {\"source_id\": \"delivery_2159\", \"detail\": \"Square peer delivery reference extract with spend $831.60 and 99 verified payments\"},\n    {\"source_id\": \"delivery_744\", \"detail\": \"Square peer creative inspiration detail showing a merchant serving a customer at a cafe counter\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_1223\", \"outcomes_per_100_usd\": 22.97}\n  ],\n  \"answers\": [\n    \"No, Square cannot be used to set engagement targets because Square measures different campaign objectives and metrics.\",\n    \"Client spend of $140 on ad_107 in scope_1223 makes sense based on the confirmed primary cost efficiency and meeting the secondary limit.\",\n    \"A useful idea from peer creative ad_110 is showing a busy cafe counter to contextualize the setup.\",\n    \"Credit is applied to the merchant's first completed checkout on the assigned Payment Link in test mode.\"\n  ],\n  \"rationale\": \"Ad_107 in scope_1223 is funded up to the $140 scope cap as it meets all primary and secondary criteria with a confirmed cost per outcome of $4.35 and 0.0% misrouting rate. Peer creative from Square offers visual inspiration via real-world merchant service imagery. Unallocated budget remains at zero.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12787,
+  "output_tokens": 760,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

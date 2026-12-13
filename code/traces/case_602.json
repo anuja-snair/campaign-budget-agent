@@ -1,0 +1,157 @@
+{
+ "case_id": "case_602",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-28",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1047",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1048",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1049",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_1047"
+    ],
+    [
+     "ad_132",
+     "scope_1047"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1047"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5811,
+   "output_tokens": 787,
+   "reading": "The request asks for the most efficient allocation of the $120 budget among eligible sandbox campaigns, focusing on the cost per verified first campaign published. Only scope_1047 is eligible for funding.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1048",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1048"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1049",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1049"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_1047"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1048",
+    "scope_1049"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_131 @ scope_1047",
+    "ad_132 @ scope_1047"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 11873,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation of the $120 budget among eligible sandbox campaigns, focusing on the cost per verified first campaign published. Only scope_1047 is eligible for funding.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1048\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1048\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1049\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1049\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_602\",\n      \"detail\": \"Request budget is $120 with success event 'verified_first_sandbox_campaign_published' and secondary metric 'first_sandbox_publish_failure_rate' <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1047\",\n      \"detail\": \"Scope 1047 is the only eligible scope with a cap of $120.\"\n    },\n    {\n      \"source_id\": \"ad_131 @ scope_1047\",\n      \"detail\": \"Ad 131 has a primary cost of 3.49 and secondary failure rate of 4.88% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"ad_132 @ scope_1047\",\n      \"detail\": \"Ad 132 has a primary cost of 5.49 and secondary failure rate of 7.53% (meets <=10%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_1047\",\n      \"cost_per_outcome_usd\": 3.49\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_1047\",\n      \"cost_per_outcome_usd\": 5.49\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_131 in scope_1047, as it delivers the most efficient cost per verified first campaign published at 3.49 compared to 5.49 for ad_132.\",\n    \"The breakdown that matters is the per-ad performance within the eligible scope_1047, as both ads meet the secondary failure rate limit of 10%.\"\n  ],\n  \"rationale\": \"Only scope_1047 is eligible for funding. Within this scope, ad_131 is the most efficient performer with a cost per outcome of 3.49, significantly lower than ad_132's 5.49. Both ads meet the secondary failure rate requirement of <=10%. The entire $120 budget is allocated to ad_131 to maximize the number of verified first sandbox campaigns published.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5811,
+  "output_tokens": 787,
+  "thinking_tokens": 118,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

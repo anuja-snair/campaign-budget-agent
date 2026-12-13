@@ -1,0 +1,138 @@
+{
+ "case_id": "case_555",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-15",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_619",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_64",
+     "scope_619"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_120"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_619"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5500,
+   "output_tokens": 594,
+   "reading": "The request asks to allocate $140 to eligible ads. Only ad_64 has confirmed outcomes and meets the secondary metric limit, while ad_63 lacks confirmed outcomes and thus cannot be funded.",
+   "exclusions": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_619",
+     "reason": "Ad lacks confirmed outcomes; requires at least 10 confirmed outcomes before funding.",
+     "source_id": "delivery_1257"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_619"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_63",
+     "scope_619"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 12045,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $140 to eligible ads. Only ad_64 has confirmed outcomes and meets the secondary metric limit, while ad_63 lacks confirmed outcomes and thus cannot be funded.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_63\",\n      \"scope_id\": \"scope_619\",\n      \"reason\": \"Ad lacks confirmed outcomes; requires at least 10 confirmed outcomes before funding.\",\n      \"source_id\": \"delivery_1257\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_555\",\n      \"detail\": \"Request for $140 allocation with success_event=eligible_attributed_first_app_open and secondary_metric=install_eligibility_rejection_rate <= 5%.\"\n    },\n    {\n      \"source_id\": \"delivery_1258\",\n      \"detail\": \"ad_64 confirmed outcomes=12, secondary=2.0% (meets <=5%), spend=$110.92.\"\n    },\n    {\n      \"source_id\": \"delivery_1257\",\n      \"detail\": \"ad_63 outcomes=None (pending), secondary=2.31% (meets <=5%), spend=$110.92.\"\n    },\n    {\n      \"source_id\": \"scope_619\",\n      \"detail\": \"Scope cap is $140; ad_64 has an active ad limit of $70.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_619\",\n      \"outcomes_per_100_usd\": 10.82\n    }\n  ],\n  \"answers\": [\n    \"We cannot commit the full $140 because ad_64 is capped at $70 and ad_63 lacks the required 10 confirmed outcomes.\"\n  ],\n  \"rationale\": \"Ad_64 is the only eligible ad with confirmed outcomes (12) and a passing secondary rate (2.0%). It is capped at $70, which is fully funded. Ad_63 is excluded because it has zero confirmed outcomes, failing the requirement for 10 confirmed outcomes before funding. No other ads have delivery data.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5500,
+  "output_tokens": 594,
+  "thinking_tokens": 112,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

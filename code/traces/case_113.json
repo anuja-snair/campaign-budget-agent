@@ -1,0 +1,151 @@
+{
+ "case_id": "case_113",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-07",
+   "budget": 174.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_311",
+     "eligible": 1,
+     "cap": 101.0
+    },
+    {
+     "scope_id": "scope_312",
+     "eligible": 1,
+     "cap": 64.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_311"
+    ],
+    [
+     "ad_61",
+     "scope_312"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_46"
+   ],
+   "ignored": [
+    "ad-limit_45",
+    "ad-limit_47"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_311"
+     },
+     "allocation_usd": 45
+    },
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_312"
+     },
+     "allocation_usd": 64
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4035,
+   "output_tokens": 861,
+   "reading": "The request asks to fund rollout placements in US Eastern and US Pacific up to their caps using mature evidence, and assess a text-only test slot in US Eastern using the remaining unallocated budget. The trap is ensuring the test budget satisfies the $24 per arm requirement ($48 total) and fits within the unallocated balance.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_311"
+     },
+     "allocation_usd": 45
+    },
+    {
+     "ad_variant_id": "ad_61",
+     "scope": {
+      "scope_id": "scope_312"
+     },
+     "allocation_usd": 64
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 6586,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund rollout placements in US Eastern and US Pacific up to their caps using mature evidence, and assess a text-only test slot in US Eastern using the remaining unallocated budget. The trap is ensuring the test budget satisfies the $24 per arm requirement ($48 total) and fits within the unallocated balance.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Use copy guiding users to open the preview and check both publishing destinations alongside 'Schedule a test post'\",\n      \"reference\": \"Open the preview and check both publishing destinations.\",\n      \"reason\": \"Test a text-only variation with explicit destination checks to improve two-channel publication rates.\",\n      \"source_id\": \"ad_162\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_58\", \"ad_162\"],\n      \"varied\": [\"copy text\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"CTA\", \"offer\", \"spend per arm ($32.50 each)\", \"dates\"],\n      \"decision_rule\": \"Switch to ad_162 if its primary cost per outcome improves and secondary failure rate remains <= 12% after both arms settle by 2026-04-10.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_113\", \"detail\": \"Request budget of $174, success event first_confirmed_two_channel_cross_post, secondary metric failure rate <= 12%\"},\n    {\"source_id\": \"scope_311\", \"detail\": \"Scope cap of $101 with ad_58 capped at $45\"},\n    {\"source_id\": \"scope_312\", \"detail\": \"Scope cap of $64 with ad_61 allocated $64\"},\n    {\"source_id\": \"delivery_786\", \"detail\": \"ad_58 in scope_311 spent $109, outcomes 26, secondary 9.43%\"},\n    {\"source_id\": \"delivery_787\", \"detail\": \"ad_61 in scope_312 spent $109, outcomes 20, secondary 10.0%\"},\n    {\"source_id\": \"delivery_788\", \"detail\": \"ad_61 in scope_311 failed secondary at 14.75%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund rollout placements in scope_311 ($45 for ad_58) and scope_312 ($64 for ad_61).\",\n    \"Assess a text-only test in US Eastern using the $65 unallocated balance, split into two arms of $32.50 exceeding the $24 minimum.\",\n    \"The budget of $174 and review deadline of 2026-04-10 support the test.\"\n  ],\n  \"rationale\": \"Funded eligible rollout placements ad_58 in scope_311 ($45 cap) and ad_61 in scope_312 ($64) based on confirmed metrics meeting the secondary limit. Rejected ad_61 in scope_311 because its secondary failure rate of 14.75% exceeded the 12% limit. The remaining $65 unallocated budget fully supports a $48 text-only A/B test ($24 per arm minimum).\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 11150,
+  "output_tokens": 2853,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

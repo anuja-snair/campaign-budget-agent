@@ -1,0 +1,147 @@
+{
+ "case_id": "case_382",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-23",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_525",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_526",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_525"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_525"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12867,
+   "output_tokens": 766,
+   "reading": "The request requires a 95% first-attempt success rate and zero live-mode misroutes. Ad_107 meets the secondary metric (95%) and has zero live-mode misroutes, while ad_108 fails the secondary metric (91%).",
+   "exclusions": [
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_525",
+     "reason": "Secondary metric (91%) is below the required 95% floor.",
+     "source_id": "secondary-report_2523"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_525"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_108",
+     "scope_525"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 37676,
+ "llm_raw": "{\n  \"reading\": \"The request requires a 95% first-attempt success rate and zero live-mode misroutes. Ad_107 meets the secondary metric (95%) and has zero live-mode misroutes, while ad_108 fails the secondary metric (91%).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_108\",\n      \"scope_id\": \"scope_525\",\n      \"reason\": \"Secondary metric (91%) is below the required 95% floor.\",\n      \"source_id\": \"secondary-report_2523\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_382\",\n      \"detail\": \"Request for US Eastern Payment Link booking with 95% first-attempt share floor and zero live-mode misroutes.\"\n    },\n    {\n      \"source_id\": \"scope_525\",\n      \"detail\": \"Scope cap is $140; ad_107 and ad_108 are the only eligible ads.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2522\",\n      \"detail\": \"Ad_107 secondary metric is 95.0% (95/100), meeting the >=95% requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1182\",\n      \"detail\": \"Ad_107 live-mode misrouting rate is 0.0% (0/376), meeting the zero-misroute requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2523\",\n      \"detail\": \"Ad_108 secondary metric is 91.0% (91/100), failing the >=95% requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1183\",\n      \"detail\": \"Ad_108 live-mode misrouting rate is 0.0% (0/609), but it fails the primary secondary metric.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope_id\": \"scope_525\",\n      \"first_attempt_share_pct\": 95.0,\n      \"live_mode_misroute_rate_pct\": 0.0\n    }\n  ],\n  \"answers\": [\n    \"Ad_107 is the only ad that meets both the 95% first-attempt success floor and the zero-misroute requirement.\",\n    \"Ad_108 is excluded because its 91% first-attempt share falls below the required 95% threshold.\"\n  ],\n  \"rationale\": \"Ad_107 is funded because it is the only candidate that satisfies the 95% first-attempt share requirement and the zero-misroute mandate. Ad_108 was rejected for failing the secondary metric floor. The full $140 budget is allocated to ad_107 in scope_525.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12867,
+  "output_tokens": 766,
+  "thinking_tokens": 110,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

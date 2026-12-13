@@ -1,0 +1,157 @@
+{
+ "case_id": "case_526",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_990",
+     "eligible": 1,
+     "cap": 65.0
+    },
+    {
+     "scope_id": "scope_991",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_98",
+     "scope_990"
+    ],
+    [
+     "ad_97",
+     "scope_990"
+    ],
+    [
+     "ad_98",
+     "scope_991"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_407",
+    "ad-limit_406"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_990"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_991"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4984,
+   "output_tokens": 747,
+   "reading": "The request asks to identify the top-performing creative for fulfilled first app orders and allocate budget accordingly, noting that ad_97 significantly outperforms ad_98 in the Colorado market.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_990"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_991"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 30,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:09",
+ "packet_chars": 10025,
+ "llm_raw": "{\n  \"reading\": \"The request asks to identify the top-performing creative for fulfilled first app orders and allocate budget accordingly, noting that ad_97 significantly outperforms ad_98 in the Colorado market.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_526\", \"detail\": \"Request for budget allocation based on fulfilled first app orders.\"},\n    {\"source_id\": \"scope_990\", \"detail\": \"Scope cap of $65 for Colorado market.\"},\n    {\"source_id\": \"scope_991\", \"detail\": \"Scope cap of $35 for Texas market.\"},\n    {\"source_id\": \"delivery_1822\", \"detail\": \"ad_97 in scope_990 achieved 154 outcomes at $5.87 cost per outcome.\"},\n    {\"source_id\": \"delivery_1821\", \"detail\": \"ad_98 in scope_990 achieved 88 outcomes at $10.27 cost per outcome.\"},\n    {\"source_id\": \"delivery_1823\", \"detail\": \"ad_98 in scope_991 achieved 55 outcomes at $17.46 cost per outcome.\"},\n    {\"source_id\": \"secondary-report_1891\", \"detail\": \"ad_97 in scope_990 uninstall rate 5.88% (meets <=10%).\"},\n    {\"source_id\": \"secondary-report_1890\", \"detail\": \"ad_98 in scope_990 uninstall rate 7.91% (meets <=10%).\"},\n    {\"source_id\": \"secondary-report_1892\", \"detail\": \"ad_98 in scope_991 uninstall rate 6.25% (meets <=10%).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_990\", \"cost_per_outcome_usd\": 5.87},\n    {\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_990\", \"cost_per_outcome_usd\": 10.27},\n    {\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_991\", \"cost_per_outcome_usd\": 17.46}\n  ],\n  \"answers\": [\n    \"Fund ad_97 in Colorado (scope_990) with $65 and ad_98 in Texas (scope_991) with $35.\"\n  ],\n  \"rationale\": \"ad_97 is the most efficient creative in Colorado with a cost per outcome of $5.87, significantly outperforming ad_98's $10.27. We allocate the full $65 cap to ad_97 in Colorado and the full $35 cap to ad_98 in Texas, as both meet the secondary uninstall rate limit of <=10%. The remaining $30 budget is unallocated due to scope caps.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4984,
+  "output_tokens": 747,
+  "thinking_tokens": 1645,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_424",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-22",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_165",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_166",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_165"
+    ],
+    [
+     "ad_157",
+     "scope_165"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_424",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_157",
+     "scope": {
+      "scope_id": "scope_165"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5602,
+   "output_tokens": 1021,
+   "reading": "The account team attributes the performance improvement to the addition of a specific opening line in the ad copy. The request asks to validate this claim and identify where to repeat the successful creative.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_157",
+     "scope": {
+      "scope_id": "scope_165"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 11876,
+ "llm_raw": "{\n  \"reading\": \"The account team attributes the performance improvement to the addition of a specific opening line in the ad copy. The request asks to validate this claim and identify where to repeat the successful creative.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_157\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the opening line: 'Start here if you are planning AI factory infrastructure.'\",\n      \"reference\": \"The first sentence of the ad copy for ad_157.\",\n      \"reason\": \"This specific edit was the only variable changed in ab-test_424, which resulted in a significantly lower cost per outcome ($5.04 vs $10.47 for the control ad_46).\",\n      \"source_id\": \"ab-test_424\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_424\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_157) outperformed Arm A (ad_46) with a cost per outcome of $5.04 compared to $10.47, while maintaining a secondary metric (failed delivery rate) of 7.07% vs 7.14%, both well within the 8% limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_424\",\n      \"detail\": \"Request budget is $120; success event is unique_confirmed_ai_factory_guide_download; secondary limit is <= 8%.\"\n    },\n    {\n      \"source_id\": \"ab-test_424\",\n      \"detail\": \"Comparison confirms ad_157 (Arm B) achieved 108 outcomes at $5.04/outcome, while ad_46 (Arm A) achieved 52 outcomes at $10.47/outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_582\",\n      \"detail\": \"ad_157 in scope_165 confirmed secondary rate of 7.07% (28/396), meeting the <= 8% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_581\",\n      \"detail\": \"ad_46 in scope_165 confirmed secondary rate of 7.14% (24/336), meeting the <= 8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_157\",\n      \"scope_id\": \"scope_165\",\n      \"outcomes_per_100_usd\": 19.84\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_165\",\n      \"outcomes_per_100_usd\": 9.55\n    }\n  ],\n  \"answers\": [\n    \"The creative edit—adding the opening line 'Start here if you are planning AI factory infrastructure.'—is directly responsible for the performance improvement, as confirmed by the isolated variable in ab-test_424.\",\n    \"You can repeat this successful copy strategy in other infrastructure-focused campaigns targeting similar engineering audiences, as it effectively lowered the cost per outcome to $5.04.\"\n  ],\n  \"rationale\": \"The plan funds ad_157 in scope_165 because it is the top-performing ad with a confirmed primary value of $5.04 and a secondary rate of 7.07%, which meets the 8% limit. Ad_46 was rejected as a primary funding choice due to its higher cost per outcome ($10.47). The improvement is attributed to the copy change tested in ab-test_424, which isolated this variable while holding all other factors constant.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5602,
+  "output_tokens": 1021,
+  "thinking_tokens": 112,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

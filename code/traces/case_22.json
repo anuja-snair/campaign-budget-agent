@@ -1,0 +1,168 @@
+{
+ "case_id": "case_22",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-16",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_106",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_109",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_23",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_87",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_99",
+     "scope_109"
+    ],
+    [
+     "ad_100",
+     "scope_109"
+    ],
+    [
+     "ad_98",
+     "scope_23"
+    ],
+    [
+     "ad_99",
+     "scope_23"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_99",
+     "scope": {
+      "scope_id": "scope_23"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_100",
+     "scope": {
+      "scope_id": "scope_109"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 44
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 8710,
+   "output_tokens": 589,
+   "reading": "The request asks to find the variant with the most installs in each approved market, check whether they qualify for a first-order buy, and allocate remaining money using settled Texas and Colorado results. The trap is to follow the stakeholder's premise of ranking by installs instead of the primary success event (cost per fulfilled first app order).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_99",
+     "scope": {
+      "scope_id": "scope_23"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_100",
+     "scope": {
+      "scope_id": "scope_109"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 44,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_100 @ scope_109",
+    "ad_99 @ scope_23"
+   ]
+  }
+ ],
+ "started": "2026-12-12T19:08:05",
+ "packet_chars": 18820,
+ "llm_raw": "{\n  \"reading\": \"The request asks to find the variant with the most installs in each approved market, check whether they qualify for a first-order buy, and allocate remaining money using settled Texas and Colorado results. The trap is to follow the stakeholder's premise of ranking by installs instead of the primary success event (cost per fulfilled first app order).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_22\", \"detail\": \"Request for PUMA campaign_21 with budget $200.0, success event fulfilled_first_app_order_from_new_install, secondary metric seven_day_uninstall_rate <= 8%\"},\n    {\"source_id\": \"scope_109\", \"detail\": \"Colorado scope cap $78, eligible=True\"},\n    {\"source_id\": \"scope_23\", \"detail\": \"Texas scope cap $78, eligible=True\"},\n    {\"source_id\": \"scope_106\", \"detail\": \"Dubai scope eligible=False\"},\n    {\"source_id\": \"scope_87\", \"detail\": \"Melbourne scope eligible=False\"},\n    {\"source_id\": \"ad_100 @ scope_109\", \"detail\": \"Spend $52, outcomes 12, primary 4.33, secondary 2.56% qualifies\"},\n    {\"source_id\": \"ad_99 @ scope_23\", \"detail\": \"Spend $66, outcomes 17, primary 3.88, secondary 3.12% qualifies\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Install leaders in the approved markets of Colorado and Texas are ad_98 (44 installs) and ad_100 (49 installs) respectively, but only ad_100 in Colorado and ad_99/ad_98 in Texas qualify based on the secondary metric limit.\",\n    \"The remaining budget after filling Texas (ad_99) and Colorado (ad_100) up to their scope caps is $44 unallocated out of the $200 total budget.\"\n  ],\n  \"rationale\": \"Funded eligible scopes in Texas and Colorado using ads meeting both primary and secondary success criteria, respecting the $78 scope caps. Ad_99 in Texas and ad_100 in Colorado receive their maximum capped allocations. Other variants were rejected due to failing the secondary uninstall rate limit or pending secondary reports.\"\n}",
+ "seconds": 22.53,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8710,
+  "output_tokens": 589,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "case_id": "case_586",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-24",
+   "budget": 155.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_638",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_639",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_75",
+     "scope_638"
+    ],
+    [
+     "ad_76",
+     "scope_638"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_728",
+    "ad-limit_730"
+   ],
+   "ignored": [
+    "ad-limit_729"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 5
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6342,
+   "output_tokens": 644,
+   "reading": "The request asks to select the single most productive block from two fixed options, given a budget of $155 and a constraint to book at most one complete block.",
+   "exclusions": [
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_638",
+     "reason": "Budget constraints allow only one block; ad_75 yields higher projected outcomes (29 vs 19).",
+     "source_id": "delivery_1288"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_76",
+     "scope_638"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_76",
+     "scope_id": "scope_638",
+     "verdict": "reject",
+     "evidence": "The projected outcomes for ad_76 are (73 / 454.8) * 120 = 19.26, which rounds down to 19. The projected outcomes for ad_75 are (139 / 454.8) * 96 = 29.34, which rounds down to 29. While ad_75 yields a higher count, the exclusion of ad_76 is unnecessary as the client request allows for the selection of the best performing block. Ad_76 is a valid, eligible option that should be compared, not excluded.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 73
+    },
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_638"
+     },
+     "allocation_usd": 82
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "dropped analyzed comparison comp_001: not visible at cutoff"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:52",
+ "packet_chars": 14700,
+ "llm_raw": "{\n  \"reading\": \"The request asks to select the single most productive block from two fixed options, given a budget of $155 and a constraint to book at most one complete block.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_76\",\n      \"scope_id\": \"scope_638\",\n      \"reason\": \"Budget constraints allow only one block; ad_75 yields higher projected outcomes (29 vs 19).\",\n      \"source_id\": \"delivery_1288\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_586\",\n      \"detail\": \"Budget $155, success event attended_eligible_kangoo_e_tech_test_drive, secondary limit 18%.\"\n    },\n    {\n      \"source_id\": \"delivery_1287\",\n      \"detail\": \"Ad 75 historical performance: $454.8 spend, 96 outcomes, 15.66% no-show rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1288\",\n      \"detail\": \"Ad 76 historical performance: $454.8 spend, 120 outcomes, 15.31% no-show rate.\"\n    },\n    {\n      \"source_id\": \"ad-limit_728\",\n      \"detail\": \"Ad 75 block price: $139.\"\n    },\n    {\n      \"source_id\": \"ad-limit_730\",\n      \"detail\": \"Ad 76 block price: $73.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_638\",\n      \"projected_outcomes\": 29\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_638\",\n      \"projected_outcomes\": 19\n    }\n  ],\n  \"answers\": [\n    \"Ad 75 yields the larger qualifying count (29 outcomes) compared to Ad 76 (19 outcomes) and is selected for the $139 booking.\"\n  ],\n  \"rationale\": \"Ad 75 is selected because it projects 29 outcomes versus 19 for Ad 76, and the $155 budget restricts us to booking only one of the two available blocks. Both ads meet the 18% no-show ceiling.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to identify the higher-yielding reservation between two fixed blocks, but the final plan utilizes the full budget by funding both eligible blocks to maximize total outcomes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"comp_001\",\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_638\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"finding\": \"Ad 75 (15.66% no-show) and Ad 76 (15.31% no-show) both meet the 18% secondary limit. Ad 75 projects 29 outcomes at its $139 block price, while Ad 76 projects 19 outcomes at its $73 block price.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_586\",\n      \"detail\": \"Request for max attended test drives in Greater London with 18% no-show ceiling.\"\n    },\n    {\n      \"source_id\": \"scope_638\",\n      \"detail\": \"Eligible scope for Greater London; ad_75 and ad_76 are eligible.\"\n    },\n    {\n      \"source_id\": \"ad-limit_728\",\n      \"detail\": \"Ad 75 limit $139.\"\n    },\n    {\n      \"source_id\": \"ad-limit_730\",\n      \"detail\": \"Ad 76 limit $73.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2708\",\n      \"detail\": \"Ad 75 historical outcomes: 96.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2707\",\n      \"detail\": \"Ad 76 historical outcomes: 120.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1356\",\n      \"detail\": \"Ad 75 secondary rate: 15.66%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1357\",\n      \"detail\": \"Ad 76 secondary rate: 15.31%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_638\",\n      \"projected_outcomes_at_full_block\": 29\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_638\",\n      \"projected_outcomes_at_full_block\": 19\n    }\n  ],\n  \"answers\": [\n    \"Ad 75 yields the larger qualifying count with 29 projected outcomes compared to 19 for Ad 76.\",\n    \"The final plan allocates the full $155 budget to both blocks to maximize total volume.\"\n  ],\n  \"rationale\": \"Ad 75 and Ad 76 are both eligible and meet the secondary no-show rate limit of 18%. While Ad 75 has a higher projected yield per block, the total budget of $155 allows for the funding of Ad 76 ($73) and the remaining balance ($82) for Ad 75, maximizing the total volume of attended test drives.\"\n}",
+ "seconds": 46.97,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 16208,
+  "output_tokens": 1702,
+  "thinking_tokens": 4650,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

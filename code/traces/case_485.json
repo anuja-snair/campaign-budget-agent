@@ -1,0 +1,154 @@
+{
+ "case_id": "case_485",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-23",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1314",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1315",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1316",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_1315"
+    ],
+    [
+     "ad_47",
+     "scope_1315"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1315"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4945,
+   "output_tokens": 770,
+   "reading": "The request asks for a benchmark from a past report and a spending plan for guide downloads, but the provided delivery_2286 report contains no outcome data, making it unusable as a benchmark.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1314",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1314"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1316",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1316"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_1315"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1316",
+    "scope_1314"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 9859,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a benchmark from a past report and a spending plan for guide downloads, but the provided delivery_2286 report contains no outcome data, making it unusable as a benchmark.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1314\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1314\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1316\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1316\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_485\",\n      \"detail\": \"Request budget is $120; success event is unique_confirmed_ai_factory_guide_download; secondary metric is failed_guide_delivery_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"delivery_2286\",\n      \"detail\": \"Reference extract for scope_1314 shows no outcome or secondary metric reports, rendering it unusable as a benchmark.\"\n    },\n    {\n      \"source_id\": \"scope_1315\",\n      \"detail\": \"Eligible scope with $120 cap. ad_46 (primary 4.8, secondary 4.08%) and ad_47 (primary 6.0, secondary 6.12%) both qualify.\"\n    },\n    {\n      \"source_id\": \"scope_1314\",\n      \"detail\": \"Ineligible scope; no outcome report visible.\"\n    },\n    {\n      \"source_id\": \"scope_1316\",\n      \"detail\": \"Ineligible scope.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_1315\",\n      \"outcomes_per_100_usd\": 20.85\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_1315\",\n      \"outcomes_per_100_usd\": 16.68\n    }\n  ],\n  \"answers\": [\n    \"The past report delivery_2286 provides no outcome data and cannot serve as a benchmark.\",\n    \"Spend the full $120 budget on ad_46 in scope_1315, as it yields 20.85 outcomes per $100 compared to 16.68 for ad_47.\"\n  ],\n  \"rationale\": \"Only scope_1315 is eligible for this buy. Within this scope, ad_46 is the most efficient performer with a primary cost of 4.8 and a secondary failure rate of 4.08%, well within the 8% limit. ad_47 also qualifies but is less efficient. The default plan is correct; no changes are required.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4945,
+  "output_tokens": 770,
+  "thinking_tokens": 120,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

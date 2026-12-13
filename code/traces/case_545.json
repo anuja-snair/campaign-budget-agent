@@ -1,0 +1,140 @@
+{
+ "case_id": "case_545",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_608",
+     "eligible": 1,
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_98",
+     "scope_608"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_119"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_608"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4545,
+   "output_tokens": 840,
+   "reading": "The request asks to allocate $130, but the only qualified ad (ad_98) is capped at $65, and the other candidate (ad_97) lacks the required confirmed outcomes.",
+   "exclusions": [
+    {
+     "ad_id": "ad_97",
+     "scope_id": "scope_608",
+     "reason": "Ad lacks confirmed outcomes; primary result is pending (outcome-report_2601).",
+     "source_id": "delivery_1240"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_608"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 65,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_97",
+     "scope_608"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_119"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:29:23",
+ "packet_chars": 9020,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $130, but the only qualified ad (ad_98) is capped at $65, and the other candidate (ad_97) lacks the required confirmed outcomes.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_97\",\n      \"scope_id\": \"scope_608\",\n      \"reason\": \"Ad lacks confirmed outcomes; primary result is pending (outcome-report_2601).\",\n      \"source_id\": \"delivery_1240\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"creative\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if ad_97 achieves 9+ confirmed outcomes and cost_per_outcome is within 10% of ad_98, while maintaining a secondary uninstall rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_545\",\n      \"detail\": \"Request for $130 allocation with success_event 'fulfilled_first_app_order_from_new_install' and secondary_metric 'seven_day_uninstall_rate' <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_608\",\n      \"detail\": \"Scope cap is $130; current spend is $237.36, indicating the scope is over-budget, but the engine permits $65 based on active ad limits.\"\n    },\n    {\n      \"source_id\": \"ad_limit_119\",\n      \"detail\": \"Active limit for ad_98 is $65, preventing further allocation beyond this amount.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2600\",\n      \"detail\": \"ad_98 has 11 confirmed outcomes, meeting the requirement of 9+ outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2601\",\n      \"detail\": \"ad_97 has 0 confirmed outcomes (pending), failing the requirement for funding.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_608\",\n      \"outcomes_per_100_usd\": 9.27\n    }\n  ],\n  \"answers\": [\n    \"No, we cannot commit the full $130 today.\",\n    \"We can only allocate $65 to ad_98 due to its active spending limit.\",\n    \"Ad_97 cannot be funded because it lacks the required 9 confirmed outcomes.\"\n  ],\n  \"rationale\": \"We are allocating $65 to ad_98, which is the only ad meeting the confirmed outcome requirement. We cannot allocate the remaining $65 because ad_98 has reached its active spending limit of $65, and ad_97 has no confirmed outcomes. The scope is already over-budget, but the engine allows the $65 allocation based on the active ad limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4545,
+  "output_tokens": 840,
+  "thinking_tokens": 3118,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "case_id": "case_436",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_919",
+     "eligible": 1,
+     "cap": 15.0
+    },
+    {
+     "scope_id": "scope_920",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_68",
+     "scope_920"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_341",
+    "ad-limit_343"
+   ],
+   "ignored": [
+    "ad-limit_340",
+    "ad-limit_342"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_920"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5660,
+   "output_tokens": 428,
+   "reading": "The request asks for additional spend capacity, but all eligible scopes are already constrained by active operational limits.",
+   "exclusions": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_919",
+     "reason": "Active ad limit of $0 due to local fulfillment window constraints.",
+     "source_id": "ad_limit_341"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_920"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_67",
+     "scope_919"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_341",
+    "ad_limit_343"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:25:30",
+ "packet_chars": 12370,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity, but all eligible scopes are already constrained by active operational limits.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_67\",\n      \"scope_id\": \"scope_919\",\n      \"reason\": \"Active ad limit of $0 due to local fulfillment window constraints.\",\n      \"source_id\": \"ad_limit_341\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_436\",\n      \"detail\": \"Request for additional spend within $145 budget.\"\n    },\n    {\n      \"source_id\": \"ad_limit_341\",\n      \"detail\": \"Active limit of $0 for ad_67 in scope_919.\"\n    },\n    {\n      \"source_id\": \"ad_limit_343\",\n      \"detail\": \"Active limit of $72 for ad_68 in scope_920.\"\n    },\n    {\n      \"source_id\": \"delivery_1721\",\n      \"detail\": \"Ad_68 performance: 156 outcomes, 6.35% secondary rate (meets <=8% limit).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"There is no additional spend available for this campaign as all eligible scopes are already capped by active ad limits.\"\n  ],\n  \"rationale\": \"Scope 919 is excluded due to an active $0 limit. Scope 920 is capped at $72, which is already fully allocated in the default plan. No further capacity exists within the current operational constraints.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5660,
+  "output_tokens": 428,
+  "thinking_tokens": 1032,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

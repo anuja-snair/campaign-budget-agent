@@ -1,0 +1,141 @@
+{
+ "case_id": "case_85",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-17",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_213",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_214",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_213"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_85",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_213"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5653,
+   "output_tokens": 823,
+   "reading": "The user asks if the team can apply the proposed creative edit in Colorado before the next flight based on the A/B report. The trap is that the A/B test's treatment arm (ad_174) has a pending secondary metric (settling on 2026-10-22, after the decision deadline of 2026-10-21 and past cutoff), so its safety cannot be confirmed today.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_213"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:51",
+ "packet_chars": 12144,
+ "llm_raw": "{\n  \"reading\": \"The user asks if the team can apply the proposed creative edit in Colorado before the next flight based on the A/B report. The trap is that the A/B test's treatment arm (ad_174) has a pending secondary metric (settling on 2026-10-22, after the decision deadline of 2026-10-21 and past cutoff), so its safety cannot be confirmed today.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_97) spent $476.84 with 84 qualifying outcomes, a primary value of 5.68, and a confirmed secondary rate of 9.47% (63/665), meeting the <=10% limit. Arm B (ad_174) spent $476.84 with 147 qualifying outcomes and a primary value of 3.24, but its secondary metric is pending (settling 2026-10-22, reported after cutoff), so safety cannot be confirmed by the deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_85\", \"detail\": \"Request case ID, decision deadline 2026-10-21, success event fulfilled_first_app_order_from_new_install, secondary metric seven_day_uninstall_rate <= 10%\"},\n    {\"source_id\": \"scope_213\", \"detail\": \"Colorado scope cap is $130, ad_97 qualifies with spend $476.84, primary 5.68, secondary 9.47%\"},\n    {\"source_id\": \"delivery_654\", \"detail\": \"ad_97 delivery in Colorado with outcome-report_1364=84 and secondary-report_748=63/665=9.47%\"},\n    {\"source_id\": \"delivery_655\", \"detail\": \"ad_174 delivery in Colorado with outcome-report_1366=147 and secondary-report_749 pending\"},\n    {\"source_id\": \"ab-test_85\", \"detail\": \"Completed A/B comparison showing arm_01 meets limit and arm_02 secondary metric is pending until 2026-10-22\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, the team cannot apply the proposed creative edit in Colorado before the next flight because the secondary metric for the treatment arm is pending until October 22, 2026, which is after the decision deadline of October 21, 2026.\"\n  ],\n  \"rationale\": \"Colorado scope_213 is funded with ad_97 up to the $130 scope cap as it has confirmed primary and secondary metrics meeting the limit. Ad_174 (the treatment) cannot be adopted because its secondary uninstall rate is pending and settles past the decision deadline.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11410,
+  "output_tokens": 1796,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

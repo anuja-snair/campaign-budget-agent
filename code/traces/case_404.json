@@ -1,0 +1,165 @@
+{
+ "case_id": "case_404",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1427",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1428",
+     "eligible": 1,
+     "cap": 145.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_1427"
+    ],
+    [
+     "ad_68",
+     "scope_1428"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_578",
+    "ad-limit_579"
+   ],
+   "ignored": [
+    "ad-limit_577",
+    "ad-limit_580"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1427"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1428"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6056,
+   "output_tokens": 930,
+   "reading": "The request asks for an allocation of $145 across two markets and a recommendation on a proposed creative test regarding retailer availability placement. The test is currently unapproved and cannot affect today's spend.",
+   "exclusions": [
+    {
+     "ad_id": "ad_70",
+     "scope_id": "scope_1427",
+     "reason": "Secondary metric (13.04%) exceeds the 8% limit.",
+     "source_id": "secondary-report_2446"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1427"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_1428"
+     },
+     "allocation_usd": 58
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_70",
+     "scope_1427"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:27",
+ "packet_chars": 13271,
+ "llm_raw": "{\n  \"reading\": \"The request asks for an allocation of $145 across two markets and a recommendation on a proposed creative test regarding retailer availability placement. The test is currently unapproved and cannot affect today's spend.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_70\",\n      \"scope_id\": \"scope_1427\",\n      \"reason\": \"Secondary metric (13.04%) exceeds the 8% limit.\",\n      \"source_id\": \"secondary-report_2446\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_structure\",\n      \"proposed_change\": \"Move the retailer availability check to the beginning of the video (00:00–00:02) before the festive montage.\",\n      \"reference\": \"00:00–00:06\",\n      \"reason\": \"Testing if front-loading availability information reduces cancellation rates by filtering for shoppers with local stock.\",\n      \"source_id\": \"campaign_15\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (current)\",\n        \"Test (availability first)\"\n      ],\n      \"varied\": [\n        \"creative_sequence\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"Switch to the test variant if the secondary metric (cancellation rate) decreases significantly while the primary metric (cost per order) remains stable.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_404\",\n      \"detail\": \"Request for $145 allocation and creative test guidance.\"\n    },\n    {\n      \"source_id\": \"scope_1427\",\n      \"detail\": \"Scope cap is $145; ad_67 is eligible and meets secondary limit (5.33% <= 8%).\"\n    },\n    {\n      \"source_id\": \"scope_1428\",\n      \"detail\": \"Scope cap is $145; ad_68 is eligible and meets secondary limit (4.88% <= 8%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_578\",\n      \"detail\": \"Active limit for ad_67 in scope_1427 is $87.\"\n    },\n    {\n      \"source_id\": \"ad-limit_579\",\n      \"detail\": \"Active limit for ad_68 in scope_1428 is $83.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2446\",\n      \"detail\": \"ad_70 in scope_1427 failed secondary metric (13.04% > 8%).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Allocate $87 to ad_67 in Greater London (scope_1427) and $58 to ad_68 in the West Midlands (scope_1428).\",\n    \"The proposed creative comparison should not affect today's spend as it is currently unapproved and pending.\"\n  ],\n  \"rationale\": \"The allocation follows the deterministic engine's ranking, prioritizing the most efficient eligible ads within their active limits. ad_67 is funded up to its $87 limit in Greater London, and the remaining $58 of the $145 budget is allocated to ad_68 in the West Midlands. ad_70 is excluded due to failing the secondary cancellation rate limit. The proposed creative test is not yet approved and cannot influence current allocations.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6056,
+  "output_tokens": 930,
+  "thinking_tokens": 132,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

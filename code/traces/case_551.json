@@ -1,0 +1,151 @@
+{
+ "case_id": "case_551",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-10",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_613",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_614",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_136",
+     "scope_613"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_613"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6789,
+   "output_tokens": 666,
+   "reading": "The request asks to allocate $125 to the best creative, but only one ad in the eligible scope meets the secondary metric limit of 12%.",
+   "exclusions": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_613",
+     "reason": "Secondary metric (13.0%) exceeds the 12% limit.",
+     "source_id": "secondary-report_1317"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_614",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_614"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_136",
+     "scope": {
+      "scope_id": "scope_613"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_135",
+     "scope_613"
+    ],
+    "scope_614"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:23",
+ "packet_chars": 15564,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $125 to the best creative, but only one ad in the eligible scope meets the secondary metric limit of 12%.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_135\",\n      \"scope_id\": \"scope_613\",\n      \"reason\": \"Secondary metric (13.0%) exceeds the 12% limit.\",\n      \"source_id\": \"secondary-report_1317\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_614\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_614\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_551\",\n      \"detail\": \"Request objective: cost_per_outcome, secondary_metric: first_exercise_test_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_613\",\n      \"detail\": \"Scope cap is $125; ad_136 meets secondary metric (10.0%) and is eligible.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1317\",\n      \"detail\": \"ad_135 secondary metric is 13.0% (26/200), failing the 12% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1318\",\n      \"detail\": \"ad_136 secondary metric is 10.0% (26/260), meeting the 12% limit.\"\n    },\n    {\n      \"source_id\": \"scope_614\",\n      \"detail\": \"Scope 614 is marked eligible=False.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_613\",\n      \"cushion_to_limit_pp\": 2.0\n    }\n  ],\n  \"answers\": [\n    \"Ad 136 is the only creative eligible for funding as it is the only one in the eligible scope that meets the 12% failure rate limit.\"\n  ],\n  \"rationale\": \"Ad 136 is the only creative in the eligible scope (scope_613) that meets the secondary metric limit of 12%. Ad 135 was excluded because its failure rate of 13.0% exceeds the limit. Scope 614 is ineligible for this buy.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6789,
+  "output_tokens": 666,
+  "thinking_tokens": 899,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

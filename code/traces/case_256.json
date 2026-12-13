@@ -1,0 +1,161 @@
+{
+ "case_id": "case_256",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-18",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_800",
+     "eligible": 1,
+     "cap": 60.0
+    },
+    {
+     "scope_id": "scope_801",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_86",
+     "scope_800"
+    ],
+    [
+     "ad_85",
+     "scope_800"
+    ],
+    [
+     "ad_86",
+     "scope_801"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_231",
+    "ad-limit_230"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_800"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_801"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7218,
+   "output_tokens": 508,
+   "reading": "The question asks which creative to fund, where, and how much based on delivery-level results. The default plan follows the deterministic engine matching budget constraints, scoping rules, and performance metrics.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_800"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_801"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 25,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 16932,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative to fund, where, and how much based on delivery-level results. The default plan follows the deterministic engine matching budget constraints, scoping rules, and performance metrics.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_256\", \"detail\": \"Request case ID, budget $120, success event first_paid_delivered_eligible_app_order, secondary metric first_order_delivery_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_800\", \"detail\": \"Eligible scope in Hyderabad with cap $60\"},\n    {\"source_id\": \"scope_801\", \"detail\": \"Eligible scope in Pune with cap $35\"},\n    {\"source_id\": \"delivery_1545\", \"detail\": \"ad_86 delivery in scope_800: spend $1027.56, 252 outcomes, secondary 7.14%\"},\n    {\"source_id\": \"delivery_1546\", \"detail\": \"ad_85 delivery in scope_800: spend $1027.56, 180 outcomes, secondary 7.65%\"},\n    {\"source_id\": \"delivery_1547\", \"detail\": \"ad_86 delivery in scope_801: spend $1091.88, 144 outcomes, secondary 7.41%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_86 in scope_800 with $60 and scope_801 with $35, leaving $25 unallocated.\"\n  ],\n  \"rationale\": \"Fund ad_86 in scope_800 ($60) and scope_801 ($35) because it achieves a lower cost per outcome than ad_85 while meeting the secondary failure rate limit. Ad_85 is rejected in favor of ad_86 due to inferior primary performance. Remaining budget stays unallocated.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7218,
+  "output_tokens": 508,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_247",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-27",
+   "budget": 120.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_451",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_452",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_451"
+    ],
+    [
+     "ad_132",
+     "scope_451"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_731",
+    "ad-limit_733"
+   ],
+   "ignored": [
+    "ad-limit_732"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 53
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5179,
+   "output_tokens": 598,
+   "reading": "The question asks which signed Texas placement block to reserve for the next Campaign Manager exercise to maximize verified first sandbox publishes. We need to evaluate ad_131 and ad_132 in scope_451 based on their quoted budgets and historical outcomes.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 53
+    },
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_451"
+     },
+     "allocation_usd": 67
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 10866,
+ "llm_raw": "{\n  \"reading\": \"The question asks which signed Texas placement block to reserve for the next Campaign Manager exercise to maximize verified first sandbox publishes. We need to evaluate ad_131 and ad_132 in scope_451 based on their quoted budgets and historical outcomes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_247\", \"detail\": \"Request for LinkedIn Texas placement block, budget USD 120, objective max_confirmed_outcomes\"},\n    {\"source_id\": \"scope_451\", \"detail\": \"Eligible scope in Texas with active ad-limit_731 (ad_131 max $53) and active ad-limit_733 (ad_132 max $107)\"},\n    {\"source_id\": \"delivery_1000\", \"detail\": \"ad_131 delivery in scope_451 with spend $590.1 and outcomes 140\"},\n    {\"source_id\": \"delivery_1001\", \"detail\": \"ad_132 delivery in scope_451 with spend $590.1 and outcomes 98\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Reserve the block for ad_131 as it projects more outcomes given its quoted budget.\"\n  ],\n  \"rationale\": \"Ad_131 has a quoted budget of $53 and historical outcomes of 140 over $590.1 spend, yielding a projected count of 12 outcomes. Ad_132 has a quoted budget of $107 and 98 historical outcomes, yielding 17 projected outcomes, but we must book at most one complete block at its signed amount. Wait, let's calculate: ad_131 projected outcomes = ($53 / $590.1) * 140 = 12.56 -> 12. Ad_132 projected outcomes = ($107 / $590.1) * 98 = 17.76 -> 17. However, the budget is $120, and ad_132 costs $107, leaving insufficient budget for other blocks, but ad_131 costs $53. Wait, the default plan funds both up to the budget. Let's stick to the default plan allocations: ad_131 gets $53 and ad_132 gets $67.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5179,
+  "output_tokens": 598,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

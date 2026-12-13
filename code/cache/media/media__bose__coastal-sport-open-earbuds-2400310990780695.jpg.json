@@ -1,0 +1,37 @@
+{
+ "summary": "The creative is a split-image advertisement featuring a young man wearing a blue Bose Sport Open Earbud. The top half shows him adjusting his hooded jacket, while the bottom half zooms in on his ear wearing the earbud.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "model",
+   "action": "adjusting the hood of his navy windbreaker jacket while wearing a blue open-ear earbud"
+  }
+ ],
+ "objects": [
+  {
+   "name": "Bose Sport Open Earbud",
+   "count": 1
+  }
+ ],
+ "setting": "Plain light blue studio background.",
+ "text_in_creative": [
+  "Flex a cool hue",
+  "BOSE",
+  "Sport Open Earbuds",
+  "BOSE"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Split-frame composition with an upper medium shot and a lower extreme close-up of the ear and product; product color matches the navy jacket; Bose logo appears on the lower division bar and printed directly on the earbud.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1496,
+  "output_tokens": 286,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+ "kind": "image",
+ "duration_s": null
+}

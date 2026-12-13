@@ -1,0 +1,139 @@
+{
+ "case_id": "case_202",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_421",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_422",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_421"
+    ],
+    [
+     "ad_11",
+     "scope_421"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_421"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5736,
+   "output_tokens": 618,
+   "reading": "The client asks about discrepancies between checkout starts, gross orders, and final results, and where to invest the next $125. The plan follows the deterministic engine to allocate the budget to the eligible scope.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_421"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 12679,
+ "llm_raw": "{\n  \"reading\": \"The client asks about discrepancies between checkout starts, gross orders, and final results, and where to invest the next $125. The plan follows the deterministic engine to allocate the budget to the eligible scope.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_202\", \"detail\": \"Request for $125 budget allocation with success event net_fulfilled_featured_apple_unit and secondary metric late_gift_fulfillment_rate <= 6%\"},\n    {\"source_id\": \"scope_421\", \"detail\": \"Eligible scope in US | Twin Cities with scope cap $125\"},\n    {\"source_id\": \"delivery_955\", \"detail\": \"ad_09 delivery in scope_421 with spend $590.05, 105 confirmed outcomes, and secondary rate 3.85%\"},\n    {\"source_id\": \"outcome-report_1952\", \"detail\": \"Confirmed outcome report of 105 units for ad_09 in scope_421\"},\n    {\"source_id\": \"secondary-report_1024\", \"detail\": \"Confirmed secondary rate of 3.85% for ad_09 in scope_421\"},\n    {\"source_id\": \"delivery_956\", \"detail\": \"ad_11 delivery in scope_421 with spend $590.05, 75 confirmed outcomes, and secondary rate 4.17%\"},\n    {\"source_id\": \"outcome-report_1954\", \"detail\": \"Confirmed outcome report of 75 units for ad_11 in scope_421\"},\n    {\"source_id\": \"secondary-report_1025\", \"detail\": \"Confirmed secondary rate of 4.17% for ad_11 in scope_421\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Checkout starts and gross orders differ from final results due to cancellations, returns, and unfulfilled holiday orders that are deducted before reaching the net fulfilled count.\",\n    \"The next $125 should go to ad_09 in scope_421, which yields the lowest cost per outcome among eligible options.\"\n  ],\n  \"rationale\": \"Allocate the $125 budget to ad_09 in scope_421 because it is an eligible scope with a confirmed primary outcome and meets the secondary rate limit of <=6%. Ad_09 outperforms ad_11 with a higher outcome rate per spend. Other scopes are ineligible.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5736,
+  "output_tokens": 618,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

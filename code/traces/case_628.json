@@ -1,0 +1,167 @@
+{
+ "case_id": "case_628",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-01",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1449",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1450",
+     "eligible": 1,
+     "cap": 100.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_1449"
+    ],
+    [
+     "ad_82",
+     "scope_1450"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_618",
+    "ad-limit_619"
+   ],
+   "ignored": [
+    "ad-limit_617",
+    "ad-limit_620"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1449"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1450"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8385,
+   "output_tokens": 767,
+   "reading": "The request asks for an allocation of $160, but active ad limits cap total spend at $150, leaving $10 unallocated. The proposed creative test is pending and does not affect today's spend.",
+   "exclusions": [
+    {
+     "ad_id": "ad_84",
+     "scope_id": "scope_1449",
+     "reason": "Secondary metric (substitution_rate) of 14.95% exceeds the 10% limit.",
+     "source_id": "secondary-report_2475"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1449"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1450"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_84",
+     "scope_1449"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:33:08",
+ "packet_chars": 22403,
+ "llm_raw": "{\n  \"reading\": \"The request asks for an allocation of $160, but active ad limits cap total spend at $150, leaving $10 unallocated. The proposed creative test is pending and does not affect today's spend.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_84\",\n      \"scope_id\": \"scope_1449\",\n      \"reason\": \"Secondary metric (substitution_rate) of 14.95% exceeds the 10% limit.\",\n      \"source_id\": \"secondary-report_2475\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ZIP-check-first\",\n        \"Basket-example-first\"\n      ],\n      \"varied\": [\n        \"Order of ZIP availability check and basket example\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary substitution rate remains <= 10% after both arms settle\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_628\",\n      \"detail\": \"Request for $160 budget allocation across two markets.\"\n    },\n    {\n      \"source_id\": \"ad-limit_618\",\n      \"detail\": \"Active limit for ad_81 in scope_1449 is $60.\"\n    },\n    {\n      \"source_id\": \"ad-limit_619\",\n      \"detail\": \"Active limit for ad_82 in scope_1450 is $90.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2473\",\n      \"detail\": \"ad_81 substitution rate is 6.67%, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2474\",\n      \"detail\": \"ad_82 substitution rate is 7.89%, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2475\",\n      \"detail\": \"ad_84 substitution rate is 14.95%, failing the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The total allocation is $150 ($60 for ad_81 in Atlanta, $90 for ad_82 in Chicago), leaving $10 unallocated.\",\n    \"The proposed creative comparison should not affect today's spend as it is pending approval.\"\n  ],\n  \"rationale\": \"We fund ad_81 and ad_82 up to their active limits of $60 and $90 respectively. Ad_84 is excluded because its substitution rate of 14.95% exceeds the 10% limit. The pending creative test does not impact current allocations.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8385,
+  "output_tokens": 767,
+  "thinking_tokens": 1088,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

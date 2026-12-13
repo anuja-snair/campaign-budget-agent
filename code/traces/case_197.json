@@ -1,0 +1,156 @@
+{
+ "case_id": "case_197",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-24",
+   "budget": 155.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_417",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_418",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_75",
+     "scope_417"
+    ],
+    [
+     "ad_76",
+     "scope_417"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_725",
+    "ad-limit_727"
+   ],
+   "ignored": [
+    "ad-limit_726"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 5
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 86
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6391,
+   "output_tokens": 488,
+   "reading": "The question asks to fund one paid media reservation in Greater London for Renault dealers based on signed booking windows. The trap is picking based on historical total outcomes instead of the available budget limit and block price.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_75",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 69
+    },
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_417"
+     },
+     "allocation_usd": 86
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 14761,
+ "llm_raw": "{\n  \"reading\": \"The question asks to fund one paid media reservation in Greater London for Renault dealers based on signed booking windows. The trap is picking based on historical total outcomes instead of the available budget limit and block price.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_197\", \"detail\": \"Request for Greater London Renault dealers, budget $155, success event attended_eligible_kangoo_e_tech_test_drive, secondary metric dealer_no_show_rate <= 18%\"},\n    {\"source_id\": \"ad-limit_725\", \"detail\": \"ad_75 active limit $69 in scope_417\"},\n    {\"source_id\": \"ad-limit_727\", \"detail\": \"ad_76 active limit $142 in scope_417\"},\n    {\"source_id\": \"scope_417\", \"detail\": \"Greater London scope eligible=True, shared scope cap none\"},\n    {\"source_id\": \"delivery_949\", \"detail\": \"ad_75 delivery: spend $432.6, outcomes 130, secondary 15.66% <= 18%\"},\n    {\"source_id\": \"delivery_950\", \"detail\": \"ad_76 delivery: spend $432.6, outcomes 100, secondary 15.31% <= 18%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_75 is funded at its $69 signed block amount.\",\n    \"Ad_76 is funded at its $86 remaining budget amount.\"\n  ],\n  \"rationale\": \"Both ad_75 and ad_76 in scope_417 meet eligibility and secondary limits. Following the default plan constrained by the $155 total budget, ad_75 is funded at $69 and ad_76 is funded at the remaining $86.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6391,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

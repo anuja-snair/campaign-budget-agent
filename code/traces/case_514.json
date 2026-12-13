@@ -1,0 +1,149 @@
+{
+ "case_id": "case_514",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-24",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_982",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_983",
+     "eligible": 1,
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_93",
+     "scope_983"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_401",
+    "ad-limit_403"
+   ],
+   "ignored": [
+    "ad-limit_400",
+    "ad-limit_402"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_983"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5324,
+   "output_tokens": 557,
+   "reading": "The request asks for additional spend capacity for retained Air Monarch IV orders, but the only eligible scope (scope_983) is already capped by an active ad limit, and the other eligible scope (scope_982) has no remaining capacity.",
+   "exclusions": [
+    {
+     "ad_id": "ad_92",
+     "scope_id": "scope_982",
+     "reason": "Ad limit active with 0 remaining capacity.",
+     "source_id": "ad-limit_401"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_93",
+     "scope": {
+      "scope_id": "scope_983"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_92",
+     "scope_982"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 11075,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity for retained Air Monarch IV orders, but the only eligible scope (scope_983) is already capped by an active ad limit, and the other eligible scope (scope_982) has no remaining capacity.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_92\",\n      \"scope_id\": \"scope_982\",\n      \"reason\": \"Ad limit active with 0 remaining capacity.\",\n      \"source_id\": \"ad-limit_401\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_982\",\n      \"detail\": \"Scope 982 is eligible but has 0 remaining capacity due to active ad-limit_401.\"\n    },\n    {\n      \"source_id\": \"scope_983\",\n      \"detail\": \"Scope 983 is eligible and funded at the $62 limit set by active ad-limit_403.\"\n    },\n    {\n      \"source_id\": \"case_514\",\n      \"detail\": \"Total budget is $125; $62 is allocated to ad_93, leaving $63 unallocated due to lack of eligible capacity.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_983\",\n      \"eligible_air_monarch_iv_return_rate_pct\": 7.64\n    }\n  ],\n  \"answers\": [\n    \"There is no additional spend capacity available for this campaign because the only eligible scope with remaining capacity (scope_983) is restricted by an active ad limit of $62, and scope_982 has 0 capacity.\"\n  ],\n  \"rationale\": \"The default plan correctly identifies that ad_93 in scope_983 is the only eligible, active placement. Because scope_982 is fully capped at $0 and scope_983 is capped at $62, the remaining $63 of the $125 budget cannot be allocated to any eligible, performing ads. No further spend can be utilized under current operational constraints.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5324,
+  "output_tokens": 557,
+  "thinking_tokens": 122,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

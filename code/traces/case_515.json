@@ -1,0 +1,153 @@
+{
+ "case_id": "case_515",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-19",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1437",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1438",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_1437"
+    ],
+    [
+     "ad_71",
+     "scope_1438"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_598",
+    "ad-limit_599"
+   ],
+   "ignored": [
+    "ad-limit_597",
+    "ad-limit_600"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1437"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1438"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5694,
+   "output_tokens": 869,
+   "reading": "The client has $150 available for the next week, which is fully allocated to the two active, eligible ads based on their current spend limits.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_1437"
+     },
+     "allocation_usd": 85
+    },
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_1438"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 12248,
+ "llm_raw": "{\n  \"reading\": \"The client has $150 available for the next week, which is fully allocated to the two active, eligible ads based on their current spend limits.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Headline\",\n      \"proposed_change\": \"Start the headline with the specific parlour name (e.g., 'Visit the Panchvati Parlour' instead of 'In Panchvati, Nashik?')\",\n      \"reference\": \"Copy line 1\",\n      \"reason\": \"To test if explicitly stating the location name reduces navigation errors and improves the secondary metric (invalid campaign code rate).\",\n      \"source_id\": \"case_515\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Copy)\",\n        \"Variant (Parlour Name First)\"\n      ],\n      \"varied\": [\n        \"Headline copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"CTA\",\n        \"Offer\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the variant if the invalid_campaign_code_rate decreases significantly while remaining <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_515\",\n      \"detail\": \"Request budget of $150; secondary metric limit 10%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_598\",\n      \"detail\": \"ad_72 (scope_1437) active limit $85.\"\n    },\n    {\n      \"source_id\": \"ad-limit_599\",\n      \"detail\": \"ad_71 (scope_1438) active limit $65.\"\n    },\n    {\n      \"source_id\": \"delivery_2445\",\n      \"detail\": \"ad_72 secondary rate 8.0% (meets <= 10%).\"\n    },\n    {\n      \"source_id\": \"delivery_2446\",\n      \"detail\": \"ad_71 secondary rate 9.09% (meets <= 10%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_1437\",\n      \"cushion_to_limit_pp\": 2.0\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1438\",\n      \"cushion_to_limit_pp\": 0.91\n    }\n  ],\n  \"answers\": [\n    \"The full $150 budget is allocated: $85 to ad_72 in scope_1437 and $65 to ad_71 in scope_1438.\",\n    \"To test the parlour name variant, run an A/B test with equal spend per arm, keeping all other variables constant, and monitor the invalid campaign code rate.\"\n  ],\n  \"rationale\": \"Both ad_72 and ad_71 are eligible and meet the secondary metric limit of 10%. Their active spend limits ($85 and $65) sum to exactly the $150 budget, leaving no unallocated funds. The proposed test addresses the client's question about location errors by isolating the headline copy while holding all other variables fixed.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5694,
+  "output_tokens": 869,
+  "thinking_tokens": 141,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

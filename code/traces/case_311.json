@@ -1,0 +1,126 @@
+{
+ "case_id": "case_311",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-25",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_486",
+     "eligible": 1,
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_132",
+     "scope_486"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_102"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_486"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4501,
+   "output_tokens": 438,
+   "reading": "The request asks to commit the remaining $120 of the budget. Ad 132 has a confirmed outcome and meets the limit, but is capped at $60, leaving $60 unallocated because Ad 131's primary outcome report is pending settlement as of the cutoff.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_486"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 8956,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit the remaining $120 of the budget. Ad 132 has a confirmed outcome and meets the limit, but is capped at $60, leaving $60 unallocated because Ad 131's primary outcome report is pending settlement as of the cutoff.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_311\", \"detail\": \"Total budget is $120, requesting a plan for the remaining budget with an objective of cost_per_outcome.\"},\n    {\"source_id\": \"outcome-report_2182\", \"detail\": \"Ad 132 has 10 confirmed outcomes reported on 2026-08-18.\"},\n    {\"source_id\": \"ad-limit_102\", \"detail\": \"Ad 132 in scope_486 has an active ad limit of max $60.\"},\n    {\"source_id\": \"outcome-report_2183\", \"detail\": \"Ad 131 outcome report is PENDING as of the 2026-08-25 cutoff, settling on 2026-08-29.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we cannot commit the full $120 today because ad_132 is capped at $60 and ad_131 has a pending outcome report that cannot be used before the cutoff.\"\n  ],\n  \"rationale\": \"We fund ad_132 in scope_486 up to its $60 limit using confirmed outcomes. Ad_131 is rejected for today because its primary outcome report is pending past the cutoff. The remaining $60 stays unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4501,
+  "output_tokens": 438,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

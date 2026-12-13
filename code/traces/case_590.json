@@ -1,0 +1,144 @@
+{
+ "case_id": "case_590",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-29",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_640",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_641",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_640"
+    ],
+    [
+     "ad_132",
+     "scope_640"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_640"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4782,
+   "output_tokens": 693,
+   "reading": "The request asks to allocate $120 to the best-performing creative in eligible scopes, optimizing for cost per verified first sandbox campaign published while maintaining a failure rate of 10% or less.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_641",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_641"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_131",
+     "scope": {
+      "scope_id": "scope_640"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_641"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:30",
+ "packet_chars": 9536,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $120 to the best-performing creative in eligible scopes, optimizing for cost per verified first sandbox campaign published while maintaining a failure rate of 10% or less.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_641\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_641\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_590\",\n      \"detail\": \"Request for $120 budget, success event 'verified_first_sandbox_campaign_published', and secondary limit of <=10% failure rate.\"\n    },\n    {\n      \"source_id\": \"scope_640\",\n      \"detail\": \"Eligible scope with cap $120. Ad_131 primary cost $4.96, secondary 10.0%. Ad_132 primary cost $6.62, secondary 8.0%.\"\n    },\n    {\n      \"source_id\": \"scope_641\",\n      \"detail\": \"Ineligible scope (eligible=False).\"\n    },\n    {\n      \"source_id\": \"delivery_1290\",\n      \"detail\": \"Ad_131 performance in scope_640: 80 outcomes, 10.0% failure rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1291\",\n      \"detail\": \"Ad_132 performance in scope_640: 60 outcomes, 8.0% failure rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_640\",\n      \"cost_per_outcome_usd\": 4.96\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_640\",\n      \"cost_per_outcome_usd\": 6.62\n    }\n  ],\n  \"answers\": [\n    \"Ad_131 earns the next $120 because it has the lowest cost per verified first campaign published ($4.96) while meeting the 10% failure rate limit.\"\n  ],\n  \"rationale\": \"Ad_131 is the most efficient creative in the only eligible scope (scope_640), with a cost per outcome of $4.96 compared to $6.62 for ad_132. Both ads meet the secondary failure rate limit of 10%. Ad_131 is selected to maximize the number of verified first campaigns published within the $120 budget.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4782,
+  "output_tokens": 693,
+  "thinking_tokens": 124,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

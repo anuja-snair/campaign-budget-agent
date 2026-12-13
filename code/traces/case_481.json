@@ -1,0 +1,149 @@
+{
+ "case_id": "case_481",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-25",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_572",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_573",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_572"
+    ],
+    [
+     "ad_108",
+     "scope_572"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_572"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12752,
+   "output_tokens": 696,
+   "reading": "The request asks to allocate $140 to the best-performing creative for first completed test-mode checkouts, subject to a 2% live-mode misrouting rate cap. Ad_108 is the superior performer based on cost per outcome.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_573",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_573"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_572"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_573"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 37087,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $140 to the best-performing creative for first completed test-mode checkouts, subject to a 2% live-mode misrouting rate cap. Ad_108 is the superior performer based on cost per outcome.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_573\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_573\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_481\",\n      \"detail\": \"Request for $140 budget, success event 'first_completed_assigned_test_mode_checkout', and secondary metric 'live_mode_misrouting_rate' <= 2%.\"\n    },\n    {\n      \"source_id\": \"scope_572\",\n      \"detail\": \"Scope 572 is eligible. Ad_107 (primary $3.73, secondary 2.0%) and Ad_108 (primary $5.06, secondary 0.0%) both meet the secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1184\",\n      \"detail\": \"Ad_107 performance: 76 outcomes, $283.2 spend, 2.0% misrouting rate.\"\n    },\n    {\n      \"source_id\": \"delivery_1185\",\n      \"detail\": \"Ad_108 performance: 56 outcomes, $283.2 spend, 0.0% misrouting rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope_id\": \"scope_572\",\n      \"outcomes_per_100_usd\": 26.84\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope_id\": \"scope_572\",\n      \"outcomes_per_100_usd\": 19.77\n    }\n  ],\n  \"answers\": [\n    \"Ad_107 is the most efficient creative, delivering 26.84 outcomes per $100 compared to 19.77 for Ad_108, and should receive the $140 allocation.\"\n  ],\n  \"rationale\": \"Ad_107 is the most cost-effective creative, with a primary metric of $3.73 per outcome versus $5.06 for Ad_108. Both ads meet the 2% misrouting rate cap. Ad_107 is the optimal choice for the $140 allocation as it maximizes outcomes within the eligible scope.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12752,
+  "output_tokens": 696,
+  "thinking_tokens": 119,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

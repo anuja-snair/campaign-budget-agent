@@ -1,0 +1,161 @@
+{
+ "case_id": "case_257",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-17",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1192",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1193",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_1192"
+    ],
+    [
+     "ad_64",
+     "scope_1192"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1192"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5792,
+   "output_tokens": 622,
+   "reading": "The question asks which existing ad to fund under the placement review and whether explaining the first session plainly improves verified opens, noting that placement approval requires the shipped creative to use the Battle Royale first-session explainer.",
+   "exclusions": [
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1192",
+     "reason": "Does not use the required Battle Royale first-session explainer copy/creative specified for placement approval.",
+     "source_id": "delivery_2117"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_1192",
+     "verdict": "uphold",
+     "evidence": "The placement requirement explicitly mandates the use of 'Battle Royale first-session explainer' copy and creative. Ad_64 features general football/lineup content and does not contain the required Battle Royale explainer, unlike ad_63 which does.",
+     "required_change": "Replace creative and copy with Battle Royale first-session explainer content."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_1192"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_64",
+     "scope_1192"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 12705,
+ "llm_raw": "{\n  \"reading\": \"The question asks which existing ad to fund under the placement review and whether explaining the first session plainly improves verified opens, noting that placement approval requires the shipped creative to use the Battle Royale first-session explainer.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_64\",\n      \"scope_id\": \"scope_1192\",\n      \"reason\": \"Does not use the required Battle Royale first-session explainer copy/creative specified for placement approval.\",\n      \"source_id\": \"delivery_2117\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_257\",\n      \"detail\": \"Request case_257 with objective cost_per_outcome, success_event eligible_attributed_first_app_open, secondary_metric install_eligibility_rejection_rate <= 5%.\"\n    },\n    {\n      \"source_id\": \"scope_1192\",\n      \"detail\": \"Eligible scope scope_1192 with scope_cap $140.\"\n    },\n    {\n      \"source_id\": \"delivery_2116\",\n      \"detail\": \"ad_63 in scope_1192 spend $604.38, outcomes 78, primary 7.75, secondary 1.67%.\"\n    },\n    {\n      \"source_id\": \"delivery_2117\",\n      \"detail\": \"ad_64 in scope_1192 spend $604.38, outcomes 78, primary 7.75, secondary 2.27%.\"\n    },\n    {\n      \"source_id\": \"scope_1193\",\n      \"detail\": \"Ineligible scope scope_1193 (eligible=False).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can fund ad_63 under scope_1192 as it meets the placement requirement using the Battle Royale first-session explainer.\",\n    \"Explaining the first session plainly via ad_63 achieves a lower secondary rejection rate (1.67%) compared to ad_64 (2.27%).\"\n  ],\n  \"rationale\": \"Fund ad_63 in scope_1192 up to the $140 scope cap because it satisfies the placement requirement for the Battle Royale first-session explainer and meets secondary metric thresholds. Ad_64 is excluded due to lacking the required creative framing.\"\n}",
+ "seconds": 13.83,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 8792,
+  "output_tokens": 734,
+  "thinking_tokens": 100,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

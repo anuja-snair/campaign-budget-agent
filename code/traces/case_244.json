@@ -1,0 +1,140 @@
+{
+ "case_id": "case_244",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-21",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_146",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_147",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_146"
+    ],
+    [
+     "ad_150",
+     "scope_146"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_244",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_150",
+     "scope": {
+      "scope_id": "scope_146"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6621,
+   "output_tokens": 1153,
+   "reading": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. We analyze the completed A/B comparison ab-test_244 and evaluate what we can claim and where to repeat it.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_150",
+     "scope": {
+      "scope_id": "scope_146"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 16555,
+ "llm_raw": "{\n  \"reading\": \"The account team credits a single creative edit for the improvement in unique intended PDF downloads. We analyze the completed A/B comparison ab-test_244 and evaluate what we can claim and where to repeat it.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_244\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line added to ad copy ('Find out who owns each API before your next platform review.')\", \"CTA changed from 'Download' to 'Learn More'\"],\n      \"held_fixed\": [\"Audience eligibility (scope_146)\", \"Platform and placement (LinkedIn feed)\", \"Delivery dates\", \"Media asset\", \"Offer\", \"Total arm spend ($484.32)\"],\n      \"finding\": \"Arm 1 (control, ad_24) spent $484.32, achieved 72 qualifying outcomes, primary value 6.73 USD per outcome, and a secondary failed guide delivery rate of 7.45% (28/376), meeting the <=8.0% limit. Arm 2 (treatment, ad_150) spent $484.32, achieved 156 qualifying outcomes, primary value 3.10 USD per outcome, and a secondary failed delivery rate of 6.84% (40/585), meeting the <=8.0% limit. Because multiple elements changed simultaneously (opening line and CTA), the test compares the whole ads rather than isolating a single element.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_244\", \"detail\": \"Request for case_244 with $140 budget, success_event unique_confirmed_intended_guide_download, and secondary metric failed_guide_delivery_rate <= 8%\"},\n    {\"source_id\": \"scope_146\", \"detail\": \"Eligible scope with scope_cap $140 containing ad_24 and ad_150\"},\n    {\"source_id\": \"scope_147\", \"detail\": \"Ineligible scope_147 containing ad_25 with spend $411.60 and outcomes 186\"},\n    {\"source_id\": \"delivery_552\", \"detail\": \"ad_24 delivery on 2026-01-16 with spend $484.32, outcomes 72, secondary 7.45%\"},\n    {\"source_id\": \"delivery_553\", \"detail\": \"ad_150 delivery on 2026-01-16 with spend $484.32, outcomes 156, secondary 6.84%\"},\n    {\"source_id\": \"ab-test_244\", \"detail\": \"Completed A/B comparison between ad_24 (arm_01) and ad_150 (arm_02)\"},\n    {\"source_id\": \"outcome-report_1160\", \"detail\": \"Outcome report for delivery_552 showing 72 confirmed downloads\"},\n    {\"source_id\": \"outcome-report_1162\", \"detail\": \"Outcome report for delivery_553 showing 156 confirmed downloads\"},\n    {\"source_id\": \"secondary-report_642\", \"detail\": \"Secondary report for delivery_552 showing 28/376 failed deliveries (7.45%)\"},\n    {\"source_id\": \"secondary-report_643\", \"detail\": \"Secondary report for delivery_553 showing 40/585 failed deliveries (6.84%)\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_150\", \"scope_id\": \"scope_146\", \"outcomes_per_100_usd\": 32.21},\n    {\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_146\", \"outcomes_per_100_usd\": 14.87}\n  ],\n  \"answers\": [\n    \"We can claim 156 unique confirmed downloads at a cost of $3.10 per outcome using ad_150 in scope_146.\",\n    \"We can repeat this winning creative in eligible platform engineering lead segments matching scope_146.\"\n  ],\n  \"rationale\": \"Funded ad_150 in scope_146 with $140 because it achieved a lower cost per unique confirmed guide download (3.10 USD) and a compliant secondary failure rate (6.84%) compared to ad_24. Ad_25 was rejected due to ineligible scope. The A/B test changed multiple elements simultaneously, so attribution to a single edit cannot be isolated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6621,
+  "output_tokens": 1153,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "case_id": "case_103",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1115",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1116",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_1115"
+    ],
+    [
+     "ad_55",
+     "scope_1115"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_647",
+    "ad-limit_644"
+   ],
+   "ignored": [
+    "ad-limit_646",
+    "ad-limit_648",
+    "ad-limit_643",
+    "ad-limit_645"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_1115"
+     },
+     "allocation_usd": 108
+    },
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1115"
+     },
+     "allocation_usd": 22
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5810,
+   "output_tokens": 513,
+   "reading": "The question asks which supplied ad is eligible for the Northeast Ramp follow-up slot and what should remain in the artwork according to the active ad limits. Ad_55 is eligible because it meets the CTA and provider-monitoring requirements, whereas ad_54 requires 'Request a demo' destination which matches ad_55's CTA, but ad_55's ad limit and creative properly trace provider and model.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_1115"
+     },
+     "allocation_usd": 108
+    },
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_1115"
+     },
+     "allocation_usd": 22
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 12678,
+ "llm_raw": "{\n  \"reading\": \"The question asks which supplied ad is eligible for the Northeast Ramp follow-up slot and what should remain in the artwork according to the active ad limits. Ad_55 is eligible because it meets the CTA and provider-monitoring requirements, whereas ad_54 requires 'Request a demo' destination which matches ad_55's CTA, but ad_55's ad limit and creative properly trace provider and model.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_103\", \"detail\": \"Request case_103 with $130 budget for Northeast Ramp follow-up.\"},\n    {\"source_id\": \"scope_1115\", \"detail\": \"Eligible scope in Northeast with scope cap $130.\"},\n    {\"source_id\": \"ad-limit_644\", \"detail\": \"Active ad limit for ad_55: max $108 requiring provider and model dimensions and Request a demo CTA.\"},\n    {\"source_id\": \"ad-limit_647\", \"detail\": \"Active ad limit for ad_54: max $130 requiring Request a demo destination.\"},\n    {\"source_id\": \"delivery_2008\", \"detail\": \"ad_54 spend $315.6, outcomes 24, secondary 17.74%.\"},\n    {\"source_id\": \"delivery_2009\", \"detail\": \"ad_55 spend $315.6, outcomes 24, secondary 16.98%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_55 is eligible for the Northeast Ramp follow-up slot.\",\n    \"The artwork and creative must explicitly use provider and model as the dimensions for tracing AI spend with a Request a demo destination.\"\n  ],\n  \"rationale\": \"Ad_55 meets the active ad limits, CTA requirements, and secondary threshold under scope_1115. Ad_54 has a 'Learn More' CTA which conflicts with the required 'Request a demo' destination in the active sign-off.\"\n}",
+ "seconds": 0.07,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11763,
+  "output_tokens": 1093,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

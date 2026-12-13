@@ -1,0 +1,112 @@
+{
+ "summary": "An ad for Samsung Galaxy Z Fold8 showcasing Quick Share features with users sitting on a couch. The video highlights how easy it is to share files between devices.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "A woman sitting on a blue sofa holding a phone.",
+   "on_screen_text": "SAMSUNG presents switchers"
+  },
+  {
+   "start": "00:02",
+   "end": "00:05",
+   "visual": "A man and a woman talking on a couch.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:05",
+   "end": "00:07",
+   "visual": "An older woman looking intently.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:07",
+   "end": "00:08",
+   "visual": "A man getting up from the couch.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:08",
+   "end": "00:09",
+   "visual": "Close-up of a foldable phone being opened.",
+   "on_screen_text": "Quick Share available between select Galaxy devices and compatible Apple devices, subject to change without notice, and provided by Google. Requires Bluetooth connection. AirDrop is a registered trademark of Apple Inc."
+  },
+  {
+   "start": "00:09",
+   "end": "00:11",
+   "visual": "Close-up of hands operating the open foldable phone screen displaying Quick Share.",
+   "on_screen_text": "Quick Share"
+  },
+  {
+   "start": "00:11",
+   "end": "00:13",
+   "visual": "A shirtless man sitting on the sofa talking.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:13",
+   "end": "00:14",
+   "visual": "Two Samsung foldable phones standing on a wooden surface.",
+   "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share"
+  },
+  {
+   "start": "00:14",
+   "end": "00:15",
+   "visual": "Samsung logo on a black background.",
+   "on_screen_text": "SAMSUNG"
+  }
+ ],
+ "product_first_visible": "00:08",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "woman on couch",
+   "action": "holding and using a phone"
+  },
+  {
+   "count": 1,
+   "apparent_role": "man on couch",
+   "action": "talking and standing up"
+  },
+  {
+   "count": 1,
+   "apparent_role": "older woman",
+   "action": "listening"
+  },
+  {
+   "count": 1,
+   "apparent_role": "shirtless man",
+   "action": "talking on couch"
+  }
+ ],
+ "objects": [
+  {
+   "count": 2,
+   "description": "Samsung foldable smartphones"
+  },
+  {
+   "count": 1,
+   "description": "another smartphone on table"
+  }
+ ],
+ "setting": "An indoor living room with a blue couch and wooden table.",
+ "text_in_creative": [
+  "SAMSUNG presents switchers",
+  "Quick Share available between select Galaxy devices and compatible Apple devices, subject to change without notice, and provided by Google. Requires Bluetooth connection. AirDrop is a registered trademark of Apple Inc.",
+  "Quick Share",
+  "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share",
+  "SAMSUNG"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Features comedic tone with a man suddenly taking off his shirt, showcasing Samsung Galaxy Z Fold8 and Quick Share feature with disclaimer about Apple AirDrop.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 16639,
+  "output_tokens": 947,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+ "kind": "video",
+ "duration_s": 15.02
+}

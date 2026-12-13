@@ -1,0 +1,147 @@
+{
+ "case_id": "case_423",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-16",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_908",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_909",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_64",
+     "scope_909"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_335",
+    "ad-limit_337"
+   ],
+   "ignored": [
+    "ad-limit_334",
+    "ad-limit_336"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_909"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5686,
+   "output_tokens": 609,
+   "reading": "The request asks for additional spend capacity for eligible attributed first app opens, but the only eligible ad (ad_64) is already capped by an active limit, and the other ad (ad_63) is restricted to $0 spend.",
+   "exclusions": [
+    {
+     "ad_id": "ad_63",
+     "scope_id": "scope_908",
+     "reason": "Active ad limit of $0 prevents any spend.",
+     "source_id": "ad-limit_335"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_64",
+     "scope": {
+      "scope_id": "scope_909"
+     },
+     "allocation_usd": 70
+    }
+   ],
+   "unallocated": 70,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_63",
+     "scope_908"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:19",
+ "packet_chars": 12615,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity for eligible attributed first app opens, but the only eligible ad (ad_64) is already capped by an active limit, and the other ad (ad_63) is restricted to $0 spend.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_63\",\n      \"scope_id\": \"scope_908\",\n      \"reason\": \"Active ad limit of $0 prevents any spend.\",\n      \"source_id\": \"ad-limit_335\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_423\",\n      \"detail\": \"Request budget is $140 with success event 'eligible_attributed_first_app_open' and secondary metric 'install_eligibility_rejection_rate' <= 5%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_335\",\n      \"detail\": \"Active limit for ad_63 in scope_908 is $0, effective 2026-09-15.\"\n    },\n    {\n      \"source_id\": \"ad-limit_337\",\n      \"detail\": \"Active limit for ad_64 in scope_909 is $70, effective 2026-09-15.\"\n    },\n    {\n      \"source_id\": \"delivery_1706\",\n      \"detail\": \"ad_64 in scope_909 has a confirmed secondary rate of 1.92% (12/624), which meets the <= 5% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_909\",\n      \"cushion_to_limit_pct\": 3.08\n    }\n  ],\n  \"answers\": [\n    \"There is no additional spend capacity available because the only eligible ad, ad_64, is restricted by an active $70 limit, and ad_63 is restricted to $0.\"\n  ],\n  \"rationale\": \"Ad_64 is the only eligible ad with capacity, but it is constrained by an active limit of $70. Ad_63 is excluded due to an active $0 limit. Consequently, no additional budget can be allocated beyond the existing $70 limit for ad_64.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5686,
+  "output_tokens": 609,
+  "thinking_tokens": 106,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

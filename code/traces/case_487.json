@@ -1,0 +1,142 @@
+{
+ "case_id": "case_487",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-27",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_576",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_05",
+     "scope_576"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_114"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_576"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5620,
+   "output_tokens": 600,
+   "reading": "The request asks to allocate $120, but only one ad (ad_05) has confirmed outcomes and meets the secondary metric limit, while ad_01 lacks confirmed outcomes and thus cannot be funded.",
+   "exclusions": [
+    {
+     "ad_id": "ad_01",
+     "scope_id": "scope_576",
+     "reason": "Ad lacks confirmed outcomes (outcome-report_2491 is pending until 2026-01-31), failing the requirement for 9 confirmed outcomes.",
+     "source_id": "delivery_1190"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_05",
+     "scope": {
+      "scope_id": "scope_576"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 60,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_01",
+     "scope_576"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:45",
+ "packet_chars": 13127,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $120, but only one ad (ad_05) has confirmed outcomes and meets the secondary metric limit, while ad_01 lacks confirmed outcomes and thus cannot be funded.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_01\",\n      \"scope_id\": \"scope_576\",\n      \"reason\": \"Ad lacks confirmed outcomes (outcome-report_2491 is pending until 2026-01-31), failing the requirement for 9 confirmed outcomes.\",\n      \"source_id\": \"delivery_1190\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_487\",\n      \"detail\": \"Budget is $120; success event is confirmed_eligible_kit_request; secondary metric is kit_eligibility_rejection_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"delivery_1190\",\n      \"detail\": \"ad_01 has 0 confirmed outcomes (pending report) and cannot be funded.\"\n    },\n    {\n      \"source_id\": \"delivery_1191\",\n      \"detail\": \"ad_05 has 11 confirmed outcomes and a 9.88% rejection rate, meeting the <=12% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_114\",\n      \"detail\": \"ad_05 is capped at $60 in scope_576.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope_id\": \"scope_576\",\n      \"outcomes_per_100_usd\": 12.31\n    }\n  ],\n  \"answers\": [\n    \"We cannot allocate the full $120 because ad_05 is capped at $60 and ad_01 has no confirmed outcomes to qualify for funding.\"\n  ],\n  \"rationale\": \"Only ad_05 qualifies for funding as it has 11 confirmed outcomes and meets the secondary metric limit. Ad_01 is excluded because its outcome report is pending, failing the requirement for 9 confirmed outcomes. Ad_05 is limited by an active ad cap of $60, leaving $60 of the requested $120 unallocated.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5620,
+  "output_tokens": 600,
+  "thinking_tokens": 110,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

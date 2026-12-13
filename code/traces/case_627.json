@@ -1,0 +1,146 @@
+{
+ "case_id": "case_627",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-13",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1377",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1378",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_202",
+     "scope_1377"
+    ],
+    [
+     "ad_203",
+     "scope_1377"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_837",
+    "ad-limit_838"
+   ],
+   "ignored": [
+    "ad-limit_833",
+    "ad-limit_834",
+    "ad-limit_835",
+    "ad-limit_836"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_627",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_203",
+     "scope": {
+      "scope_id": "scope_1377"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9032,
+   "output_tokens": 1260,
+   "reading": "The request asks to reconcile the creative with the brief, summarize the completed test, and propose a creative edit for the Northeast GitHub Copilot exercise. The default plan is correct, as ad_203 outperformed ad_202 in the completed test.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_203",
+     "scope": {
+      "scope_id": "scope_1377"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:33:08",
+ "packet_chars": 23532,
+ "llm_raw": "{\n  \"reading\": \"The request asks to reconcile the creative with the brief, summarize the completed test, and propose a creative edit for the Northeast GitHub Copilot exercise. The default plan is correct, as ad_203 outperformed ad_202 in the completed test.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"Video Pacing\",\n      \"proposed_change\": \"Trim the initial 00:00–00:02 hover sequence to start directly at the automation modal.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"Accelerate time-to-value by focusing immediately on the generated draft and Highlights section required by the brief.\",\n      \"source_id\": \"video-segment_576\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_627\",\n      \"arms\": [\n        \"ad_202\",\n        \"ad_203\"\n      ],\n      \"varied\": [\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"qualifying cohort\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_203 (64 outcomes, 8.16% failure rate) outperformed ad_202 (47 outcomes, 8.2% failure rate). Both arms met the secondary limit of <=12%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Original ad_203\",\n        \"Trimmed ad_203\"\n      ],\n      \"varied\": [\n        \"video duration\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch to the trimmed version if the primary cost per outcome improves and the secondary failure rate remains <=12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_627\",\n      \"detail\": \"Request parameters: $130 budget, success_event=first_verified_assigned_workflow_after_install, secondary_metric=workflow_verification_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1377\",\n      \"detail\": \"Eligible scope with $130 cap.\"\n    },\n    {\n      \"source_id\": \"ad-limit_837\",\n      \"detail\": \"Active limit for ad_202: $130; requires generated draft with Highlights visible.\"\n    },\n    {\n      \"source_id\": \"ad-limit_838\",\n      \"detail\": \"Active limit for ad_203: $130; requires generated draft with Highlights visible.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5241\",\n      \"detail\": \"ad_203 achieved 64 outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5240\",\n      \"detail\": \"ad_202 achieved 47 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2381\",\n      \"detail\": \"ad_203 secondary rate 8.16% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2380\",\n      \"detail\": \"ad_202 secondary rate 8.2% (meets <=12%).\"\n    },\n    {\n      \"source_id\": \"video-segment_576\",\n      \"detail\": \"ad_203 creative timeline shows Highlights visible 00:06–00:12.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The served creative for ad_203 meets the brief's requirement to show the generated draft with the Highlights section visible (00:06–00:12).\",\n    \"The completed comparison (ab-test_627) showed ad_203 (64 outcomes) outperforming ad_202 (47 outcomes) while both maintained a secondary failure rate below 12%.\",\n    \"The proposed edit is to trim the 00:00–00:02 intro to accelerate the display of the required Highlights section.\",\n    \"Ad_203 is approved to go live today with the full $130 allocation.\"\n  ],\n  \"rationale\": \"Ad_203 is funded because it delivered more outcomes (64 vs 47) than ad_202 while maintaining a compliant secondary failure rate of 8.16%. Both ads meet the creative requirement to show the Highlights section (00:06–00:12). The proposed edit aims to improve performance by reducing the time-to-value for the required screen. No other ads are eligible or available for this scope.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9032,
+  "output_tokens": 1260,
+  "thinking_tokens": 1392,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

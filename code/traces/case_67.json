@@ -1,0 +1,133 @@
+{
+ "case_id": "case_67",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-19",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_349",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_350",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_349"
+    ],
+    [
+     "ad_124",
+     "scope_349"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_349"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5777,
+   "output_tokens": 631,
+   "reading": "The client asks why initial Coastal Collection order counts differ from final outcome reports. The next $155 should be allocated to ad_124 in scope_349.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_349"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 12885,
+ "llm_raw": "{\n  \"reading\": \"The client asks why initial Coastal Collection order counts differ from final outcome reports. The next $155 should be allocated to ad_124 in scope_349.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_67\", \"detail\": \"Request for case_67 with budget $155, objective net_value, success_event retained_eligible_coastal_collection_order, secondary metric coastal_collection_return_rate <= 8%\"},\n    {\"source_id\": \"scope_349\", \"detail\": \"Eligible scope with scope_cap $155 in US, New York\"},\n    {\"source_id\": \"delivery_843\", \"detail\": \"ad_123 delivery on 2026-05-31 with funnel coastal_order_placed=488\"},\n    {\"source_id\": \"outcome-report_1696\", \"detail\": \"ad_123 outcome report of 80 signed reviews replacing cumulative snapshot, reported 2026-06-10\"},\n    {\"source_id\": \"secondary-report_912\", \"detail\": \"ad_123 secondary return rate 5.74% (28/488), reported 2026-06-07\"},\n    {\"source_id\": \"delivery_844\", \"detail\": \"ad_124 delivery on 2026-05-31 with funnel coastal_order_placed=190\"},\n    {\"source_id\": \"outcome-report_1695\", \"detail\": \"ad_124 outcome report of 112 fulfilled orders, reported 2026-06-08\"},\n    {\"source_id\": \"secondary-report_913\", \"detail\": \"ad_124 secondary return rate 6.32% (12/190), reported 2026-06-11\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Initial funnel counts capture placed orders before cancellations, returns, and SKU verification, whereas final outcome reports reflect verified, fulfilled orders after accounting for returns.\"\n  ],\n  \"rationale\": \"Orders placed in funnel reports differ from final outcome reports due to post-placement filtering such as returns, unfulfilled items, and SKU verification. The remaining $155 budget goes entirely to ad_124 in scope_349, which qualifies with a confirmed outcome report and a return rate of 6.32% meeting the <=8% limit.\"\n}",
+ "seconds": 0.01,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5777,
+  "output_tokens": 631,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

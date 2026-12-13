@@ -1,0 +1,147 @@
+{
+ "case_id": "case_107",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-27",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_160",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_161",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_160"
+    ],
+    [
+     "ad_156",
+     "scope_160"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_107",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_156",
+     "scope": {
+      "scope_id": "scope_160"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12275,
+   "output_tokens": 1171,
+   "reading": "Samsung wants to know which version of the Fold8 challenger ad earns the next California booking and what part of the gain carries forward, utilizing the A/B test results and eligibility audit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_156",
+     "scope": {
+      "scope_id": "scope_160"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 35381,
+ "llm_raw": "{\n  \"reading\": \"Samsung wants to know which version of the Fold8 challenger ad earns the next California booking and what part of the gain carries forward, utilizing the A/B test results and eligibility audit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_107\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"caption/first sentence adding group chat preview\"],\n      \"held_fixed\": [\"offer and CTA\", \"same media and original body copy\", \"same market, channel and delivery dates\", \"mutually exclusive assignment roster and matched audit window\"],\n      \"finding\": \"Arm 01 (ad_41) spent $582.48 with 80 qualifying outcomes, primary value 7.28, and secondary rate 8.7% (48/552), meeting the <=10% limit. Arm 02 (ad_156) spent $582.48 with 168 qualifying outcomes, primary value 3.47, and secondary rate 8.55% (80/936), meeting the <=10% limit. Both arms meet the secondary limit, but ad_156 achieves a significantly lower cost per outcome (3.47 vs 7.28).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_107\", \"detail\": \"Request for case_107 with budget $160, objective cost_per_outcome, success event retained_eligible_fold8_switcher_order, secondary metric eligible_fold8_return_rate <= 10%\"},\n    {\"source_id\": \"scope_160\", \"detail\": \"Eligible scope in California with scope cap $160\"},\n    {\"source_id\": \"delivery_573\", \"detail\": \"ad_41 delivery in scope_160: spend $582.48, 80 outcomes, secondary 8.7%\"},\n    {\"source_id\": \"delivery_574\", \"detail\": \"ad_156 delivery in scope_160: spend $349.44, 40 outcomes, secondary 8.0%\"},\n    {\"source_id\": \"delivery_575\", \"detail\": \"ad_156 delivery in scope_160: spend $233.04, 128 outcomes, secondary 9.52%\"},\n    {\"source_id\": \"outcome-report_1202\", \"detail\": \"Outcome report for ad_41 confirming 80 outcomes\"},\n    {\"source_id\": \"outcome-report_1204\", \"detail\": \"Outcome report for ad_156 confirming 40 outcomes\"},\n    {\"source_id\": \"outcome-report_1206\", \"detail\": \"Outcome report for ad_156 confirming 128 outcomes\"},\n    {\"source_id\": \"secondary-report_664\", \"detail\": \"Secondary report for ad_41 showing 48/552 (8.7%) return rate\"},\n    {\"source_id\": \"secondary-report_665\", \"detail\": \"Secondary report for ad_156 showing 48/600 (8.0%) return rate\"},\n    {\"source_id\": \"secondary-report_666\", \"detail\": \"Secondary report for ad_156 showing 32/336 (9.52%) return rate\"},\n    {\"source_id\": \"ab-test_107\", \"detail\": \"Completed A/B comparison between ad_41 (arm_01) and ad_156 (arm_02)\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_156\", \"scope_id\": \"scope_160\", \"outcomes_per_100_usd\": 28.84},\n    {\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_160\", \"outcomes_per_100_usd\": 13.73}\n  ],\n  \"answers\": [\n    \"Version ad_156 earns the next California booking with a superior primary value of 3.47 USD per outcome.\",\n    \"The gain in efficiency (lower cost per outcome) and the lower return rate (8.55% vs 8.7%) can be carried forward.\",\n    \"The A/B test confirms independent assignments and valid delivery across arms, supporting a direct rerun of ad_156.\"\n  ],\n  \"rationale\": \"Version ad_156 in scope_160 is funded with the full $160 budget because it meets eligibility and secondary return rate limits while achieving a better cost per outcome (3.47) than ad_41 (7.28). All evidence is confirmed from cutoff.\"\n}",
+ "seconds": 0.07,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 24655,
+  "output_tokens": 2028,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

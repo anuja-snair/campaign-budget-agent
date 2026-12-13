@@ -1,0 +1,120 @@
+{
+ "case_id": "case_13",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-19",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_105",
+     "eligible": 1,
+     "cap": 69.0
+    },
+    {
+     "scope_id": "scope_112",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_25",
+     "eligible": 1,
+     "cap": 85.0
+    },
+    {
+     "scope_id": "scope_60",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 200
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 8688,
+   "output_tokens": 752,
+   "reading": "The request asks to explain what blocks the Northeast and West Coast markets, identify a pending Northeast candidate the buyer can revisit before the deadline and state what it needs to clear, and give the commitment amount for today ($0.0).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 200,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "secondary-report_227"
+   ]
+  }
+ ],
+ "started": "2026-12-12T19:06:58",
+ "packet_chars": 19145,
+ "llm_raw": "{\n  \"reading\": \"The request asks to explain what blocks the Northeast and West Coast markets, identify a pending Northeast candidate the buyer can revisit before the deadline and state what it needs to clear, and give the commitment amount for today ($0.0).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_13\", \"detail\": \"Request budget is $200.0, objective is cost_per_outcome, success_event is attended_qualified_token_spend_demo, secondary metric is qualified_demo_no_show_rate <= 15%\"},\n    {\"source_id\": \"scope_105\", \"detail\": \"Northeast scope_105 is blocked because all confirmed secondary no-show rates (ad_54 at 25.0%, ad_55 at 28.57%, ad_57 at 25.0%) fail the <=15% limit, and ad_56 has a pending secondary report\"},\n    {\"source_id\": \"scope_25\", \"detail\": \"West Coast scope_25 is blocked because all secondary reports (ad_54, ad_55, ad_56, ad_57) are pending as of cutoff 2026-01-19\"},\n    {\"source_id\": \"delivery_203\", \"detail\": \"Pending Northeast candidate ad_56 in scope_105 (secondary-report_226) reported on 2026-01-19 with denominator=9, settling on 2026-01-20\"},\n    {\"source_id\": \"secondary-report_227\", \"detail\": \"Pending report secondary-report_227 for ad_56 in scope_105 shows numerator 3 and denominator 9 (33.3%), reporting on 2026-01-20 after cutoff\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The Northeast is blocked because all confirmed ad deliveries (ad_54, ad_55, ad_57) fail the <=15% secondary no-show limit, while ad_56 is pending.\",\n    \"The West Coast is blocked because all deliveries in the eligible scope_25 have pending secondary no-show reports as of the cutoff.\",\n    \"The pending Northeast candidate to revisit is ad_56 in scope_105, which needs its secondary no-show rate to settle at or below 15% (<= 1 out of 9 no-shows) when secondary-report_226/227 settles on 2026-01-20.\",\n    \"The amount that can be committed today is $0.0 due to a lack of eligible, fully confirmed and passing scopes.\"\n  ],\n  \"rationale\": \"No funds can be allocated today because eligible scopes either fail the secondary no-show limit or have pending reports past the cutoff. The Northeast is blocked by failed secondary rates and pending data, while the West Coast is entirely pending. Ad_56 in scope_105 can be revisited on 2026-01-20 once its report settles.\"\n}",
+ "seconds": 22.68,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8688,
+  "output_tokens": 752,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "summary": "The image features a studio product shot of a silver or white smartphone, displaying both its back design with a unique camera layout and its front display side by side against a plain white background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one smartphone showing back casing with Apple logo and camera module",
+  "one smartphone showing front screen with abstract white curved wallpaper and Dynamic Island cutout"
+ ],
+ "setting": "Plain solid white studio background.",
+ "text_in_creative": [],
+ "cta_on_screen": null,
+ "notable_details": [
+  "Product render/photo shows front and back views aligned next to each other",
+  "Back panel features an Apple logo and a distinct horizontal-style rounded camera plateau with three camera lenses, flash, and sensor",
+  "Monochrome/white aesthetic throughout"
+ ],
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1507,
+  "output_tokens": 217,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/apple/iphone-trade-in-1446205074020714.jpg",
+ "kind": "image",
+ "duration_s": null
+}

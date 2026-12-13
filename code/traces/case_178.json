@@ -1,0 +1,138 @@
+{
+ "case_id": "case_178",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-22",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_744",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_745",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_746",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_46",
+     "scope_744"
+    ],
+    [
+     "ad_47",
+     "scope_744"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_744"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5737,
+   "output_tokens": 459,
+   "reading": "The request asks to allocate the next spend to the most efficient qualified delivery for unique confirmed AI factory guide downloads. The trap is to look at ineligible scopes or weaker cost-per-outcome values.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_46",
+     "scope": {
+      "scope_id": "scope_744"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 11540,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate the next spend to the most efficient qualified delivery for unique confirmed AI factory guide downloads. The trap is to look at ineligible scopes or weaker cost-per-outcome values.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_178\", \"detail\": \"Request case ID with budget $120, success event unique_confirmed_ai_factory_guide_download, and secondary metric failed_guide_delivery_rate <= 8%\"},\n    {\"source_id\": \"scope_744\", \"detail\": \"Eligible scope in US Northeast mobile iOS with scope cap $120\"},\n    {\"source_id\": \"delivery_1452\", \"detail\": \"ad_46 in scope_744 on 2026-06-26: spend $320.44, outcomes 68, secondary 4.76%\"},\n    {\"source_id\": \"outcome-report_3055\", \"detail\": \"Outcome report for ad_46 in scope_744 showing 68 confirmed downloads\"},\n    {\"source_id\": \"secondary-report_1521\", \"detail\": \"Secondary report for ad_46 in scope_744 showing 4.76% failed guide delivery rate\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed by scope_744 for ad_46, achieving the lowest cost per confirmed download at $4.71.\"\n  ],\n  \"rationale\": \"Fund scope_744 with ad_46 because it is eligible, fully qualified, and delivers the lowest cost per outcome ($4.71) while meeting the secondary failure rate limit (4.76% <= 8%). Other scopes are either ineligible or have higher costs per outcome.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5737,
+  "output_tokens": 459,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "case_id": "case_111",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_370",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_371",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_140",
+     "scope_370"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_370"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6987,
+   "output_tokens": 422,
+   "reading": "The request asks which creative earns the next $130 in scope_370 when optimizing for the primary metric while keeping the secondary metric at or below 12%. The deterministic engine allocates the budget to ad_140.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_140",
+     "scope": {
+      "scope_id": "scope_370"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 16988,
+ "llm_raw": "{\n  \"reading\": \"The request asks which creative earns the next $130 in scope_370 when optimizing for the primary metric while keeping the secondary metric at or below 12%. The deterministic engine allocates the budget to ad_140.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_111\", \"detail\": \"Request for $130 budget, success_event=first_verified_assigned_workflow_after_install, secondary_metric=workflow_verification_failure_rate <= 12%\"},\n    {\"source_id\": \"scope_370\", \"detail\": \"Eligible scope with $130 cap containing ad_139 and ad_140\"},\n    {\"source_id\": \"delivery_877\", \"detail\": \"ad_139 spend $440.05, outcomes 105, secondary report 39/300 = 13.0% fails limit\"},\n    {\"source_id\": \"delivery_878\", \"detail\": \"ad_140 spend $440.05, outcomes 80, secondary report 42/420 = 10.0% meets limit\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad_140 earns the next $130 in scope_370.\"\n  ],\n  \"rationale\": \"Ad_140 is funded in scope_370 because it meets the secondary verification failure rate limit of 10.0% (<=12%). Ad_139 is excluded as its failure rate of 13.0% exceeds the limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6987,
+  "output_tokens": 422,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

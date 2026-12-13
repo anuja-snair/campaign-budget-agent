@@ -1,0 +1,179 @@
+{
+ "case_id": "case_52",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_191",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_192",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_193",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_191"
+    ],
+    [
+     "ad_167",
+     "scope_191"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_704",
+    "ad-limit_703"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_52",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_191"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7131,
+   "output_tokens": 1259,
+   "reading": "The question asks to use the Nashik receipt pilot to reserve the next slot, reconcile assignment/receipts/codes, state what can be credited to the new opening line, give a clean comparison, and check artwork clearance/captions. However, active ad limit ad-limit_704 explicitly excludes ad_167 due to address mismatch in the creative, leaving only ad_71 eligible for scope_191.",
+   "exclusions": [
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_191",
+     "reason": "Artwork shows a different store address (Waluj Mahanagar, Sambhajinagar) instead of Nashik, violating ad-limit_704.",
+     "source_id": "ad-limit_704"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_167",
+     "scope_191"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_167",
+     "scope_id": "scope_191",
+     "verdict": "reject",
+     "evidence": "The placement requirements state that the only cleared render is the top 76% of the height, which crops out the incorrect store address at the bottom.",
+     "required_change": "Display only the top 76% of the image."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_191"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:52",
+ "packet_chars": 16217,
+ "llm_raw": "{\n  \"reading\": \"The question asks to use the Nashik receipt pilot to reserve the next slot, reconcile assignment/receipts/codes, state what can be credited to the new opening line, give a clean comparison, and check artwork clearance/captions. However, active ad limit ad-limit_704 explicitly excludes ad_167 due to address mismatch in the creative, leaving only ad_71 eligible for scope_191.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"reason\": \"Artwork shows a different store address (Waluj Mahanagar, Sambhajinagar) instead of Nashik, violating ad-limit_704.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"caption lead-in text added in arm_02\"],\n      \"fixed\": [\"offer\", \"CTA\", \"media\", \"market\", \"channel\", \"delivery dates\"],\n      \"finding\": \"Arm 01 (ad_71) achieved spend $352.23, 48 outcomes, primary value 7.34, secondary rate 9.17% (30/327), meeting the <=10% limit. Arm 02 (ad_167) achieved spend $352.23 across two deliveries, 81 outcomes, primary value 4.35, secondary rate 8.41% (27/321), meeting the limit. However, arm_02 uses ad_167 which violates the storefront artwork address clearance limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_52\",\n      \"detail\": \"Request parameters including budget $150, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10%\"\n    },\n    {\n      \"source_id\": \"scope_191\",\n      \"detail\": \"Eligible scope in Nashik with scope cap $150\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Active limit for ad_167 in scope_191 restricting render and excluding wrong store addresses; max $150\"\n    },\n    {\n      \"source_id\": \"ad-limit_703\",\n      \"detail\": \"Active limit for ad_71 in scope_191 allowing top 76% render with supplied Nashik caption; max $150\"\n    },\n    {\n      \"source_id\": \"delivery_621\",\n      \"detail\": \"ad_71 delivery in scope_191 with spend $352.23, 48 outcomes, secondary 9.17%\"\n    },\n    {\n      \"source_id\": \"delivery_622\",\n      \"detail\": \"ad_167 delivery in scope_191 with spend $211.32, 24 outcomes, secondary 8.33%\"\n    },\n    {\n      \"source_id\": \"delivery_623\",\n      \"detail\": \"ad_167 delivery in scope_193 with spend $140.91, 57 outcomes, secondary 8.51%\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"Completed A/B comparison between arm_01 (ad_71) and arm_02 (ad_167)\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_191\",\n      \"outcomes_per_100_usd\": 13.63\n    },\n    {\n      \"ad_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"outcomes_per_100_usd\": 11.36\n    }\n  ],\n  \"answers\": [\n    {\n      \"question\": \"What can be credited to the new opening line?\",\n      \"answer\": \"Only deliveries and outcomes from compliant ads meeting the storefront artwork clearance can be credited; ad_167 is excluded due to an incorrect store address in the creative.\"\n    },\n    {\n      \"question\": \"Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.\",\n      \"answer\": \"The storefront artwork must display the top 76% of the common storefront photo with the correct Nashik address and unchanged CTA/caption, excluding any artwork showing a different store address.\"\n    }\n  ],\n  \"rationale\": \"Ad_71 is funded in scope_191 up to the $150 scope cap because it meets eligibility and secondary criteria while complying with artwork clearance rules. Ad_167 is excluded due to an address mismatch in its creative asset violating active ad limits. Unallocated budget is $0.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to reconcile the Nashik pilot and fund the next slot, noting a stakeholder preference for the treatment ad (ad_167) due to its secondary metric performance. The primary objective is cost per outcome, where the control (ad_71) is more efficient.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"storefront photo\",\n      \"proposed_change\": \"Crop to the top 76% of the image height.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"Remove the incorrect Waluj Mahanagar address to comply with placement requirements.\",\n      \"source_id\": \"ad-limit_703\"\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"storefront photo\",\n      \"proposed_change\": \"Crop to the top 76% of the image height.\",\n      \"reference\": \"00:00\",\n      \"reason\": \"Remove the incorrect Waluj Mahanagar address to comply with placement requirements.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption\"\n      ],\n      \"held_fixed\": [\n        \"offer\",\n        \"CTA\",\n        \"media\",\n        \"market\",\n        \"channel\",\n        \"dates\"\n      ],\n      \"finding\": \"Arm 01 (ad_71) achieved a primary value of 7.34 and a secondary rate of 9.17%. Arm 02 (ad_167) achieved a primary value of 4.35 (pooled) and a secondary rate of 8.41%. Both arms meet the secondary limit of <=10%. The control (ad_71) is more efficient on the primary objective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_52\",\n      \"detail\": \"Request budget of $150 and objective of cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"ad-limit_703\",\n      \"detail\": \"Active limit for ad_71 requiring 76% crop.\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Active limit for ad_167 requiring 76% crop.\"\n    },\n    {\n      \"source_id\": \"delivery_621\",\n      \"detail\": \"ad_71 performance: $352.23 spend, 48 outcomes, 9.17% invalid rate.\"\n    },\n    {\n      \"source_id\": \"delivery_622\",\n      \"detail\": \"ad_167 performance: $211.32 spend, 24 outcomes, 8.33% invalid rate.\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"Comparison of ad_71 and ad_167.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_191\",\n      \"cost_per_outcome_usd\": 7.34\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"cost_per_outcome_usd\": 8.8\n    }\n  ],\n  \"answers\": [\n    \"The Nashik receipt pilot confirms ad_71 as the most efficient performer at $7.34 per outcome.\",\n    \"Both ads require cropping to the top 76% of the storefront image to remove the incorrect Waluj Mahanagar address before funding.\"\n  ],\n  \"rationale\": \"ad_71 is funded for the full $150 budget as it delivers the lowest cost per outcome ($7.34) while meeting the secondary invalid rate limit of 9.17% (<= 10%). Although the treatment (ad_167) has a lower invalid rate (8.33%), it is less efficient on the primary objective. Both ads are now eligible following the reviewer's instruction to crop the storefront image to the top 76% to remove the incorrect address.\"\n}",
+ "seconds": 70.07,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 17632,
+  "output_tokens": 2476,
+  "thinking_tokens": 1959,
+  "models": [
+   "gemini:gemini-3.1-flash-lite",
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

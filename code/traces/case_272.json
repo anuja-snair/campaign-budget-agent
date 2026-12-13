@@ -1,0 +1,139 @@
+{
+ "case_id": "case_272",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_463",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_464",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_463"
+    ],
+    [
+     "ad_11",
+     "scope_463"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_463"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5711,
+   "output_tokens": 426,
+   "reading": "The client asks why initial engagement or checkout metrics differ from final outcomes; the reason is that outcomes measure net fulfilled units after cancellations, returns, and pickup verifications, whereas clicks or checkouts measure early intent. The remaining $125 budget should be allocated to ad_11 in scope_463.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_463"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:54",
+ "packet_chars": 12650,
+ "llm_raw": "{\n  \"reading\": \"The client asks why initial engagement or checkout metrics differ from final outcomes; the reason is that outcomes measure net fulfilled units after cancellations, returns, and pickup verifications, whereas clicks or checkouts measure early intent. The remaining $125 budget should be allocated to ad_11 in scope_463.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_272\", \"detail\": \"Request case ID with budget $125 and objective max_confirmed_outcomes.\"},\n    {\"source_id\": \"scope_463\", \"detail\": \"Eligible scope with scope cap $125.\"},\n    {\"source_id\": \"outcome-report_2104\", \"detail\": \"Confirmed outcome report for ad_11 in scope_463 showing 195 units.\"},\n    {\"source_id\": \"secondary-report_1089\", \"detail\": \"Confirmed secondary rate for ad_11 in scope_463 at 4.17% (39/936), meeting <=6.0%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Checkout starts and gross orders count intent or initial cart actions, whereas final results count net fulfilled units after deducting cancellations, returns, and uncollected local pickups.\",\n    \"The next $125 should go to ad_11 in scope_463.\"\n  ],\n  \"rationale\": \"Fund ad_11 in scope_463 because it delivers the highest outcomes per $100 (11.35) among eligible scopes while fully meeting the secondary limit. Other scopes are either ineligible or have lower efficiency. Unallocated budget is fully deployed.\"\n}",
+ "seconds": 0.11,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5711,
+  "output_tokens": 426,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

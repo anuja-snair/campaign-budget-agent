@@ -1,0 +1,138 @@
+{
+ "case_id": "case_603",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1050",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1051",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1052",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_1050"
+    ],
+    [
+     "ad_68",
+     "scope_1050"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1050"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6755,
+   "output_tokens": 610,
+   "reading": "The request asks for the most efficient allocation for fulfilled multipack orders, but only one scope (scope_1050) is eligible for funding.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1050"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 14649,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for fulfilled multipack orders, but only one scope (scope_1050) is eligible for funding.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_603\", \"detail\": \"Request for $145 budget, success_event=fulfilled_featured_multipack_order, secondary_metric=stock_related_cancellation_rate <= 8%.\"},\n    {\"source_id\": \"scope_1050\", \"detail\": \"Only eligible scope for this buy; scope_cap=$145.\"},\n    {\"source_id\": \"delivery_1911\", \"detail\": \"ad_67 in scope_1050: primary=$5.06, secondary=5.35% (meets limit).\"},\n    {\"source_id\": \"delivery_1912\", \"detail\": \"ad_68 in scope_1050: primary=$9.56, secondary=5.33% (meets limit).\"},\n    {\"source_id\": \"scope_1051\", \"detail\": \"Ineligible scope (eligible=False).\"},\n    {\"source_id\": \"scope_1052\", \"detail\": \"Ineligible scope (eligible=False).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_1050\", \"cost_per_outcome_usd\": 5.06},\n    {\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_1050\", \"cost_per_outcome_usd\": 9.56}\n  ],\n  \"answers\": [\n    \"The next spend is backed by ad_67 in scope_1050, which delivers the most efficient cost per outcome at $5.06 compared to $9.56 for ad_68.\",\n    \"The breakdown that matters is the primary cost per outcome, as both ads meet the secondary cancellation rate limit.\"\n  ],\n  \"rationale\": \"Only scope_1050 is eligible for funding. Within this scope, ad_67 is the most efficient performer with a cost per outcome of $5.06, significantly lower than ad_68's $9.56. Both ads meet the secondary cancellation rate limit of 8%. Therefore, the entire $145 budget is allocated to ad_67 in scope_1050.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6755,
+  "output_tokens": 610,
+  "thinking_tokens": 112,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

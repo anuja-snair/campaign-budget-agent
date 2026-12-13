@@ -1,0 +1,150 @@
+{
+ "case_id": "case_557",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1017",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1018",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_51",
+     "scope_1018"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_429",
+    "ad-limit_431"
+   ],
+   "ignored": [
+    "ad-limit_428",
+    "ad-limit_430"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1018"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8186,
+   "output_tokens": 463,
+   "reading": "The request asks for additional spend, but all eligible ads are capped by active limits, leaving the remaining budget unallocatable.",
+   "exclusions": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_1017",
+     "reason": "Active ad limit of $0 due to local SKU stock availability.",
+     "source_id": "ad_limit_429"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_1018"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_50",
+     "scope_1017"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_429",
+    "ad_limit_431"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 22210,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend, but all eligible ads are capped by active limits, leaving the remaining budget unallocatable.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_50\",\n      \"scope_id\": \"scope_1017\",\n      \"reason\": \"Active ad limit of $0 due to local SKU stock availability.\",\n      \"source_id\": \"ad_limit_429\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_557\",\n      \"detail\": \"Request for $125 budget allocation.\"\n    },\n    {\n      \"source_id\": \"ad_limit_429\",\n      \"detail\": \"Active limit of $0 for ad_50 in scope_1017.\"\n    },\n    {\n      \"source_id\": \"ad_limit_431\",\n      \"detail\": \"Active limit of $62 for ad_51 in scope_1018.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1934\",\n      \"detail\": \"ad_51 secondary metric 5.56% meets <=8% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No additional spend can be allocated because the only eligible ad (ad_51) is capped at $62 and the only other ad (ad_50) is capped at $0.\"\n  ],\n  \"rationale\": \"Ad 50 is excluded from scope 1017 due to an active $0 limit. Ad 51 is capped at $62 in scope 1018. No other eligible ads or scopes exist, so the remaining $63 of the $125 budget cannot be allocated.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8186,
+  "output_tokens": 463,
+  "thinking_tokens": 1388,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

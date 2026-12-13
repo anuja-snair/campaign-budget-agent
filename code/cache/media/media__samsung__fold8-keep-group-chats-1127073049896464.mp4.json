@@ -1,0 +1,110 @@
+{
+ "summary": "This video ad by Samsung features people discussing group chats and messaging compatibility, highlighting the new Galaxy Z Fold8 Ultra and Fold8 with RCS Messaging.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:01",
+   "visual": "A woman talking while seated in a living room setting, with Samsung presents text overlay.",
+   "on_screen_text": "SAMSUNG presents"
+  },
+  {
+   "start": "00:01",
+   "end": "00:03",
+   "visual": "A man talking to another man on a blue couch, holding a phone.",
+   "on_screen_text": "witcher"
+  },
+  {
+   "start": "00:03",
+   "end": "00:05",
+   "visual": "The woman talking again, gesturing with her hands.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:05",
+   "end": "00:07",
+   "visual": "Close-up of the man talking and holding his phone.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:07",
+   "end": "00:08",
+   "visual": "The other man on the couch talking with legal disclaimers at the bottom.",
+   "on_screen_text": "Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \"Original quality\" to send higher resolution images."
+  },
+  {
+   "start": "00:08",
+   "end": "00:10",
+   "visual": "Man holding phone giving a thumbs up.",
+   "on_screen_text": "Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \"Original quality\" to send higher resolution images."
+  },
+  {
+   "start": "00:10",
+   "end": "00:11",
+   "visual": "Man talking on the couch.",
+   "on_screen_text": "Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \"Original quality\" to send higher resolution images."
+  },
+  {
+   "start": "00:11",
+   "end": "00:12",
+   "visual": "Two men on the couch, one handing something to the other.",
+   "on_screen_text": "Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \"Original quality\" to send higher resolution images."
+  },
+  {
+   "start": "00:12",
+   "end": "00:14",
+   "visual": "Two Samsung phones standing upright on a wooden table against a blurred background.",
+   "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging"
+  },
+  {
+   "start": "00:14",
+   "end": "00:15",
+   "visual": "Black screen with Samsung logo.",
+   "on_screen_text": "SAMSUNG"
+  }
+ ],
+ "product_first_visible": "00:06",
+ "people": [
+  {
+   "count": 1,
+   "role": "woman",
+   "action": "speaking in a living room setting"
+  },
+  {
+   "count": 2,
+   "role": "men",
+   "action": "sitting on a blue couch talking and interacting"
+  }
+ ],
+ "objects": [
+  {
+   "count": 1,
+   "role": "phone",
+   "action": "held by a man showing screen"
+  },
+  {
+   "count": 2,
+   "role": "phones",
+   "action": "standing on table at the end card"
+  }
+ ],
+ "setting": "A modern living room with a blue couch, bookshelves, and framed art on the walls.",
+ "text_in_creative": [
+  "SAMSUNG presents",
+  "witcher",
+  "Availability of RCS and features may vary by device model, region and carrier...",
+  "The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging",
+  "SAMSUNG"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Features dialogue-driven comedy style marketing, showcasing Samsung Galaxy Z Fold8 Ultra and Fold8 with RCS Messaging.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 16641,
+  "output_tokens": 1362,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+ "kind": "video",
+ "duration_s": 15.02
+}

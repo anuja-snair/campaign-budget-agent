@@ -1,0 +1,141 @@
+{
+ "case_id": "case_443",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-16",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_923",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_924",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_923"
+    ],
+    [
+     "ad_64",
+     "scope_924"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_347",
+    "ad-limit_349"
+   ],
+   "ignored": [
+    "ad-limit_346",
+    "ad-limit_348"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_923"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5701,
+   "output_tokens": 468,
+   "reading": "The request asks for additional spend capacity for eligible attributed first app opens, but the budget is already fully allocated to the most efficient eligible scope.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_923"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "candidate_metrics"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:25:42",
+ "packet_chars": 12605,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity for eligible attributed first app opens, but the budget is already fully allocated to the most efficient eligible scope.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_443\", \"detail\": \"Request budget is $140.\"},\n    {\"source_id\": \"scope_923\", \"detail\": \"Scope cap is $140; ad_63 is active with a $140 limit.\"},\n    {\"source_id\": \"scope_924\", \"detail\": \"Scope cap is $140; ad_64 is active with a $70 limit.\"},\n    {\"source_id\": \"delivery_1725\", \"detail\": \"ad_63 secondary rate 2.54% (<= 5%) meets criteria.\"},\n    {\"source_id\": \"delivery_1726\", \"detail\": \"ad_64 secondary rate 1.92% (<= 5%) meets criteria.\"},\n    {\"source_id\": \"candidate_metrics\", \"detail\": \"ad_63 primary cost 4.27 vs ad_64 primary cost 5.98; ad_63 is more efficient.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"There is no additional spend capacity available because the $140 budget is fully allocated to the most efficient eligible ad (ad_63) in scope_923.\"\n  ],\n  \"rationale\": \"The deterministic engine prioritizes ad_63 in scope_923 due to its lower cost per outcome (4.27) compared to ad_64 (5.98). Since the total budget of $140 is exhausted by the allocation to ad_63, no further funds remain for ad_64 or other scopes. Both ads meet the secondary metric limit of 5%.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5701,
+  "output_tokens": 468,
+  "thinking_tokens": 110,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "case_id": "case_579",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-20",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1342",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_1343",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_211",
+     "scope_1342"
+    ],
+    [
+     "ad_210",
+     "scope_1342"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_886",
+    "ad-limit_885"
+   ],
+   "ignored": [
+    "ad-limit_883",
+    "ad-limit_884",
+    "ad-limit_881",
+    "ad-limit_882"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_579",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1342"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7340,
+   "output_tokens": 1173,
+   "reading": "The request asks for a guide placement for US engineering managers, but the active ad limit restricts the creative to the financial-services edition, rendering the general edition ineligible for this flight.",
+   "exclusions": [
+    {
+     "ad_id": "ad_211",
+     "scope_id": "scope_1342",
+     "reason": "The active ad limit restricts this placement to the financial-services PDF only; the general edition is not cleared.",
+     "source_id": "ad-limit_885"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_211",
+     "scope_id": "scope_1342",
+     "verdict": "uphold",
+     "evidence": "The client request and placement requirements explicitly state that only the financial-services PDF and its matching cover are cleared for this placement. Ad_211 displays the 'API Platform Engineering' guide, not the 'Platform Engineering for Financial Services' guide, failing the clearance requirement.",
+     "required_change": "Replace the creative with the financial-services version to match the cleared asset."
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_210",
+     "scope": {
+      "scope_id": "scope_1342"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_211",
+     "scope_1342"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:30:09",
+ "packet_chars": 19712,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a guide placement for US engineering managers, but the active ad limit restricts the creative to the financial-services edition, rendering the general edition ineligible for this flight.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_211\",\n      \"scope_id\": \"scope_1342\",\n      \"reason\": \"The active ad limit restricts this placement to the financial-services PDF only; the general edition is not cleared.\",\n      \"source_id\": \"ad-limit_885\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"Headline\",\n      \"proposed_change\": \"Test a benefit-focused headline: 'Stop API Sprawl Before It Starts' vs current 'Download the assigned Postman guide to managing API sprawl.'\",\n      \"reference\": \"Copy line 1\",\n      \"reason\": \"The current copy is generic; a benefit-focused headline may improve click-through rates while maintaining the approved financial-services creative.\",\n      \"source_id\": \"ad_210\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_579\",\n      \"arms\": [\n        \"ad_211\",\n        \"ad_210\"\n      ],\n      \"varied\": [\n        \"PDF edition\",\n        \"destination\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\"\n      ],\n      \"finding\": \"ad_210 (FinServ) outperformed ad_211 (General) with a primary cost of 6.07 vs 8.21. Both arms met the secondary limit of <=8% (5.88% and 5.56% respectively).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_210)\",\n        \"Test (ad_210 with new headline)\"\n      ],\n      \"varied\": [\n        \"Headline copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary rate remains <=8% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_579\",\n      \"detail\": \"Request for US engineering audience guide placement with $140 budget.\"\n    },\n    {\n      \"source_id\": \"ad-limit_886\",\n      \"detail\": \"Active limit for ad_210 in scope_1342: $140, restricted to financial-services PDF.\"\n    },\n    {\n      \"source_id\": \"ad-limit_885\",\n      \"detail\": \"Active limit for ad_211 in scope_1342: $140, restricted to financial-services PDF.\"\n    },\n    {\n      \"source_id\": \"ab-test_579\",\n      \"detail\": \"Completed comparison showing ad_210 (6.07 cost) outperformed ad_211 (8.21 cost).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5257\",\n      \"detail\": \"ad_210 outcome count: 92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2339\",\n      \"detail\": \"ad_210 secondary rate: 5.88% (17/289).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope_id\": \"scope_1342\",\n      \"cost_per_outcome_usd\": 6.07\n    }\n  ],\n  \"answers\": [\n    \"The financial-services edition (ad_210) is the only eligible creative for this placement.\",\n    \"The completed comparison (ab-test_579) confirms ad_210 is more efficient than ad_211 (6.07 vs 8.21 cost per outcome).\",\n    \"The proposed test evaluates a benefit-focused headline against the current control.\"\n  ],\n  \"rationale\": \"ad_210 is funded for the full $140 because it is the only creative cleared for the financial-services PDF requirement in scope_1342. ad_211 is excluded due to the ad limit restriction. The completed comparison confirms ad_210's superior performance. A follow-up test on the headline is proposed to optimize the rollout-ready creative.\"\n}",
+ "seconds": 23.6,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 10554,
+  "output_tokens": 1315,
+  "thinking_tokens": 2194,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

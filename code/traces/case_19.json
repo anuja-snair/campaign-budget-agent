@@ -1,0 +1,143 @@
+{
+ "case_id": "case_19",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-07",
+   "budget": 182.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_28",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_43",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_72",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_74",
+     "eligible": 1,
+     "cap": 81.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_83",
+     "scope_74"
+    ],
+    [
+     "ad_82",
+     "scope_74"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_74"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 101
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 14464,
+   "output_tokens": 607,
+   "reading": "The question notes Chicago delivery slots are exhausted and Atlanta has an eligible scope (scope_74) with a pending substitution review for ad_84. We commit funds to eligible, qualified scopes using visible data, and discuss whether the pending candidate would be worth revisiting.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_74"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 101,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:07:43",
+ "packet_chars": 35426,
+ "llm_raw": "{\n  \"reading\": \"The question notes Chicago delivery slots are exhausted and Atlanta has an eligible scope (scope_74) with a pending substitution review for ad_84. We commit funds to eligible, qualified scopes using visible data, and discuss whether the pending candidate would be worth revisiting.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_19\",\n      \"detail\": \"Request budget is $182.0, success event is fulfilled_eligible_first_grocery_order, secondary metric is substitution_rate <= 7.0%.\"\n    },\n    {\n      \"source_id\": \"scope_28\",\n      \"detail\": \"Chicago eligible scope has scope_cap=$0, so no funds can be allocated there.\"\n    },\n    {\n      \"source_id\": \"scope_74\",\n      \"detail\": \"Atlanta eligible scope has scope_cap=$81. ad_82 qualifies with spend $69, outcomes 20, primary $3.45, secondary 4.76%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_338\",\n      \"detail\": \"ad_84 in scope_74 has a pending substitution report (denominator 18) reported on 2026-07-07, settling on 2026-07-08, so it cannot be funded today.\"\n    },\n    {\n      \"source_id\": \"delivery_304\",\n      \"detail\": \"ad_83 in scope_74 spends $73, outcomes 15, primary $4.87, secondary 6.25% (1/16) [confirmed], meeting the <=7.0% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Commit $81 to scope_74 (ad_82) as supported by confirmed metrics under the Atlanta scope cap.\",\n    \"The pending candidate ad_84 in Atlanta has an unfinished substitution review and cannot be funded today, but if its substitution rate settles at or below 7%, it would be worth revisiting given its competitive primary cost.\"\n  ],\n  \"rationale\": \"Chicago scopes are capped at $0, leaving only Atlanta eligible. Within Atlanta (scope_74, cap $81), ad_82 qualifies with confirmed metrics and is fully funded up to the scope cap. ad_84 has a pending substitution report on the cutoff date and cannot be funded today.\"\n}",
+ "seconds": 22.2,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 14464,
+  "output_tokens": 607,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

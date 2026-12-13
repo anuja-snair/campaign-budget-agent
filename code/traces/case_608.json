@@ -1,0 +1,154 @@
+{
+ "case_id": "case_608",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-14",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1055",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_1056",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1057",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_1056"
+    ],
+    [
+     "ad_29",
+     "scope_1056"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1056"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9154,
+   "output_tokens": 694,
+   "reading": "The request asks for the most efficient allocation for households with four active lines and completed ports, which is the primary success event defined in the campaign brief. The default plan correctly identifies the most efficient eligible scope.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1055",
+     "reason": "Scope cap is $0, preventing any allocation.",
+     "source_id": "scope_1055"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1057",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1057"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_1056"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1057",
+    "scope_1055"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:07",
+ "packet_chars": 24229,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for households with four active lines and completed ports, which is the primary success event defined in the campaign brief. The default plan correctly identifies the most efficient eligible scope.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1055\",\n      \"reason\": \"Scope cap is $0, preventing any allocation.\",\n      \"source_id\": \"scope_1055\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1057\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1057\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_608\",\n      \"detail\": \"Request defines success event as four_distinct_lines_active_and_ports_complete and secondary metric as number_transfer_failure_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1056\",\n      \"detail\": \"Scope 1056 is the only eligible scope with a positive cap ($145). Ad 29 in this scope has a primary cost of 4.94 per outcome, which is more efficient than Ad 28 (9.88).\"\n    },\n    {\n      \"source_id\": \"scope_1055\",\n      \"detail\": \"Scope 1055 has a scope_cap of $0, making it ineligible for further funding.\"\n    },\n    {\n      \"source_id\": \"scope_1057\",\n      \"detail\": \"Scope 1057 is marked eligible=False.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_1056\",\n      \"cost_per_outcome_usd\": 4.94\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1056\",\n      \"cost_per_outcome_usd\": 9.88\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_29 in scope_1056, as it delivers the most efficient cost per outcome at $4.94.\"\n  ],\n  \"rationale\": \"Scope 1056 is the only eligible scope with available budget capacity. Within this scope, ad_29 is significantly more efficient than ad_28, with a cost per outcome of $4.94 compared to $9.88. Both ads meet the secondary metric requirement of a transfer failure rate <= 10%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9154,
+  "output_tokens": 694,
+  "thinking_tokens": 106,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "case_id": "case_561",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_187",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_188",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_187"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_561",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_187"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6565,
+   "output_tokens": 914,
+   "reading": "The request asks to evaluate the A/B test results for Greater London and determine if the proposed creative edit (Arm B/ad_166) can be applied. The edit cannot be applied because the secondary metric for ad_166 is pending and cannot be validated against the 8% limit.",
+   "exclusions": [
+    {
+     "ad_id": "ad_166",
+     "scope_id": "scope_187",
+     "reason": "Secondary metric (stock_related_cancellation_rate) is pending; cannot confirm it meets the <=8% limit.",
+     "source_id": "secondary-report_707"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_187"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_166",
+     "scope_187"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 14980,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the A/B test results for Greater London and determine if the proposed creative edit (Arm B/ad_166) can be applied. The edit cannot be applied because the secondary metric for ad_166 is pending and cannot be validated against the 8% limit.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_166\",\n      \"scope_id\": \"scope_187\",\n      \"reason\": \"Secondary metric (stock_related_cancellation_rate) is pending; cannot confirm it meets the <=8% limit.\",\n      \"source_id\": \"secondary-report_707\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_561\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm A (ad_67) is confirmed with a 7.29% cancellation rate, meeting the <=8% limit. Arm B (ad_166) has a pending secondary report (settles 2026-12-23) and cannot be validated.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_561\",\n      \"detail\": \"Request budget is $145; success event is fulfilled_featured_multipack_order; secondary limit is <=8%.\"\n    },\n    {\n      \"source_id\": \"scope_187\",\n      \"detail\": \"Scope cap is $145. ad_67 confirmed primary 6.54, secondary 7.29% (meets limit). ad_166 secondary is pending.\"\n    },\n    {\n      \"source_id\": \"secondary-report_706\",\n      \"detail\": \"ad_67 secondary rate 7.29% (49/672) confirmed.\"\n    },\n    {\n      \"source_id\": \"secondary-report_707\",\n      \"detail\": \"ad_166 secondary rate pending (reported 2026-12-18, settles 2026-12-23).\"\n    },\n    {\n      \"source_id\": \"ab-test_561\",\n      \"detail\": \"Comparison of ad_67 (control) and ad_166 (treatment) in Greater London.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_187\",\n      \"cushion_to_limit_pp\": 0.71\n    }\n  ],\n  \"answers\": [\n    \"The team cannot apply the proposed creative edit in Greater London because the secondary metric for the treatment ad (ad_166) is pending and cannot be validated against the 8% limit.\",\n    \"The current plan funds ad_67 with the full $145 budget as it is the only eligible, validated ad in the scope.\"\n  ],\n  \"rationale\": \"Ad_67 is the only ad in Greater London with a confirmed secondary metric meeting the 8% limit. Ad_166's secondary metric is pending until 2026-12-23, which is after the decision deadline, making it ineligible for funding. Consequently, the full $145 budget is allocated to ad_67.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 13234,
+  "output_tokens": 1949,
+  "thinking_tokens": 264,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

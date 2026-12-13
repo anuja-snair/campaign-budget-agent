@@ -1,0 +1,138 @@
+{
+ "case_id": "case_124",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-04",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_381",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_382",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_114",
+     "scope_381"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_83"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_381"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10993,
+   "output_tokens": 787,
+   "reading": "The client asks whether to revise the next creative after a disappointing launch for ad_113 (zero outcomes). Account note specifies recommending a follow-up test for ad_113 only if its settled count is zero, which it is (outcome-report_1813 = 0).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_381"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 29044,
+ "llm_raw": "{\n  \"reading\": \"The client asks whether to revise the next creative after a disappointing launch for ad_113 (zero outcomes). Account note specifies recommending a follow-up test for ad_113 only if its settled count is zero, which it is (outcome-report_1813 = 0).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"copy_and_cta\",\n      \"proposed_change\": \"Update copy to match the clearer verification guidance of winning ads and incorporate a direct call-to-action.\",\n      \"reference\": \"Ready to share your first Lovable project?\",\n      \"reason\": \"Ad_113 yielded zero verified outcomes despite significant spend ($383.05 in scope_381), while ad_114 generated 50 outcomes under the same scope.\",\n      \"source_id\": \"outcome-report_1813\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_124\",\n      \"detail\": \"Request parameters for case_124 with budget USD 145 and success event verified_first_published_working_project.\"\n    },\n    {\n      \"source_id\": \"scope_381\",\n      \"detail\": \"Eligible scope with scope_cap $145 and active ad-limit_83 capping ad_114 at $72.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1813\",\n      \"detail\": \"Ad_113 outcome count of 0 reported on 2026-02-04 in scope_381.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1811\",\n      \"detail\": \"Ad_114 outcome count of 50 reported on 2026-01-28 in scope_381.\"\n    },\n    {\n      \"source_id\": \"secondary-report_962\",\n      \"detail\": \"Ad_113 secondary failure rate of 7.41% meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_963\",\n      \"detail\": \"Ad_114 secondary failure rate of 7.48% meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_83\",\n      \"detail\": \"Active limit capping ad_114 at $72 in scope_381.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Commit $72 to ad_114 in scope_381.\",\n    \"Recommend a follow-up creative test for ad_113 since its settled outcome count is zero.\"\n  ],\n  \"rationale\": \"Fund ad_114 in scope_381 up to its active limit of $72 because it has a confirmed primary result and meets the secondary failure rate limit. Ad_113 is rejected due to zero confirmed outcomes. Recommend a follow-up creative test for ad_113 as requested since its settled cohort count is zero.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 22091,
+  "output_tokens": 1742,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

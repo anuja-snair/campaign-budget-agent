@@ -1,0 +1,157 @@
+{
+ "case_id": "case_471",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-16",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_152",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_153",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_33",
+     "scope_152"
+    ],
+    [
+     "ad_153",
+     "scope_152"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_471",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_153",
+     "scope": {
+      "scope_id": "scope_152"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12841,
+   "output_tokens": 943,
+   "reading": "The question asks for the results of the A/B test in Mumbai, the feasibility of applying the creative edit, and the total count of retained eligible orders.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_153",
+     "scope": {
+      "scope_id": "scope_152"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:37",
+ "packet_chars": 35895,
+ "llm_raw": "{\n  \"reading\": \"The question asks for the results of the A/B test in Mumbai, the feasibility of applying the creative edit, and the total count of retained eligible orders.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Adopt the treatment copy: 'Check your iPhone model before choosing a Stack Leatherette color.'\",\n      \"reference\": \"ad_153 copy\",\n      \"reason\": \"The treatment copy in ad_153 outperformed the control in ab-test_471, delivering 184 outcomes compared to 112.\",\n      \"source_id\": \"ab-test_471\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_471\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm 02 (ad_153) outperformed Arm 01 (ad_33) with 184 outcomes vs 112. Both arms met the secondary return rate limit (9.2% and 8.74% respectively, both <= 10%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_471\",\n      \"detail\": \"A/B test comparing ad_33 and ad_153 in Mumbai, showing ad_153 (treatment) outperformed ad_33 (control).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1178\",\n      \"detail\": \"112 retained eligible orders for ad_33.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1180\",\n      \"detail\": \"184 retained eligible orders for ad_153.\"\n    },\n    {\n      \"source_id\": \"secondary-report_651\",\n      \"detail\": \"8.74% return rate for ad_33, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_652\",\n      \"detail\": \"9.2% return rate for ad_153, meeting the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope_id\": \"scope_152\",\n      \"retained_eligible_orders\": 112\n    },\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope_id\": \"scope_152\",\n      \"retained_eligible_orders\": 184\n    },\n    {\n      \"total_retained_eligible_orders\": 296\n    }\n  ],\n  \"answers\": [\n    \"The team can apply the creative edit as it is already in use in the winning ad (ad_153), which outperformed the control.\",\n    \"There were 296 total retained eligible Stack Leatherette orders (112 from ad_33 and 184 from ad_153).\"\n  ],\n  \"rationale\": \"The treatment ad (ad_153) is already running and incorporates the proposed creative edit, which proved effective in the A/B test. Both ads met the secondary return rate limit, but ad_153 delivered significantly more outcomes. The total count of retained eligible orders is 296.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 25787,
+  "output_tokens": 1891,
+  "thinking_tokens": 1374,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

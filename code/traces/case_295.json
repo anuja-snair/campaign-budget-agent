@@ -1,0 +1,142 @@
+{
+ "case_id": "case_295",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-30",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_01",
+   "chars": 644
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_828",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_829",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_830",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_01",
+     "scope_828"
+    ],
+    [
+     "ad_05",
+     "scope_828"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ],
+   "described": [
+    "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "media/ikea/wall-anchoring-dresser-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg",
+    "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_828"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6917,
+   "output_tokens": 416,
+   "reading": "The question asks where the next spend should be backed by the most efficient qualified delivery for verified eligible kit requests. The trap is to look at non-eligible scopes or unconfirmed metrics.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_01",
+     "scope": {
+      "scope_id": "scope_828"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:26",
+ "packet_chars": 15970,
+ "llm_raw": "{\n  \"reading\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for verified eligible kit requests. The trap is to look at non-eligible scopes or unconfirmed metrics.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_295\", \"detail\": \"Request for case_295 with budget $120, success event confirmed_eligible_kit_request, secondary metric kit_eligibility_rejection_rate <= 12%\"},\n    {\"source_id\": \"scope_828\", \"detail\": \"Eligible scope in New York City with scope cap $120\"},\n    {\"source_id\": \"delivery_1586\", \"detail\": \"ad_01 delivery in scope_828 with primary cost $3.71 and secondary rate 9.24%\"},\n    {\"source_id\": \"delivery_1587\", \"detail\": \"ad_05 delivery in scope_828 with primary cost $7.00 and secondary rate 9.59%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed in scope_828 (New York City mobile iOS) using ad_01, which achieves the most efficient cost per confirmed eligible kit request at $3.71.\"\n  ],\n  \"rationale\": \"Scope_828 is the only eligible scope under the campaign parameters. Within scope_828, ad_01 outperforms ad_05 with a lower cost per outcome ($3.71 vs $7.00) while both meet the secondary rejection rate limit of 12%.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6917,
+  "output_tokens": 416,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "summary": "A 6-second video ad for new Hershey's Creme Bars, showing people on a subway holding up different flavors like Salted Caramel Creme and Affogato.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:01",
+   "visual": "Close-up hand holding a Hershey's Salted Caramel Creme bar on a subway train.",
+   "on_screen_text": "HERSHEY'S Salted Caramel Creme milk chocolate with salted caramel creme filling naturally flavored with other natural flavors KING SIZE"
+  },
+  {
+   "start": "00:01",
+   "end": "00:03",
+   "visual": "Hand changes the candy bar to Hershey's Affogato flavor.",
+   "on_screen_text": "HERSHEY'S Affogato milk chocolate with espresso flavored caramel and vanilla creme filling naturally flavored with other natural flavors KING SIZE"
+  },
+  {
+   "start": "00:03",
+   "end": "00:06",
+   "visual": "Three women dancing on a moving subway train holding candy bars.",
+   "on_screen_text": "NEW HERSHEY'S Creme Bars"
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 3,
+   "role": "dancers/passengers",
+   "action": "dancing and holding candy bars on a subway train"
+  }
+ ],
+ "objects": [
+  "HERSHEY'S Salted Caramel Creme candy bar",
+  "HERSHEY'S Affogato candy bar"
+ ],
+ "setting": "Inside a moving subway train",
+ "text_in_creative": "HERSHEY'S Salted Caramel Creme, HERSHEY'S Affogato, KING SIZE, NEW HERSHEY'S Creme Bars",
+ "cta_on_screen": null,
+ "notable_details": "Features two product variants: Salted Caramel Creme and Affogato. Fast-paced 6-second format set in a subway car.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 6920,
+  "output_tokens": 492,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/hersheys/creme-bars-6s-1071196952278470.mp4",
+ "kind": "video",
+ "duration_s": 6.06
+}

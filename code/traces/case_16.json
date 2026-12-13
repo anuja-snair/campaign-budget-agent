@@ -1,0 +1,185 @@
+{
+ "case_id": "case_16",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_121",
+     "eligible": 1,
+     "cap": 89.0
+    },
+    {
+     "scope_id": "scope_30",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_77",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_93",
+     "eligible": 1,
+     "cap": 75.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_68",
+     "scope_121"
+    ],
+    [
+     "ad_70",
+     "scope_121"
+    ],
+    [
+     "ad_69",
+     "scope_93"
+    ],
+    [
+     "ad_70",
+     "scope_93"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_05"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_69",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 30
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_121"
+     },
+     "allocation_usd": 89
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 36
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 12302,
+   "output_tokens": 625,
+   "reading": "The user asks for the order of specific ad bookings (London top-down, West Midlands buy, and other London booking) using the available budget, and to reconcile what remains.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_69",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 30
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_121"
+     },
+     "allocation_usd": 89
+    },
+    {
+     "ad_variant_id": "ad_70",
+     "scope": {
+      "scope_id": "scope_93"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 36,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_69 @ scope_93",
+    "ad_70 @ scope_121",
+    "ad_70 @ scope_93"
+   ]
+  }
+ ],
+ "started": "2026-12-12T19:07:21",
+ "packet_chars": 26614,
+ "llm_raw": "{\n  \"reading\": \"The user asks for the order of specific ad bookings (London top-down, West Midlands buy, and other London booking) using the available budget, and to reconcile what remains.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_16\", \"detail\": \"Budget is $200.0 with success event fulfilled_featured_multipack_order and secondary metric multipack_stock_cancellation_rate <= 10%\"},\n    {\"source_id\": \"scope_93\", \"detail\": \"Greater London mobile iOS scope eligible with cap $75 and active ad limit ad-limit_05 on ad_69 for max $30\"},\n    {\"source_id\": \"scope_121\", \"detail\": \"West Midlands mobile Android scope eligible with cap $89\"},\n    {\"source_id\": \"scope_30\", \"detail\": \"West Midlands desktop scope eligible=False\"},\n    {\"source_id\": \"scope_77\", \"detail\": \"Greater London desktop scope eligible=False\"},\n    {\"source_id\": \"ad_69 @ scope_93\", \"detail\": \"Qualified ad with spend $58, outcomes 16, primary 3.62, secondary 5.88% meets <=10.0, ad limit $30\"},\n    {\"source_id\": \"ad_70 @ scope_121\", \"detail\": \"Qualified ad with spend $82, outcomes 18, primary 4.56, secondary 5.26% meets <=10.0\"},\n    {\"source_id\": \"ad_70 @ scope_93\", \"detail\": \"Qualified ad with spend $73, outcomes 11, primary 6.64, secondary 8.33% meets <=10.0\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Place the ad-specific London top-up for ad_69 ($30), followed by the West Midlands buy for ad_70 ($89), and the other London booking for ad_70 ($45).\",\n    \"A remainder of $36 remains unallocated from the $200 budget.\"\n  ],\n  \"rationale\": \"Fund eligible scopes adhering to the default plan allocations: ad_69 in scope_93 ($30), ad_70 in scope_121 ($89), and ad_70 in scope_93 ($45). This totals $164 in spend, leaving an unallocated budget of $36 from the $200 total.\"\n}",
+ "seconds": 22.55,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12302,
+  "output_tokens": 625,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

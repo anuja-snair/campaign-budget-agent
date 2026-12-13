@@ -1,0 +1,46 @@
+{
+ "summary": "This static ad for AT&T promotes an unlimited plan starting at $25 per month per line for four lines, featuring hands holding four colorful smartphones against a blue backdrop.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 4,
+   "apparent_role": "consumers/subscribers",
+   "action": "Hands of multiple individuals reaching up, each holding a different colorful smartphone horizontally."
+  }
+ ],
+ "objects": [
+  {
+   "name": "smartphones",
+   "count": 4,
+   "details": "One white Google Pixel style phone, one bright yellow Samsung Galaxy style phone, one teal/mint green Google Pixel style phone, and one orange/coral Samsung Galaxy style phone."
+  }
+ ],
+ "setting": "Solid vibrant blue studio background with subtle curved graphics.",
+ "text_in_creative": [
+  "AT&T",
+  "Learn how to get",
+  "AT&T unlimited starting at",
+  "$25 mo per line",
+  "for 4 lines",
+  "AT&T may temporarily slow data speeds if the network is busy.",
+  "Taxes & fees extra. Terms & rest's apply."
+ ],
+ "cta_on_screen": null,
+ "notable_details": [
+  "Vertical format (9:16).",
+  "Phones are arranged showing off colorful rear cases/bodies rather than screens.",
+  "Hands display rings/jewelry and manicured nails.",
+  "Includes promotional pricing disclaimer at the bottom of the text block."
+ ],
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1520,
+  "output_tokens": 380,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+ "kind": "image",
+ "duration_s": null
+}

@@ -1,0 +1,25 @@
+{
+ "summary": "An image of a smartwatch displaying a messaging notification with the text 'You're glowing'. The background is a soft pink color.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one smartwatch"
+ ],
+ "setting": "Plain pink studio background",
+ "text_in_creative": [
+  "You're glowing 10:01 AM"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Close-up shot of a smartwatch screen showing a chat bubble interface against a pink background.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1523,
+  "output_tokens": 155,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+ "kind": "image",
+ "duration_s": null
+}

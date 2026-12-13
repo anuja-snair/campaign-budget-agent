@@ -1,0 +1,173 @@
+{
+ "case_id": "case_523",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-17",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1439",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1440",
+     "eligible": 1,
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_85",
+     "scope_1439"
+    ],
+    [
+     "ad_86",
+     "scope_1440"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_602",
+    "ad-limit_603"
+   ],
+   "ignored": [
+    "ad-limit_601",
+    "ad-limit_604"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1439"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_1440"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7094,
+   "output_tokens": 987,
+   "reading": "The total budget is constrained to $105 by the shared cap effective 2026-11-16, which supersedes the $120 request.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_86",
+     "scope_id": "scope_1440",
+     "max_usd": 35,
+     "reason": "Shared cap of $105 for ad_85 and ad_86 requires limiting ad_86 to $35 after ad_85's $70 limit.",
+     "source_id": "case_523"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_1439"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_86",
+     "scope": {
+      "scope_id": "scope_1440"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 15,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_86|scope_1440": 35.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:47",
+ "packet_chars": 16863,
+ "llm_raw": "{\n  \"reading\": \"The total budget is constrained to $105 by the shared cap effective 2026-11-16, which supersedes the $120 request.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_86\",\n      \"scope_id\": \"scope_1440\",\n      \"max_usd\": 35,\n      \"reason\": \"Shared cap of $105 for ad_85 and ad_86 requires limiting ad_86 to $35 after ad_85's $70 limit.\",\n      \"source_id\": \"case_523\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add explicit PIN-code eligibility check instruction: 'Check delivery for your PIN code before browsing the first-order offer.'\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"reason\": \"To test if stating PIN-code eligibility reduces mismatched clicks and improves conversion efficiency.\",\n      \"source_id\": \"case_523\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Copy)\",\n        \"Test (PIN-code Eligibility Copy)\"\n      ],\n      \"varied\": [\n        \"Copy (mentioning PIN-code eligibility)\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome decreases and secondary delivery failure rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_523\",\n      \"detail\": \"Request budget $120, shared cap $105 effective 2026-11-16.\"\n    },\n    {\n      \"source_id\": \"ad-limit_602\",\n      \"detail\": \"ad_85 active limit $70.\"\n    },\n    {\n      \"source_id\": \"ad-limit_603\",\n      \"detail\": \"ad_86 active limit $50.\"\n    },\n    {\n      \"source_id\": \"delivery_2447\",\n      \"detail\": \"ad_85 primary cost 2.19, secondary 7.97%.\"\n    },\n    {\n      \"source_id\": \"delivery_2448\",\n      \"detail\": \"ad_86 primary cost 2.82, secondary 7.79%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1439\",\n      \"cushion_to_limit_pp\": 2.03\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1440\",\n      \"cushion_to_limit_pp\": 2.21\n    }\n  ],\n  \"answers\": [\n    \"A total of $105 can be allocated to next week's budget due to the shared cap constraint.\",\n    \"The second variant should be tested by comparing the current copy against a version explicitly stating PIN-code eligibility to measure the impact on mismatched clicks.\"\n  ],\n  \"rationale\": \"We fund ad_85 and ad_86 up to the $105 shared cap. ad_85 is prioritized due to its lower cost per outcome ($2.19 vs $2.82). ad_86 receives the remaining $35. The shared cap of $105 is the binding constraint, preventing the full $120 allocation. A comparison is proposed to test the PIN-code eligibility copy against the current control.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The client has $120, but a shared cap of $105 limits total spend on the two active ads, leaving $15 unallocated. The plan prioritizes the more efficient ad_85.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1439\",\n      \"max_usd\": 105,\n      \"reason\": \"Shared cap effective 2026-11-16 limits total spend for ad_85 and ad_86 combined.\",\n      \"source_id\": \"case_523\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Headline\",\n      \"proposed_change\": \"Explicitly state 'PIN-code eligibility' in the headline to reduce mismatched clicks.\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"reason\": \"The client specifically asked if stating PIN-code eligibility reduces mismatched clicks; this test isolates that messaging.\",\n      \"source_id\": \"case_523\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current Copy)\",\n        \"Test (PIN-code focus)\"\n      ],\n      \"varied\": [\n        \"Headline copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary delivery failure rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_523\",\n      \"detail\": \"Shared cap of $105 effective 2026-11-16 limits total spend for ad_85 and ad_86.\"\n    },\n    {\n      \"source_id\": \"ad-limit_602\",\n      \"detail\": \"Active limit for ad_85 is $70.\"\n    },\n    {\n      \"source_id\": \"ad-limit_603\",\n      \"detail\": \"Active limit for ad_86 is $50.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5130\",\n      \"detail\": \"ad_85 primary cost per outcome is 2.19.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5132\",\n      \"detail\": \"ad_86 primary cost per outcome is 2.82.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2458\",\n      \"detail\": \"ad_85 secondary failure rate is 7.97%, meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2459\",\n      \"detail\": \"ad_86 secondary failure rate is 7.79%, meeting the <= 10% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1439\",\n      \"cost_per_outcome_usd\": 2.19\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1440\",\n      \"cost_per_outcome_usd\": 2.82\n    }\n  ],\n  \"answers\": [\n    \"A total of $105 can be allocated to next week's budget, with $15 remaining unallocated due to the shared cap.\",\n    \"To test the PIN-code eligibility hypothesis, run an A/B test comparing the current ad copy against a variant that explicitly highlights PIN-code eligibility in the headline.\"\n  ],\n  \"rationale\": \"ad_85 is prioritized due to its lower cost per outcome (2.19 vs 2.82). It receives its full limit of $70. The remaining $35 of the $105 shared cap is allocated to ad_86, which is well within its $50 limit. The $15 balance remains unallocated because the shared cap prevents further spending on these ads.\"\n}",
+ "seconds": 21.87,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 14324,
+  "output_tokens": 2065,
+  "thinking_tokens": 4253,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

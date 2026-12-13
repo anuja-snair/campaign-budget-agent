@@ -1,0 +1,157 @@
+{
+ "case_id": "case_182",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-13",
+   "budget": 196.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_307",
+     "eligible": 1,
+     "cap": 98.0
+    },
+    {
+     "scope_id": "scope_308",
+     "eligible": 1,
+     "cap": 73.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_54",
+     "scope_307"
+    ],
+    [
+     "ad_55",
+     "scope_308"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_40"
+   ],
+   "ignored": [
+    "ad-limit_39",
+    "ad-limit_41"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_307"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_308"
+     },
+     "allocation_usd": 73
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5538,
+   "output_tokens": 865,
+   "reading": "The request asks to fund rollout placements in Northeast and West Coast up to their caps, and assess a separate test slot in Northeast using the remaining unallocated balance. The unallocated balance is $63, which is sufficient for a test requiring at least $24 per arm ($48 total) plus a $12 setup fee ($60 total).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_54",
+     "scope": {
+      "scope_id": "scope_307"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_308"
+     },
+     "allocation_usd": 73
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 11994,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund rollout placements in Northeast and West Coast up to their caps, and assess a separate test slot in Northeast using the remaining unallocated balance. The unallocated balance is $63, which is sufficient for a test requiring at least $24 per arm ($48 total) plus a $12 setup fee ($60 total).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"copy and creative\",\n      \"proposed_change\": \"Test whether a concrete cost-ownership example makes the offer clearer by comparing ad_54 (existing ownership copy) against ad_160 (or new variant with explicit cost-ownership breakdown).\",\n      \"reference\": \"ad_54 copy: Need to know which teams own your AI spend?\",\n      \"reason\": \"Tests if a concrete cost-ownership example clarifies the offer for finance teams.\",\n      \"source_id\": \"case_182\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_160\"\n      ],\n      \"varied\": [\n        \"copy/creative specific cost-ownership example\"\n      ],\n      \"held_fixed\": [\n        \"audience (Northeast)\",\n        \"placement (Facebook feed desktop)\",\n        \"CTA ('Learn More')\",\n        \"spend per arm ($24)\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to ad_160 if cost per attended qualified demo improves and the no-show rate stays at or below 20% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_182\",\n      \"detail\": \"Request budget USD 196, success event attended_qualified_token_spend_demo, secondary metric qualified_demo_no_show_rate <= 20%.\"\n    },\n    {\n      \"source_id\": \"scope_307\",\n      \"detail\": \"Scope cap $98, active ad-limit_40 for ad_54 max $60.\"\n    },\n    {\n      \"source_id\": \"scope_308\",\n      \"detail\": \"Scope cap $73, ad_55 allocation $73.\"\n    },\n    {\n      \"source_id\": \"delivery_780\",\n      \"detail\": \"ad_54 spend $102, outcomes 25, secondary 17.31%.\"\n    },\n    {\n      \"source_id\": \"delivery_781\",\n      \"detail\": \"ad_55 spend $102, outcomes 20, secondary 18.0%.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The unallocated balance of $63 fully supports the test cost of $60 ($24 per arm across 2 arms plus a $12 setup fee).\",\n    \"The decision deadline of 2026-01-17 allows four days for attendance records to settle after the cutoff.\"\n  ],\n  \"rationale\": \"Funded ad_54 in scope_307 up to its active limit of $60 and ad_55 in scope_308 up to its scope cap of $73, leaving an unallocated budget of $63. This unallocated balance covers the proposed test cost of $60 ($48 media + $12 setup fee) in the Northeast scope.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 11255,
+  "output_tokens": 1586,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

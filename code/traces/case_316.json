@@ -1,0 +1,143 @@
+{
+ "case_id": "case_316",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-21",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_840",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_841",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_842",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_843",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_841"
+    ],
+    [
+     "ad_25",
+     "scope_843"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_843"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6149,
+   "output_tokens": 515,
+   "reading": "The question asks where the next spend should be backed by the most efficient qualified delivery for unique intended PDF downloads, noting that Canada desktop (scope_843) is the eligible scope funded in the default plan.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_25",
+     "scope": {
+      "scope_id": "scope_843"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 14922,
+ "llm_raw": "{\n  \"reading\": \"The question asks where the next spend should be backed by the most efficient qualified delivery for unique intended PDF downloads, noting that Canada desktop (scope_843) is the eligible scope funded in the default plan.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_316\", \"detail\": \"Request for campaign_05 with budget USD 140, objective cost_per_outcome, success_event unique_confirmed_intended_guide_download, secondary_metric failed_guide_delivery_rate <= 8%\"},\n    {\"source_id\": \"campaign_05\", \"detail\": \"Campaign brief for Postman guide downloads\"},\n    {\"source_id\": \"scope_843\", \"detail\": \"Canada desktop web en-CA scope is eligible with scope_cap=$140 and ad_25 delivering outcomes=105, primary=2.57, secondary=5.0%\"},\n    {\"source_id\": \"scope_841\", \"detail\": \"US desktop web en-US scope is eligible with scope_cap=$140 and ad_24 delivering outcomes=75, primary=3.59, secondary=5.56%\"},\n    {\"source_id\": \"scope_840\", \"detail\": \"US mobile iOS scope has scope_cap=$0 and primary=2.34, secondary=6.35%\"},\n    {\"source_id\": \"scope_842\", \"detail\": \"Canada mobile Android scope is eligible=False\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed by scope_843 (Canada desktop) using ad_25, which offers the most efficient cost per confirmed download among eligible scopes.\"\n  ],\n  \"rationale\": \"Scope_843 is funded with USD 140 because it is an eligible scope meeting the secondary metric limit with a primary cost of $2.57 per confirmed download. Scope_841 is also eligible and qualifies, but scope_843 provides higher efficiency. Other scopes are either ineligible or capped at zero.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6149,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

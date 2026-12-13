@@ -1,0 +1,133 @@
+{
+ "case_id": "case_554",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-06",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_617",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_618",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_113",
+     "scope_617"
+    ],
+    [
+     "ad_114",
+     "scope_617"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_617"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 10977,
+   "output_tokens": 702,
+   "reading": "The client is confused by the discrepancy between 'starter projects created' (funnel) and 'verified first published projects' (success event). The plan allocates the remaining budget to the most efficient ad.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_617"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 28883,
+ "llm_raw": "{\n  \"reading\": \"The client is confused by the discrepancy between 'starter projects created' (funnel) and 'verified first published projects' (success event). The plan allocates the remaining budget to the most efficient ad.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_554\", \"detail\": \"Request for $145 allocation to optimize cost per verified first published project.\"},\n    {\"source_id\": \"delivery_1254\", \"detail\": \"ad_113 in scope_617: 864 starter projects created vs 96 verified outcomes (11.1% conversion).\"},\n    {\"source_id\": \"delivery_1255\", \"detail\": \"ad_114 in scope_617: 1200 starter projects created vs 144 verified outcomes (12.0% conversion).\"},\n    {\"source_id\": \"outcome-report_2633\", \"detail\": \"Verified outcomes for ad_113 (96) exclude drafts without URLs, duplicates, or failed workflows.\"},\n    {\"source_id\": \"outcome-report_2632\", \"detail\": \"Verified outcomes for ad_114 (144) exclude drafts without URLs, duplicates, or failed workflows.\"},\n    {\"source_id\": \"secondary-report_1323\", \"detail\": \"ad_113 secondary failure rate 7.29% (<=10% limit).\"},\n    {\"source_id\": \"secondary-report_1324\", \"detail\": \"ad_114 secondary failure rate 7.0% (<=10% limit).\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_617\", \"outcomes_per_100_usd\": 20.88},\n    {\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_617\", \"outcomes_per_100_usd\": 13.92}\n  ],\n  \"answers\": [\n    \"The discrepancy exists because 'starter projects created' counts all drafts, while 'verified first published projects' excludes drafts missing URLs, duplicates, or those failing the required workflow.\",\n    \"The next $145 should be allocated to ad_114 in scope_617, which delivers 20.88 outcomes per $100 compared to 13.92 for ad_113.\"\n  ],\n  \"rationale\": \"The discrepancy between project creation and verification is due to strict quality filtering (excluding incomplete or invalid workflows). ad_114 is the most efficient performer in the eligible scope (scope_617) with a lower cost per outcome and a passing secondary failure rate of 7.0%. All funds are allocated to ad_114 to maximize verified outcomes.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 10977,
+  "output_tokens": 702,
+  "thinking_tokens": 122,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

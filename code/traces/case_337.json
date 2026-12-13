@@ -1,0 +1,138 @@
+{
+ "case_id": "case_337",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-21",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_144",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_145",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_144"
+    ],
+    [
+     "ad_149",
+     "scope_144"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_337",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_149",
+     "scope": {
+      "scope_id": "scope_144"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6601,
+   "output_tokens": 894,
+   "reading": "The account team credits a single creative edit (adding an opening line) for the improvement in unique intended PDF downloads in scope_144. We evaluate what we can claim based on confirmed outcomes and secondary delivery rates.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_149",
+     "scope": {
+      "scope_id": "scope_144"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 16478,
+ "llm_raw": "{\n  \"reading\": \"The account team credits a single creative edit (adding an opening line) for the improvement in unique intended PDF downloads in scope_144. We evaluate what we can claim based on confirmed outcomes and secondary delivery rates.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the opening line: 'Find out who owns each API before your next platform review.'\",\n      \"reference\": \"Find out who owns each API before your next platform review.\",\n      \"reason\": \"Successfully improved primary outcome performance compared to control ad_24 in scope_144.\",\n      \"source_id\": \"ab-test_337\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_337\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Added an opening line to the existing ad copy ('Find out who owns each API before your next platform review.')\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend ($525.42)\"],\n      \"finding\": \"Arm A (ad_24) achieved 72 qualifying outcomes at a primary value of $7.30 and a secondary rate of 7.45% (35/470). Arm B (ad_149) achieved 156 qualifying outcomes at a primary value of $3.37 and a secondary rate of 7.26% (45/620). Both arms meet the secondary limit of <=8.0%. The test isolates the single creative edit, showing substantial improvement in downloads per dollar.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_337\", \"detail\": \"Request for case_337 with objective cost_per_outcome and success event unique_confirmed_intended_guide_download.\"},\n    {\"source_id\": \"scope_144\", \"detail\": \"Eligible scope in US with scope cap $140.\"},\n    {\"source_id\": \"ad_149\", \"detail\": \"Ad 149 qualified in scope_144 with spend $525.42, 156 outcomes, primary 3.37, secondary 7.26%.\"},\n    {\"source_id\": \"ad_24\", \"detail\": \"Ad 24 tested in scope_144 with spend $525.42, 72 outcomes, primary 7.30, secondary 7.45%.\"},\n    {\"source_id\": \"ab-test_337\", \"detail\": \"Completed A/B comparison showing arm_02 (ad_149) outperformed arm_01 (ad_24) with confirmed metrics meeting secondary limits.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can claim 156 confirmed unique intended PDF downloads for ad_149 in scope_144 at a cost of $3.37 per download.\",\n    \"We can repeat the winning creative edit ('Find out who owns each API before your next platform review.') in similar US professional platform engineering scopes.\"\n  ],\n  \"rationale\": \"Ad_149 in scope_144 is funded up to the $140 scope cap, delivering 156 confirmed outcomes at $3.37 each while maintaining a secondary failure rate of 7.26% (well below the 8% limit). The A/B test confirms the added opening line drove the improvement.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6601,
+  "output_tokens": 894,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

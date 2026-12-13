@@ -1,0 +1,146 @@
+{
+ "case_id": "case_228",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-06",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1174",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1175",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_199",
+     "scope_1174"
+    ],
+    [
+     "ad_198",
+     "scope_1174"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_814",
+    "ad-limit_813"
+   ],
+   "ignored": [
+    "ad-limit_811",
+    "ad-limit_812",
+    "ad-limit_809",
+    "ad-limit_810"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_228",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_199",
+     "scope": {
+      "scope_id": "scope_1174"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 13017,
+   "output_tokens": 1241,
+   "reading": "The user asks to fund the workspace creative for the Northeast Lovable account, check the completed A/B comparison (ab-test_228) between ad_198 and ad_199, and propose a follow-up test. The default plan funds ad_199 in scope_1174 up to $145.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_199",
+     "scope": {
+      "scope_id": "scope_1174"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 35377,
+ "llm_raw": "{\n  \"reading\": \"The user asks to fund the workspace creative for the Northeast Lovable account, check the completed A/B comparison (ab-test_228) between ad_198 and ad_199, and propose a follow-up test. The default plan funds ad_199 in scope_1174 up to $145.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"CTA and opening hook\",\n      \"proposed_change\": \"Add an explicit interactive CTA and test a tighter intro focusing on the 00:06-00:09 shift schedule UI segment.\",\n      \"reference\": \"00:06-00:09\",\n      \"reason\": \"Video segment analysis shows high retention and engagement during the schedule UI display.\",\n      \"source_id\": \"video-segment_553\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_228\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad variant presentation\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"delivery dates\", \"offer\", \"destination\"],\n      \"finding\": \"Arm_01 (ad_198) spent $801.9 with 39 outcomes, primary value 20.56, secondary rate 7.35% (45/612), meeting the <=10% limit. Arm_02 (ad_199) spent $801.9 with 53 outcomes, primary value 15.13, secondary rate 6.45% (36/558), meeting the <=10% limit. Arm_02 achieves a lower cost per outcome.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ad_199_original\", \"ad_199_cta_variant\"],\n      \"varied\": [\"CTA button addition\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"copy\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if cost per verified published project decreases and secondary failure rate remains under 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_228\", \"detail\": \"Request parameters including success event and budget $145.\"},\n    {\"source_id\": \"scope_1174\", \"detail\": \"Eligible scope with cap $145, containing active ads ad_198 and ad_199.\"},\n    {\"source_id\": \"delivery_2090\", \"detail\": \"Ad 199 delivery data: spend $801.9, outcomes 53, secondary 6.45%.\"},\n    {\"source_id\": \"delivery_2091\", \"detail\": \"Ad 198 delivery data: spend $801.9, outcomes 39, secondary 7.35%.\"},\n    {\"source_id\": \"ab-test_228\", \"detail\": \"Completed A/B comparison between ad_198 and ad_199.\"},\n    {\"source_id\": \"video-segment_553\", \"detail\": \"Video segment metrics for ad_199 showing high engagement at 01.7s-03.7s.\"},\n    {\"source_id\": \"ad-limit_814\", \"detail\": \"Active ad limit for ad_198 requiring populated weekly shift schedule.\"},\n    {\"source_id\": \"ad-limit_813\", \"detail\": \"Active ad limit for ad_199 requiring populated weekly shift schedule.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_199\", \"scope_id\": \"scope_1174\", \"outcomes_per_100_usd\": 6.61},\n    {\"ad_variant_id\": \"ad_198\", \"scope_id\": \"scope_1174\", \"outcomes_per_100_usd\": 4.86}\n  ],\n  \"answers\": [\n    \"Ad 199 is funded up to the $145 scope cap in scope_1174 because it delivers a lower cost per outcome (15.13 vs 20.56) while meeting the secondary failure rate limit.\",\n    \"The completed A/B test ab-test_228 compares ad_198 and ad_199, showing superior outcome efficiency for ad_199 with a 6.45% secondary failure rate.\"\n  ],\n  \"rationale\": \"Ad 199 is funded in scope_1174 up to the $145 budget cap because it outperforms ad_198 with a lower primary cost per outcome of 15.13 and a compliant secondary failure rate of 6.45%. Ad_198 is rejected due to higher cost per outcome. A follow-up test is proposed to evaluate adding an explicit CTA to ad_199.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13017,
+  "output_tokens": 1241,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

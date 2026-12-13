@@ -1,0 +1,135 @@
+{
+ "case_id": "case_384",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-27",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1271",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1272",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_92",
+     "scope_1271"
+    ],
+    [
+     "ad_93",
+     "scope_1271"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1271"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5489,
+   "output_tokens": 894,
+   "reading": "The request asks to use New Balance peer ads as an engagement benchmark, but these ads track in-store sales, not online orders, making them unsuitable for setting an engagement target for this campaign. The plan maintains the default allocation to the most efficient eligible ad.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_1271"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 11328,
+ "llm_raw": "{\n  \"reading\": \"The request asks to use New Balance peer ads as an engagement benchmark, but these ads track in-store sales, not online orders, making them unsuitable for setting an engagement target for this campaign. The plan maintains the default allocation to the most efficient eligible ad.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Visual Theme\",\n      \"proposed_change\": \"Incorporate holiday-themed elements (e.g., gift packaging) into the studio product shot.\",\n      \"reference\": \"Clean, holiday-themed promotional layout with New Balance branding on the bags\",\n      \"reason\": \"Peer ad ad_95 successfully drove high engagement using seasonal themes; this may improve CTR for the Air Monarch IV.\",\n      \"source_id\": \"ad_95\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Current Product Shot\",\n        \"Holiday-Themed Product Shot\"\n      ],\n      \"varied\": [\n        \"Visual background/theme\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1271)\",\n        \"Copy\",\n        \"CTA\",\n        \"Spend per arm\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary return rate remains <= 10% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_384\",\n      \"detail\": \"Request for retained eligible Air Monarch IV orders with secondary limit <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1271\",\n      \"detail\": \"Eligible scope for California iOS users; scope cap $125.\"\n    },\n    {\n      \"source_id\": \"ad_92\",\n      \"detail\": \"Confirmed primary cost per outcome $4.72; secondary return rate 6.25% (meets limit).\"\n    },\n    {\n      \"source_id\": \"ad_93\",\n      \"detail\": \"Confirmed primary cost per outcome $6.43; secondary return rate 7.35% (meets limit).\"\n    },\n    {\n      \"source_id\": \"delivery_2225\",\n      \"detail\": \"New Balance peer ad reference; tracks in-store sales, not online orders.\"\n    },\n    {\n      \"source_id\": \"ad_95\",\n      \"detail\": \"Peer creative description showing holiday-themed promotional layout.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_1271\",\n      \"cost_per_outcome_usd\": 4.72\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_1271\",\n      \"cost_per_outcome_usd\": 6.43\n    }\n  ],\n  \"answers\": [\n    \"No, New Balance peer ads track in-store sales and cannot set an engagement target for online order campaigns.\",\n    \"We recommend funding ad_92 in scope_1271 for the full $125 budget as it is the most efficient eligible ad.\"\n  ],\n  \"rationale\": \"ad_92 is the most efficient eligible ad in scope_1271 with a cost per outcome of $4.72. ad_93 is also eligible but less efficient at $6.43. New Balance peer ads are not suitable benchmarks for engagement targets because they track in-store sales, not online orders.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5489,
+  "output_tokens": 894,
+  "thinking_tokens": 1740,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

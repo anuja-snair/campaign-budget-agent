@@ -1,0 +1,74 @@
+{
+ "summary": "This video ad demonstrates how to create a payment link using Stripe to start selling quickly without code. It shows the dashboard interface creating a product link and sharing it via chat, ending with payment received notifications.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:04",
+   "visual": "Purple background with abstract circles and text.",
+   "on_screen_text": "Now that you can build faster"
+  },
+  {
+   "start": "00:04",
+   "end": "00:06",
+   "visual": "Purple background with moving white dot and line.",
+   "on_screen_text": "Launch sooner with Stripe"
+  },
+  {
+   "start": "00:06",
+   "end": "00:10",
+   "visual": "Transition to a light interface showing navigation icons and clicking the plus button to select Payment link.",
+   "on_screen_text": ""
+  },
+  {
+   "start": "00:10",
+   "end": "00:14",
+   "visual": "Creating a product named Lora.app priced at $15.00 USD.",
+   "on_screen_text": "Payment page After payment Product Lora.app $15.00 USD"
+  },
+  {
+   "start": "00:14",
+   "end": "00:16",
+   "visual": "Clicking 'Create link' button.",
+   "on_screen_text": "Lora.app $15.00 Buy Create link"
+  },
+  {
+   "start": "00:16",
+   "end": "00:18",
+   "visual": "Chat interface showing a message asking for a link, followed by the generated Stripe link.",
+   "on_screen_text": "do we have a link to share? here it is! Lora.app https://buy.stripe.com/aF9Uk"
+  },
+  {
+   "start": "00:18",
+   "end": "00:20",
+   "visual": "Purple background with multiple payment received notification popups.",
+   "on_screen_text": "Payment Received! now"
+  },
+  {
+   "start": "00:20",
+   "end": "00:25",
+   "visual": "Purple background with final call to action and Stripe logo.",
+   "on_screen_text": "Start selling in minutes with payment links stripe Get started today"
+  }
+ ],
+ "product_first_visible": "00:06",
+ "people": [],
+ "objects": [
+  "one cursor icon",
+  "one computer interface showing product creation and chat bubbles",
+  "payment received notification banners"
+ ],
+ "setting": "Digital interface on a purple and light gray background",
+ "text_in_creative": "Now that you can build faster Launch sooner with Stripe Invoice Subscription Payment link Payment page After payment Product Choose existing or add new Lora.app $15.00 USD Add new product Buy Create link do we have a link to share? here it is! https://buy.stripe.com/aF9Uk Payment Received! now 2 minutes ago 2 hours ago Start selling in minutes with payment links stripe Get started today",
+ "cta_on_screen": "Get started today",
+ "notable_details": "Clean vector animation style with purple and white branding, demonstrating product feature flow without live-action footage.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 29220,
+  "output_tokens": 830,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/stripe/get-paid-without-code-956203527035969.mp4",
+ "kind": "video",
+ "duration_s": 25.92
+}

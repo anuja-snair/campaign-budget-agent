@@ -1,0 +1,165 @@
+{
+ "case_id": "case_519",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-21",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_05",
+   "chars": 1005
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_984",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_985",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_986",
+     "eligible": 1,
+     "cap": 140.0
+    },
+    {
+     "scope_id": "scope_987",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_24",
+     "scope_984"
+    ],
+    [
+     "ad_25",
+     "scope_986"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ],
+   "described": [
+    "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "media/postman/api-platform-guide-908447204974668.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_984"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6152,
+   "output_tokens": 732,
+   "reading": "The request asks for the most efficient allocation for guide downloads, but the budget is already fully allocated to the most efficient eligible scope (scope_984) by the default plan. The primary metric is cost per outcome, and scope_984 is the most efficient at $2.73 per outcome.",
+   "exclusions": [
+    {
+     "ad_id": "ad_24",
+     "scope_id": "scope_985",
+     "reason": "Scope cap is $0.",
+     "source_id": "scope_985"
+    },
+    {
+     "ad_id": "ad_25",
+     "scope_id": "scope_987",
+     "reason": "Scope is ineligible.",
+     "source_id": "scope_987"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_24",
+     "scope": {
+      "scope_id": "scope_984"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_24",
+     "scope_985"
+    ],
+    [
+     "ad_25",
+     "scope_987"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:32",
+ "packet_chars": 14925,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation for guide downloads, but the budget is already fully allocated to the most efficient eligible scope (scope_984) by the default plan. The primary metric is cost per outcome, and scope_984 is the most efficient at $2.73 per outcome.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_24\",\n      \"scope_id\": \"scope_985\",\n      \"reason\": \"Scope cap is $0.\",\n      \"source_id\": \"scope_985\"\n    },\n    {\n      \"ad_id\": \"ad_25\",\n      \"scope_id\": \"scope_987\",\n      \"reason\": \"Scope is ineligible.\",\n      \"source_id\": \"scope_987\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_519\",\n      \"detail\": \"Request budget is $140, objective is cost per outcome, secondary limit is <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_984\",\n      \"detail\": \"Eligible scope with ad_24, cost per outcome $2.73, secondary rate 6.35% (meets limit).\"\n    },\n    {\n      \"source_id\": \"scope_986\",\n      \"detail\": \"Eligible scope with ad_25, cost per outcome $3.49, secondary rate 5.77% (meets limit).\"\n    },\n    {\n      \"source_id\": \"scope_985\",\n      \"detail\": \"Scope cap is $0, preventing allocation.\"\n    },\n    {\n      \"source_id\": \"scope_987\",\n      \"detail\": \"Scope is ineligible.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_984\",\n      \"cost_per_outcome_usd\": 2.73\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope_id\": \"scope_986\",\n      \"cost_per_outcome_usd\": 3.49\n    }\n  ],\n  \"answers\": [\n    \"The most efficient delivery is in scope_984 (US mobile) at $2.73 per outcome, which is the priority for the $140 budget.\",\n    \"The breakdown that matters is the cost per unique confirmed guide download, as it directly measures the campaign objective.\"\n  ],\n  \"rationale\": \"Scope_984 is the most efficient eligible scope at $2.73 per outcome and meets the secondary metric limit of 8%. The entire $140 budget is allocated here. Scope_986 is also eligible but less efficient at $3.49 per outcome. Other scopes are either ineligible or have a $0 cap.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6152,
+  "output_tokens": 732,
+  "thinking_tokens": 104,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

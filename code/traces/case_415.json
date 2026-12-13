@@ -1,0 +1,145 @@
+{
+ "case_id": "case_415",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_185",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_186",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_185"
+    ],
+    [
+     "ad_166",
+     "scope_185"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_415",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_166",
+     "scope": {
+      "scope_id": "scope_185"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6604,
+   "output_tokens": 886,
+   "reading": "The request asks to evaluate the A/B test results for Greater London and determine if the treatment (ad_166) can be applied, as it outperformed the control (ad_67). The proposed edit is already live as ad_166, which is the winning variant.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_166",
+     "scope": {
+      "scope_id": "scope_185"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:02",
+ "packet_chars": 14987,
+ "llm_raw": "{\n  \"reading\": \"The request asks to evaluate the A/B test results for Greater London and determine if the treatment (ad_166) can be applied, as it outperformed the control (ad_67). The proposed edit is already live as ad_166, which is the winning variant.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_415\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_166) is the clear winner with a primary cost of $4.24 per outcome compared to $6.96 for Arm A (ad_67). Both arms met the secondary limit of <=8% cancellation rate (6.6% for Arm B vs 7.29% for Arm A). The test successfully isolated the copy change.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_415\",\n      \"detail\": \"Request budget is $145 for Greater London (scope_185).\"\n    },\n    {\n      \"source_id\": \"ab-test_415\",\n      \"detail\": \"Comparison confirms ad_166 (Arm B) outperformed ad_67 (Arm A) in Greater London.\"\n    },\n    {\n      \"source_id\": \"delivery_612\",\n      \"detail\": \"ad_166 achieved 138 outcomes at $4.24 cost per outcome, with 6.6% cancellation rate.\"\n    },\n    {\n      \"source_id\": \"delivery_611\",\n      \"detail\": \"ad_67 achieved 84 outcomes at $6.96 cost per outcome, with 7.29% cancellation rate.\"\n    },\n    {\n      \"source_id\": \"scope_185\",\n      \"detail\": \"Scope cap is $145, which is fully allocated to the winning ad_166.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"scope_id\": \"scope_185\",\n      \"cancellation_rate_pct\": 6.6\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_185\",\n      \"cancellation_rate_pct\": 7.29\n    }\n  ],\n  \"answers\": [\n    \"Yes, the proposed creative edit (ad_166) is already the top-performing variant in Greater London and should continue to be funded.\",\n    \"The treatment (ad_166) achieved a cost per outcome of $4.24, significantly better than the control's $6.96, while maintaining a safe cancellation rate of 6.6%.\"\n  ],\n  \"rationale\": \"The A/B test confirms that the creative edit in ad_166 is superior to the control (ad_67) in Greater London, delivering outcomes at a lower cost ($4.24 vs $6.96) while remaining well within the 8% cancellation limit. Since ad_166 is already the winning variant, it is fully funded for the available $145 budget in scope_185.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 13313,
+  "output_tokens": 1772,
+  "thinking_tokens": 1218,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

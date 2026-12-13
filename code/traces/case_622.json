@@ -1,0 +1,171 @@
+{
+ "case_id": "case_622",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1070",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_1071",
+     "eligible": 1,
+     "cap": 115.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_1070"
+    ],
+    [
+     "ad_98",
+     "scope_1071"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_476",
+    "ad-limit_478"
+   ],
+   "ignored": [
+    "ad-limit_475",
+    "ad-limit_477"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1070"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4763,
+   "output_tokens": 777,
+   "reading": "The request asks for additional spend capacity for fulfilled first app orders, but the total budget of $130 is already fully allocated to the most efficient eligible ad (ad_97) in scope_1070, leaving no remaining budget.",
+   "exclusions": [
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1071",
+     "reason": "The total budget of $130 is exhausted by the higher-performing ad_97 in scope_1070, which has a lower cost per outcome ($5.21 vs $7.30).",
+     "source_id": "delivery_1946"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_98",
+     "scope_1071"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_98",
+     "scope_id": "scope_1071",
+     "verdict": "reject",
+     "evidence": "The exclusion is based on historical spend and performance in a different scope (scope_1070), which does not impact the new budget capacity for scope_1071. Rule 1 states that historical spend does not use up or exceed new booking limits.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1070"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:32:53",
+ "packet_chars": 9540,
+ "llm_raw": "{\n  \"reading\": \"The request asks for additional spend capacity for fulfilled first app orders, but the total budget of $130 is already fully allocated to the most efficient eligible ad (ad_97) in scope_1070, leaving no remaining budget.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_98\",\n      \"scope_id\": \"scope_1071\",\n      \"reason\": \"The total budget of $130 is exhausted by the higher-performing ad_97 in scope_1070, which has a lower cost per outcome ($5.21 vs $7.30).\",\n      \"source_id\": \"delivery_1946\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_622\",\n      \"detail\": \"Request budget is $130; success event is fulfilled_first_app_order_from_new_install; secondary metric is seven_day_uninstall_rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1070\",\n      \"detail\": \"Scope 1070 is eligible with a cap of $130.\"\n    },\n    {\n      \"source_id\": \"ad-limit_476\",\n      \"detail\": \"Active limit for ad_97 in scope_1070 is $130.\"\n    },\n    {\n      \"source_id\": \"ad-limit_478\",\n      \"detail\": \"Active limit for ad_98 in scope_1071 is $65.\"\n    },\n    {\n      \"source_id\": \"delivery_1945\",\n      \"detail\": \"ad_97 performance: primary cost $5.21, secondary rate 6.12% (meets <= 10%).\"\n    },\n    {\n      \"source_id\": \"delivery_1946\",\n      \"detail\": \"ad_98 performance: primary cost $7.30, secondary rate 6.45% (meets <= 10%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_1070\",\n      \"cost_per_outcome_usd\": 5.21\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_1071\",\n      \"cost_per_outcome_usd\": 7.30\n    }\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the total budget of $130 is fully allocated to ad_97, which is the most efficient option.\"\n  ],\n  \"rationale\": \"The budget of $130 is fully consumed by ad_97 in scope_1070, which has a lower cost per outcome ($5.21) compared to ad_98 in scope_1071 ($7.30). Both ads meet the secondary metric limit of 10%. No further budget remains for additional allocation.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks for additional spend on fulfilled first app orders, but the total budget is constrained to $130, which is already fully allocated to the most efficient ad (ad_97).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_622\", \"detail\": \"Request for additional spend with a total budget of $130.\"},\n    {\"source_id\": \"scope_1070\", \"detail\": \"Scope 1070 is eligible with a cap of $130; ad_97 qualifies with a primary cost of $5.21 and a secondary uninstall rate of 6.12% (<= 10%).\"},\n    {\"source_id\": \"scope_1071\", \"detail\": \"Scope 1071 is eligible with a cap of $115; ad_98 qualifies with a primary cost of $7.30 and a secondary uninstall rate of 6.45% (<= 10%).\"},\n    {\"source_id\": \"ad-limit_476\", \"detail\": \"Active limit for ad_97 in scope_1070 is $130.\"},\n    {\"source_id\": \"ad-limit_478\", \"detail\": \"Active limit for ad_98 in scope_1071 is $65.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_1070\", \"outcomes_per_100_usd\": 19.18},\n    {\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_1071\", \"outcomes_per_100_usd\": 13.70}\n  ],\n  \"answers\": [\n    \"There is no additional spend available because the total budget of $130 is fully allocated to the highest-performing ad, ad_97, which has a lower cost per outcome ($5.21) compared to ad_98 ($7.30).\"\n  ],\n  \"rationale\": \"The budget of $130 is fully exhausted by ad_97 in scope_1070, which is the most efficient option. While ad_98 in scope_1071 is eligible and meets secondary metrics, it is less efficient and there is no remaining budget to fund it. No further spend can be allocated without increasing the total budget.\"\n}",
+ "seconds": 39.29,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 11574,
+  "output_tokens": 1507,
+  "thinking_tokens": 355,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

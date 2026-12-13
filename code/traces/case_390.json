@@ -1,0 +1,142 @@
+{
+ "case_id": "case_390",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-14",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_25",
+   "chars": 622
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_529",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_118",
+     "scope_529"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_107"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ],
+   "described": [
+    "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+    "media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg",
+    "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+    "media/jbl/soundgear-sisters-training-1022795287549995.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_529"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12990,
+   "output_tokens": 558,
+   "reading": "The request asks to commit $150, but the only eligible ad (ad_118) is capped at $75, and the other ad (ad_117) is unproven.",
+   "exclusions": [
+    {
+     "ad_id": "ad_117",
+     "scope_id": "scope_529",
+     "reason": "Ad is unproven (0 confirmed outcomes) and fails the requirement for 9 confirmed outcomes.",
+     "source_id": "outcome-report_2333"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_118",
+     "scope": {
+      "scope_id": "scope_529"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_117",
+     "scope_529"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:58",
+ "packet_chars": 35580,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit $150, but the only eligible ad (ad_118) is capped at $75, and the other ad (ad_117) is unproven.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_117\",\n      \"scope_id\": \"scope_529\",\n      \"reason\": \"Ad is unproven (0 confirmed outcomes) and fails the requirement for 9 confirmed outcomes.\",\n      \"source_id\": \"outcome-report_2333\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_390\", \"detail\": \"Request for $150 budget allocation.\"},\n    {\"source_id\": \"scope_529\", \"detail\": \"Scope cap is $150.\"},\n    {\"source_id\": \"ad-limit_107\", \"detail\": \"Ad limit for ad_118 is $75.\"},\n    {\"source_id\": \"outcome-report_2332\", \"detail\": \"Ad 118 has 11 confirmed outcomes.\"},\n    {\"source_id\": \"secondary-report_1189\", \"detail\": \"Ad 118 secondary metric is 8.0%.\"},\n    {\"source_id\": \"outcome-report_2333\", \"detail\": \"Ad 117 has 0 confirmed outcomes.\"},\n    {\"source_id\": \"secondary-report_1188\", \"detail\": \"Ad 117 secondary metric is 7.14%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, we can only commit $75 of the requested $150 because ad_118 is capped at $75 and ad_117 does not meet the requirement of 9 confirmed outcomes.\"\n  ],\n  \"rationale\": \"Ad 118 is funded with $75 as it is a proven ad (11 confirmed outcomes) and meets the secondary metric limit. Ad 117 is excluded as it is unproven (0 confirmed outcomes) and fails the requirement for 9 confirmed outcomes. The remaining $75 cannot be allocated due to the $75 ad limit on ad 118.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12990,
+  "output_tokens": 558,
+  "thinking_tokens": 8350,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

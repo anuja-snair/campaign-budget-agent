@@ -1,0 +1,171 @@
+{
+ "case_id": "case_611",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-09",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1058",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1059",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_1060",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_1058"
+    ],
+    [
+     "ad_136",
+     "scope_1058"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1058"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7816,
+   "output_tokens": 870,
+   "reading": "The request asks for the most efficient allocation of $125 to drive first submitted reviews of passing agent changes, prioritizing the primary metric (cost per outcome) while respecting the secondary metric limit (failure rate <= 12%).",
+   "exclusions": [
+    {
+     "ad_id": "ad_135",
+     "scope_id": "scope_1059",
+     "reason": "Does not qualify; primary metric (6.75) is less efficient than ad_136 in the same scope (3.10) and ad_135 in scope_1058 (3.71).",
+     "source_id": "candidate_metrics"
+    },
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_1059",
+     "reason": "Does not qualify; scope_1059 has a $0 cap.",
+     "source_id": "scope_1059"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1060",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_1060"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_135",
+     "scope": {
+      "scope_id": "scope_1058"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_136",
+     "scope_1059"
+    ],
+    [
+     "ad_135",
+     "scope_1059"
+    ],
+    "scope_1060"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty"
+   ],
+   "dropped_refs": [
+    "candidate_metrics"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:32:11",
+ "packet_chars": 17844,
+ "llm_raw": "{\n  \"reading\": \"The request asks for the most efficient allocation of $125 to drive first submitted reviews of passing agent changes, prioritizing the primary metric (cost per outcome) while respecting the secondary metric limit (failure rate <= 12%).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_135\",\n      \"scope_id\": \"scope_1059\",\n      \"reason\": \"Does not qualify; primary metric (6.75) is less efficient than ad_136 in the same scope (3.10) and ad_135 in scope_1058 (3.71).\",\n      \"source_id\": \"candidate_metrics\"\n    },\n    {\n      \"ad_id\": \"ad_136\",\n      \"scope_id\": \"scope_1059\",\n      \"reason\": \"Does not qualify; scope_1059 has a $0 cap.\",\n      \"source_id\": \"scope_1059\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1060\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_1060\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_611\",\n      \"detail\": \"Request budget is $125; success event is first_submitted_review_of_passing_agent_change; secondary metric is first_exercise_test_failure_rate <= 12%.\"\n    },\n    {\n      \"source_id\": \"scope_1058\",\n      \"detail\": \"Scope cap is $125. Ad_135 (cost 3.71) and ad_136 (cost 6.19) both qualify with secondary rates of 10.34% and 9.52% respectively.\"\n    },\n    {\n      \"source_id\": \"candidate_metrics\",\n      \"detail\": \"Ad_135 in scope_1058 is the most efficient eligible ad with a cost per outcome of 3.71.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1058\",\n      \"outcomes_per_100_usd\": 26.92\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_1058\",\n      \"outcomes_per_100_usd\": 16.15\n    }\n  ],\n  \"answers\": [\n    \"The next spend should be allocated to ad_135 in scope_1058, as it provides the most efficient qualified delivery with a cost per outcome of 3.71.\",\n    \"The breakdown by scope and ad matters because only scope_1058 is eligible and has remaining capacity, and ad_135 outperforms ad_136 in cost efficiency within that scope.\"\n  ],\n  \"rationale\": \"Ad_135 in scope_1058 is the most efficient eligible option, delivering outcomes at a cost of 3.71 compared to 6.19 for ad_136. Scope_1059 has a $0 cap, and scope_1060 is ineligible. Therefore, the entire $125 budget is allocated to ad_135 in scope_1058.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7816,
+  "output_tokens": 870,
+  "thinking_tokens": 122,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

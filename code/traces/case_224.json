@@ -1,0 +1,161 @@
+{
+ "case_id": "case_224",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-14",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_21",
+   "chars": 682
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1398",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1399",
+     "eligible": 1,
+     "cap": 110.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_97",
+     "scope_1398"
+    ],
+    [
+     "ad_98",
+     "scope_1399"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_522",
+    "ad-limit_523"
+   ],
+   "ignored": [
+    "ad-limit_521",
+    "ad-limit_524"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ],
+   "described": [
+    "media/puma/app-early-access-1829335934289583.jpg",
+    "media/puma/app-exclusive-drops-1080446293931056.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1398"
+     },
+     "allocation_usd": 45
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1399"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 10
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5133,
+   "output_tokens": 457,
+   "reading": "The request asks how to split $130 across the two approved markets for fulfilled first app orders and whether a proposed creative comparison affects today's spend.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_97",
+     "scope": {
+      "scope_id": "scope_1398"
+     },
+     "allocation_usd": 45
+    },
+    {
+     "ad_variant_id": "ad_98",
+     "scope": {
+      "scope_id": "scope_1399"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 10,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:00",
+ "packet_chars": 10473,
+ "llm_raw": "{\n  \"reading\": \"The request asks how to split $130 across the two approved markets for fulfilled first app orders and whether a proposed creative comparison affects today's spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_224\", \"detail\": \"Request for case_224 with budget $130 and success event fulfilled_first_app_order_from_new_install.\"},\n    {\"source_id\": \"scope_1398\", \"detail\": \"Colorado scope eligible with ad_97 funded at max $45 limit ad-limit_522.\"},\n    {\"source_id\": \"scope_1399\", \"detail\": \"Texas scope eligible with ad_98 funded at max $75 limit ad-limit_523.\"},\n    {\"source_id\": \"delivery_2397\", \"detail\": \"ad_97 delivery in Colorado meeting secondary limit at 7.69%.\"},\n    {\"source_id\": \"delivery_2398\", \"detail\": \"ad_98 delivery in Texas meeting secondary limit at 6.76%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The current rollout allocation splits the $130 budget by funding ad_97 in Colorado with $45 and ad_98 in Texas with $75, leaving $10 unallocated.\",\n    \"The proposed creative comparison is awaiting approval, so it should not affect today's spend.\"\n  ],\n  \"rationale\": \"We fund eligible ads meeting the secondary limit up to their active caps: ad_97 in Colorado ($45) and ad_98 in Texas ($75), leaving $10 unallocated from the $130 budget. The pending creative test cannot affect today's spend as it is not yet approved or settled.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 10409,
+  "output_tokens": 1100,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

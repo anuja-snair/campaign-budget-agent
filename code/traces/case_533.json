@@ -1,0 +1,157 @@
+{
+ "case_id": "case_533",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-24",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_09",
+   "chars": 749
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1442",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1443",
+     "eligible": 1,
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_41",
+     "scope_1442"
+    ],
+    [
+     "ad_42",
+     "scope_1443"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_606",
+    "ad-limit_607"
+   ],
+   "ignored": [
+    "ad-limit_605",
+    "ad-limit_608"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ],
+   "described": [
+    "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+    "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+    "media/samsung/fold8-quick-share-2640137879781161.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1442"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1443"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11527,
+   "output_tokens": 620,
+   "reading": "The request asks for a $160 allocation, but active ad limits restrict total spend to $150, leaving $10 unallocated. The proposed creative test is pending approval and does not impact current allocations.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_41",
+     "scope": {
+      "scope_id": "scope_1442"
+     },
+     "allocation_usd": 60
+    },
+    {
+     "ad_variant_id": "ad_42",
+     "scope": {
+      "scope_id": "scope_1443"
+     },
+     "allocation_usd": 90
+    }
+   ],
+   "unallocated": 10,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:10",
+ "packet_chars": 33137,
+ "llm_raw": "{\n  \"reading\": \"The request asks for a $160 allocation, but active ad limits restrict total spend to $150, leaving $10 unallocated. The proposed creative test is pending approval and does not impact current allocations.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Workflow Early\",\n        \"Workflow Late\"\n      ],\n      \"varied\": [\n        \"timing of workflow demonstration\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary return rate remains <= 10% after both arms settle\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_533\",\n      \"detail\": \"Request for $160 budget allocation.\"\n    },\n    {\n      \"source_id\": \"ad-limit_606\",\n      \"detail\": \"Active limit of $60 for ad_41 in scope_1442.\"\n    },\n    {\n      \"source_id\": \"ad-limit_607\",\n      \"detail\": \"Active limit of $90 for ad_42 in scope_1443.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2462\",\n      \"detail\": \"ad_41 secondary metric 5.56% meets <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2463\",\n      \"detail\": \"ad_42 secondary metric 6.67% meets <= 10% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Allocate $60 to ad_41 in California and $90 to ad_42 in Texas; the remaining $10 cannot be allocated due to active ad limits.\",\n    \"The proposed creative comparison is pending approval and should not affect today's spend.\"\n  ],\n  \"rationale\": \"Ad_41 and ad_42 are the only eligible ads meeting the secondary metric limit. Their active spend limits cap the total allocation at $150, preventing the full $160 budget from being utilized. The proposed creative test is currently awaiting approval and does not impact the current rollout.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11527,
+  "output_tokens": 620,
+  "thinking_tokens": 1406,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "case_id": "case_05",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-07",
+   "budget": 182.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_117",
+     "eligible": 1,
+     "cap": 87.0
+    },
+    {
+     "scope_id": "scope_33",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_67",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_88",
+     "eligible": 1,
+     "cap": 74.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_18",
+     "scope_117"
+    ],
+    [
+     "ad_21",
+     "scope_117"
+    ],
+    [
+     "ad_22",
+     "scope_117"
+    ],
+    [
+     "ad_21",
+     "scope_88"
+    ],
+    [
+     "ad_23",
+     "scope_88"
+    ],
+    [
+     "ad_18",
+     "scope_88"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_117"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_88"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 21
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 16176,
+   "output_tokens": 649,
+   "reading": "The user wants claims per $100 of observed ad spend for the two selected eligible placements (scope_117 and scope_88), respecting scope caps and rejection rates, and identifying which booking to call first.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_117"
+     },
+     "allocation_usd": 87
+    },
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_88"
+     },
+     "allocation_usd": 74
+    }
+   ],
+   "unallocated": 21,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:05:52",
+ "packet_chars": 38343,
+ "llm_raw": "{\n  \"reading\": \"The user wants claims per $100 of observed ad spend for the two selected eligible placements (scope_117 and scope_88), respecting scope caps and rejection rates, and identifying which booking to call first.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_05\", \"detail\": \"Request for Cadbury Secret Santa campaign bookings in Greater London and West Midlands.\"},\n    {\"source_id\": \"scope_117\", \"detail\": \"Eligible scope in West Midlands with scope cap $87; qualifying ads ad_21 and ad_18.\"},\n    {\"source_id\": \"scope_88\", \"detail\": \"Eligible scope in Greater London with scope cap $74; qualifying ad ad_23.\"},\n    {\"source_id\": \"delivery_76\", \"detail\": \"ad_21 spend $53, outcomes 22, secondary rate 4.35%.\"},\n    {\"source_id\": \"delivery_78\", \"detail\": \"ad_18 spend $68, outcomes 17, secondary rate 5.56%.\"},\n    {\"source_id\": \"delivery_66\", \"detail\": \"ad_23 spend $77, outcomes 22, secondary rate 4.35%.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_117\", \"claims_per_100_usd\": 41.51},\n    {\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_88\", \"claims_per_100_usd\": 28.57}\n  ],\n  \"answers\": [\n    \"For scope_117 (West Midlands), ad_21 achieves 41.51 confirmed gift claims per $100 of observed ad spend.\",\n    \"For scope_88 (Greater London), ad_23 achieves 28.57 confirmed gift claims per $100 of observed ad spend.\",\n    \"The field team should call the West Midlands booking first as it delivers a higher claim rate per $100.\"\n  ],\n  \"rationale\": \"West Midlands (scope_117) via ad_21 yields 41.51 claims per $100 with a 4.35% rejection rate, while Greater London (scope_88) via ad_23 yields 28.57 claims per $100 with a 4.35% rejection rate. Both meet secondary limits and respect scope caps. West Midlands ranks higher and should be called first.\"\n}",
+ "seconds": 20.99,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 16176,
+  "output_tokens": 649,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

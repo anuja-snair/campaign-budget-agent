@@ -1,0 +1,141 @@
+{
+ "case_id": "case_141",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-26",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_387",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_388",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_101",
+     "scope_387"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_387"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7699,
+   "output_tokens": 637,
+   "reading": "The question asks which creative earns the next $135 given the optimization goal, success event, secondary metric, and limit. The deterministic engine correctly identifies ad_101 in scope_387 as the only eligible ad meeting the <=8% secondary cancellation rate limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_101",
+     "scope": {
+      "scope_id": "scope_387"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 18592,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $135 given the optimization goal, success event, secondary metric, and limit. The deterministic engine correctly identifies ad_101 in scope_387 as the only eligible ad meeting the <=8% secondary cancellation rate limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_141\",\n      \"detail\": \"Request for budget $135 optimizing for fulfilled paid featured-drink orders with secondary paid pickup cancellation rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_387\",\n      \"detail\": \"Eligible scope in Los Angeles with scope cap $135\"\n    },\n    {\n      \"source_id\": \"delivery_904\",\n      \"detail\": \"ad_101 delivery on 2026-07-08 with spend $898.7, outcomes 160 (outcome-report_1837), and secondary cancellation rate 6.0% (45/750, secondary-report_973)\"\n    },\n    {\n      \"source_id\": \"delivery_903\",\n      \"detail\": \"ad_102 delivery on 2026-07-08 with spend $898.7, outcomes 210 (outcome-report_1835), and secondary cancellation rate 9.0% (45/500, secondary-report_972), failing the <=8.0% limit\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_387\",\n      \"outcomes_per_100_usd\": 17.8\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_387\",\n      \"outcomes_per_100_usd\": 23.37\n    }\n  ],\n  \"answers\": [\n    \"ad_101 earns the next $135.\"\n  ],\n  \"rationale\": \"Ad_101 in scope_387 is funded because it has a confirmed primary cost per outcome and meets the secondary paid pickup cancellation rate limit of 6.0% (<=8%). Ad_102 in scope_387 is rejected because its cancellation rate of 9.0% exceeds the 8% limit, and scope_388 is ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7699,
+  "output_tokens": 637,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

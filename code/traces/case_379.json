@@ -1,0 +1,146 @@
+{
+ "case_id": "case_379",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-08",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1268",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_1269",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_206",
+     "scope_1268"
+    ],
+    [
+     "ad_207",
+     "scope_1268"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_861",
+    "ad-limit_862"
+   ],
+   "ignored": [
+    "ad-limit_857",
+    "ad-limit_858",
+    "ad-limit_859",
+    "ad-limit_860"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_379",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_207",
+     "scope": {
+      "scope_id": "scope_1268"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8882,
+   "output_tokens": 1095,
+   "reading": "The account should prioritize ad_207, which outperformed ad_206 in the pilot, while maintaining the approved creative package that satisfies the production clearance for the work-session slot.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_207",
+     "scope": {
+      "scope_id": "scope_1268"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 22358,
+ "llm_raw": "{\n  \"reading\": \"The account should prioritize ad_207, which outperformed ad_206 in the pilot, while maintaining the approved creative package that satisfies the production clearance for the work-session slot.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Change CTA from 'Sign Up' to 'Open the starter exercise'\",\n      \"reference\": \"CTA='Sign Up'\",\n      \"reason\": \"Align the CTA with the specific action of running the starter exercise to potentially improve conversion relevance.\",\n      \"source_id\": \"ad_207\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_379\",\n      \"arms\": [\n        \"ad_206\",\n        \"ad_207\"\n      ],\n      \"varied\": [\n        \"presentation\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\",\n        \"offer\",\n        \"destination\"\n      ],\n      \"finding\": \"ad_207 outperformed ad_206 with a cost per outcome of $11.27 versus $15.26, while both maintained secondary failure rates below the 12% limit (8.7% vs 8.96%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_207_current\",\n        \"ad_207_new_cta\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to the new CTA if the cost per outcome improves and the secondary failure rate remains <= 12% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_379\",\n      \"detail\": \"Request budget of $125 and success event definition.\"\n    },\n    {\n      \"source_id\": \"delivery_2220\",\n      \"detail\": \"ad_207 pilot performance: $473.16 spend, 42 outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5249\",\n      \"detail\": \"ad_207 confirmed outcomes: 42.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2249\",\n      \"detail\": \"ad_207 secondary failure rate: 8.7% (meets <= 12%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_862\",\n      \"detail\": \"ad_207 production clearance: approved package uses the delivered ad.\"\n    },\n    {\n      \"source_id\": \"ab-test_379\",\n      \"detail\": \"Comparison of ad_206 and ad_207 confirming ad_207 efficiency.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"scope_id\": \"scope_1268\",\n      \"cost_per_outcome_usd\": 11.27\n    }\n  ],\n  \"answers\": [\n    \"The account should book ad_207 as it achieved a lower cost per outcome ($11.27) compared to ad_206 ($15.26).\",\n    \"The production clearance is satisfied by the approved package in ad_207, which was the delivered ad in the pilot.\",\n    \"The existing experiment ab-test_379 confirms ad_207 is the more efficient performer.\",\n    \"A follow-up test should compare the current 'Sign Up' CTA against 'Open the starter exercise' to see if specificity improves conversion.\"\n  ],\n  \"rationale\": \"ad_207 is the clear winner based on the pilot data, delivering outcomes at $11.27 vs $15.26 for ad_206. Both ads meet the secondary failure rate limit of <= 12%. The budget of $125 will be fully allocated to ad_207. The production clearance requirement is met by the approved package used in the pilot.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8882,
+  "output_tokens": 1095,
+  "thinking_tokens": 1936,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

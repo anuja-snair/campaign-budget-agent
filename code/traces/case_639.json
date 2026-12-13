@@ -1,0 +1,186 @@
+{
+ "case_id": "case_639",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-22",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1455",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_1456",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1457",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_1455"
+    ],
+    [
+     "ad_188",
+     "scope_1455"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_639",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_188",
+     "scope": {
+      "scope_id": "scope_1455"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6940,
+   "output_tokens": 950,
+   "reading": "The campaign cannot launch because all available creative assets for the Nashik location display an incorrect address (Sambhajinagar) instead of the required Panchvati, Nashik location, and production is locked.",
+   "exclusions": [
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1455",
+     "reason": "Creative asset displays an incorrect store address (Sambhajinagar) instead of Panchvati, Nashik; production is locked.",
+     "source_id": "creative_description_ad_188"
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1455",
+     "reason": "Creative asset displays an incorrect store address (Sambhajinagar) instead of Panchvati, Nashik; production is locked.",
+     "source_id": "creative_description_ad_71"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 2,
+   "overturned": [],
+   "reviews": [
+    {
+     "ad_id": "ad_188",
+     "scope_id": "scope_1455",
+     "verdict": "uphold",
+     "evidence": "The creative asset displays the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is incorrect for the Panchvati, Nashik location. The client request explicitly forbids alternate artwork or crops, and production is locked, meaning this incorrect address cannot be removed.",
+     "required_change": ""
+    },
+    {
+     "ad_id": "ad_71",
+     "scope_id": "scope_1455",
+     "verdict": "uphold",
+     "evidence": "The creative asset displays the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is incorrect for the Panchvati, Nashik location. The client request explicitly forbids alternate artwork or crops, and production is locked, meaning this incorrect address cannot be removed.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 150,
+   "changed": true,
+   "excluded": [
+    [
+     "ad_71",
+     "scope_1455"
+    ],
+    [
+     "ad_188",
+     "scope_1455"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "creative_ad_71"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:33:32",
+ "packet_chars": 15686,
+ "llm_raw": "{\n  \"reading\": \"The campaign cannot launch because all available creative assets for the Nashik location display an incorrect address (Sambhajinagar) instead of the required Panchvati, Nashik location, and production is locked.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_188\",\n      \"scope_id\": \"scope_1455\",\n      \"reason\": \"Creative asset displays an incorrect store address (Sambhajinagar) instead of Panchvati, Nashik; production is locked.\",\n      \"source_id\": \"creative_description_ad_188\"\n    },\n    {\n      \"ad_id\": \"ad_71\",\n      \"scope_id\": \"scope_1455\",\n      \"reason\": \"Creative asset displays an incorrect store address (Sambhajinagar) instead of Panchvati, Nashik; production is locked.\",\n      \"source_id\": \"creative_description_ad_71\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_639\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Primary ad copy language (English vs. Marathi)\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm 02 (Marathi copy, ad_188) achieved a lower cost per outcome of 4.28 compared to Arm 01 (English copy, ad_71) at 7.23. Both arms met the secondary limit of <=10% (8.41% and 9.17% respectively).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_639\",\n      \"detail\": \"Request requires creative to show correct location (Panchvati, Nashik) or no address; production is locked.\"\n    },\n    {\n      \"source_id\": \"creative_description_ad_188\",\n      \"detail\": \"Creative text explicitly lists address in Sambhajinagar, Maharashtra, which is incorrect for the Panchvati, Nashik parlour.\"\n    },\n    {\n      \"source_id\": \"ab-test_639\",\n      \"detail\": \"Historical test confirmed ad_188 (Marathi) primary value 4.28 vs ad_71 (English) primary value 7.23.\"\n    },\n    {\n      \"source_id\": \"delivery_2473\",\n      \"detail\": \"Reported secondary rate 8.33% for ad_188, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2472\",\n      \"detail\": \"Reported secondary rate 9.17% for ad_71, meeting the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No ads can go live because the available creative assets display an incorrect address for the Panchvati, Nashik location.\",\n    \"The historical test isolated that Marathi copy (ad_188) achieved a lower cost per outcome (4.28) compared to English copy (ad_71) (7.23), though both are currently ineligible due to the creative error.\"\n  ],\n  \"rationale\": \"No ads can be funded because all available creatives for the Nashik scope display an incorrect address in Sambhajinagar, violating the requirement to show the correct location. The historical test (ab-test_639) showed that Marathi copy (ad_188) performed better than English copy (ad_71), but both are disqualified by the creative error. Production is locked, preventing any creative updates.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request requires a rollout for the Panchvati, Nashik parlour, but all available creative assets for Nashik incorrectly display an address in Sambhajinagar, violating the location accuracy requirement.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1455\",\n      \"reason\": \"All available Nashik creative assets (ad_71, ad_188, ad_74, ad_167) display an incorrect address (Sambhajinagar) instead of the required Panchvati, Nashik location.\",\n      \"source_id\": \"creative_ad_71\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_asset\",\n      \"proposed_change\": \"Update the storefront image text to display the correct Panchvati, Nashik address or remove the specific address text entirely while keeping the storefront image intact.\",\n      \"reference\": \"text_in_creative: PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR\",\n      \"reason\": \"The current assets display an incorrect address for the Nashik campaign, violating the location accuracy requirement.\",\n      \"source_id\": \"creative_ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_639\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"primary ad copy language\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform and placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The test isolated the effect of ad copy language (English vs. Marathi). Arm 01 (English) achieved a primary value of 7.23 with a 9.17% secondary rate, while Arm 02 (Marathi) achieved a primary value of 4.28 with an 8.41% secondary rate. Both arms met the secondary limit of <=10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_639\",\n      \"detail\": \"Request for rollout decision in Nashik with strict creative requirements regarding location accuracy.\"\n    },\n    {\n      \"source_id\": \"creative_ad_71\",\n      \"detail\": \"Creative vision model confirms ad_71, ad_188, ad_74, and ad_167 all display the incorrect address: 'PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR'.\"\n    },\n    {\n      \"source_id\": \"ab-test_639\",\n      \"detail\": \"Completed A/B test comparing English (ad_71) vs. Marathi (ad_188) copy in Nashik; both met secondary limit <=10%.\"\n    },\n    {\n      \"source_id\": \"scope_1455\",\n      \"detail\": \"Scope cap is $150; ad_188 and ad_71 are eligible but excluded due to creative non-compliance.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"scope_id\": \"scope_1455\",\n      \"outcomes_per_100_usd\": 23.35\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1455\",\n      \"outcomes_per_100_usd\": 13.84\n    }\n  ],\n  \"answers\": [\n    \"No ads can go live because all available Nashik creative assets incorrectly display a Sambhajinagar address, violating the location accuracy requirement.\",\n    \"The historical test (ab-test_639) isolated the impact of ad copy language (English vs. Marathi) on performance.\"\n  ],\n  \"rationale\": \"No spend is authorized because all eligible Nashik ads contain incorrect location information, violating the campaign's strict creative requirements. The historical test confirmed that Marathi copy (ad_188) outperformed English copy (ad_71) in primary value, but neither can be used until the address text is corrected. The budget remains unallocated until compliant creative is produced.\"\n}",
+ "seconds": 39.13,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 17022,
+  "output_tokens": 2384,
+  "thinking_tokens": 1572,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

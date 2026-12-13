@@ -1,0 +1,159 @@
+{
+ "case_id": "case_31",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-26",
+   "budget": 151.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_30",
+   "chars": 752
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_100",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_61",
+     "eligible": 1,
+     "cap": 79.0
+    },
+    {
+     "scope_id": "scope_75",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_82",
+     "eligible": 1,
+     "cap": 79.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_139",
+     "scope_61"
+    ],
+    [
+     "ad_139",
+     "scope_82"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ],
+   "described": [
+    "media/github/automate-release-notes-1123269653856922.mp4",
+    "media/github/one-patch-every-repo-1029248403561261.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_82"
+     },
+     "allocation_usd": 79
+    },
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_61"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 13525,
+   "output_tokens": 497,
+   "reading": "The request asks to rebuild the comparison around first verified workflow completions for the two funded cohorts, give their cost per verified workflow, and show which current booking could expand if a small amount of new money became available.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_82"
+     },
+     "allocation_usd": 79
+    },
+    {
+     "ad_variant_id": "ad_139",
+     "scope": {
+      "scope_id": "scope_61"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:09:13",
+ "packet_chars": 31145,
+ "llm_raw": "{\n  \"reading\": \"The request asks to rebuild the comparison around first verified workflow completions for the two funded cohorts, give their cost per verified workflow, and show which current booking could expand if a small amount of new money became available.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_31\", \"detail\": \"Request for case_31 with budget USD 151.0 and success event first_verified_assigned_workflow_after_install.\"},\n    {\"source_id\": \"scope_82\", \"detail\": \"Eligible scope US Northeast funded ad_139 with spend $79, 17 outcomes, primary cost $3.06, secondary rate 5.56%.\"},\n    {\"source_id\": \"scope_61\", \"detail\": \"Eligible scope US West Coast funded ad_139 with spend $72, 16 outcomes, primary cost $3.75, secondary rate 5.88%.\"},\n    {\"source_id\": \"campaign_30\", \"detail\": \"Campaign brief for GitHub Copilot app workflows.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The two funded cohorts are ad_139 in scope_82 (US Northeast) and ad_139 in scope_61 (US West Coast).\",\n    \"The cost per verified workflow is $3.06 for scope_82 and $3.75 for scope_61.\",\n    \"Scope_82 has remaining capacity under its scope cap ($79 total cap, currently fully allocated) but scope_61 has an allocation of $72 against its $79 scope cap, allowing an expansion of $7 if new money is available.\"\n  ],\n  \"rationale\": \"Ad_139 is funded in scope_82 ($79) and scope_61 ($72) as they meet the eligibility and secondary metric limits. Scope_61 can expand by $7 up to its $79 scope cap if additional money becomes available.\"\n}",
+ "seconds": 22.22,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13525,
+  "output_tokens": 497,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

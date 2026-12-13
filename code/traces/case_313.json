@@ -1,0 +1,155 @@
+{
+ "case_id": "case_313",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-01",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1403",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1404",
+     "eligible": 1,
+     "cap": 100.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_1403"
+    ],
+    [
+     "ad_82",
+     "scope_1404"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_530",
+    "ad-limit_531"
+   ],
+   "ignored": [
+    "ad-limit_529",
+    "ad-limit_532"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1403"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1404"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8402,
+   "output_tokens": 634,
+   "reading": "The question asks how to split the $160 budget across the two approved markets (Atlanta scope_1403 and Chicago scope_1404) for fulfilled first grocery orders, and whether the proposed creative comparison should affect today's spend. The test is awaiting approval, so it cannot affect today's spend.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1403"
+     },
+     "allocation_usd": 95
+    },
+    {
+     "ad_variant_id": "ad_82",
+     "scope": {
+      "scope_id": "scope_1404"
+     },
+     "allocation_usd": 65
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 22420,
+ "llm_raw": "{\n  \"reading\": \"The question asks how to split the $160 budget across the two approved markets (Atlanta scope_1403 and Chicago scope_1404) for fulfilled first grocery orders, and whether the proposed creative comparison should affect today's spend. The test is awaiting approval, so it cannot affect today's spend.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\"ZIP availability check first\", \"basket example first\"],\n      \"varied\": [\"order of elements in creative copy/hook\"],\n      \"held_fixed\": [\"audience\", \"placement\", \"CTA\", \"offer\", \"spend per arm\", \"dates\"],\n      \"decision_rule\": \"Switch if primary cost per outcome improves and secondary substitution rate stays within 10% limit after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_313\", \"detail\": \"Request for $160 budget split across approved markets for fulfilled first grocery orders.\"},\n    {\"source_id\": \"scope_1403\", \"detail\": \"Atlanta scope cap is $160; ad_81 qualifies with $95 active limit, secondary 6.67% <= 10%.\"},\n    {\"source_id\": \"scope_1404\", \"detail\": \"Chicago scope cap is $100; ad_82 qualifies with $90 active limit, secondary 7.89% <= 10%.\"},\n    {\"source_id\": \"ad-limit_530\", \"detail\": \"Atlanta ad_81 active limit is $95.\"},\n    {\"source_id\": \"ad-limit_531\", \"detail\": \"Chicago ad_82 active limit is $90.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Split the $160 budget by allocating $95 to ad_81 in Atlanta (scope_1403) and $65 to ad_82 in Chicago (scope_1404).\",\n    \"No, the proposed creative comparison is awaiting approval and should not affect today's spend.\"\n  ],\n  \"rationale\": \"Funded ad_81 in Atlanta with $95 (reaching its ad limit) and ad_82 in Chicago with the remaining $65 to fulfill the $160 budget across the two eligible scopes. Ad_84 in Atlanta failed the secondary substitution rate limit (14.95% > 10%) and was excluded. The pending creative test cannot affect today's spend because it is awaiting approval.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8402,
+  "output_tokens": 634,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

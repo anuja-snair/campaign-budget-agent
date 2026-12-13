@@ -1,0 +1,161 @@
+{
+ "case_id": "case_07",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-10",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_31",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_48",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_52",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_92",
+     "eligible": 1,
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_48"
+    ],
+    [
+     "ad_30",
+     "scope_92"
+    ],
+    [
+     "ad_31",
+     "scope_92"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_31",
+     "scope": {
+      "scope_id": "scope_92"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_48"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 57
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 13296,
+   "output_tokens": 664,
+   "reading": "The question asks to approve bookings for Dallas–Fort Worth and Houston from the $200 budget and report the combined historical household count and transfer failure rate. Eligible scopes are restricted by eligibility rules.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_31",
+     "scope": {
+      "scope_id": "scope_92"
+     },
+     "allocation_usd": 65
+    },
+    {
+     "ad_variant_id": "ad_28",
+     "scope": {
+      "scope_id": "scope_48"
+     },
+     "allocation_usd": 78
+    }
+   ],
+   "unallocated": 57,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:06:13",
+ "packet_chars": 33566,
+ "llm_raw": "{\n  \"reading\": \"The question asks to approve bookings for Dallas–Fort Worth and Houston from the $200 budget and report the combined historical household count and transfer failure rate. Eligible scopes are restricted by eligibility rules.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_07\", \"detail\": \"Request for AT&T campaign_06 with $200 budget targeting Dallas-Fort Worth and Houston.\"},\n    {\"source_id\": \"scope_92\", \"detail\": \"Dallas-Fort Worth iOS 18+ scope is eligible with cap $65; ad_31 funded with $65.\"},\n    {\"source_id\": \"scope_48\", \"detail\": \"Houston Android 18+ scope is eligible with cap $78; ad_28 funded with $78.\"},\n    {\"source_id\": \"secondary-report_113\", \"detail\": \"ad_31 secondary port completion failure rate is 7.14% (1/14), meeting the <=14% limit.\"},\n    {\"source_id\": \"secondary-report_120\", \"detail\": \"ad_28 secondary port completion failure rate is 5.56% (1/18), meeting the <=14% limit.\"},\n    {\"source_id\": \"outcome-report_204\", \"detail\": \"ad_31 delivered 13 qualifying households in scope_92.\"},\n    {\"source_id\": \"outcome-report_216\", \"detail\": \"ad_28 delivered 17 qualifying households in scope_48.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_31\", \"scope_id\": \"scope_92\", \"combined_historical_household_count\": 13},\n    {\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_48\", \"combined_historical_household_count\": 17}\n  ],\n  \"answers\": [\n    \"Approved bookings for Dallas–Fort Worth (ad_31 in scope_92 for $65) and Houston (ad_28 in scope_48 for $78) totaling $143 from the $200 budget.\",\n    \"The combined historical household count for the booked ads is 30 households.\",\n    \"The transfer failure rate across their reviewed cohorts is 6.25% (2 failures out of 32 total).\"\n  ],\n  \"rationale\": \"Funded eligible scopes scope_92 (ad_31, $65) and scope_48 (ad_28, $78) satisfying the primary objective and secondary failure rate limit of <=14%. Unsupported budget of $57 remains unallocated.\"\n}",
+ "seconds": 22.52,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 13296,
+  "output_tokens": 664,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "case_id": "case_626",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-03",
+   "budget": 160.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_649",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_650",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_758",
+    "ad-limit_760"
+   ],
+   "ignored": [
+    "ad-limit_759"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 160
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8416,
+   "output_tokens": 770,
+   "reading": "The request asks to select the optimal ad for a $160 Atlanta grocery booking by calculating net value based on historical performance and specific contribution terms, while respecting substitution limits.",
+   "exclusions": [
+    {
+     "ad_id": "ad_82",
+     "scope_id": "scope_649",
+     "reason": "Ad 81 provides a higher net value ($109.10) than Ad 82 ($27.00) for the single allowed reservation.",
+     "source_id": "case_626"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 160,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_82",
+     "scope_649"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_758",
+    "ad_limit_760"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:33:08",
+ "packet_chars": 23035,
+ "llm_raw": "{\n  \"reading\": \"The request asks to select the optimal ad for a $160 Atlanta grocery booking by calculating net value based on historical performance and specific contribution terms, while respecting substitution limits.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_82\",\n      \"scope_id\": \"scope_649\",\n      \"reason\": \"Ad 81 provides a higher net value ($109.10) than Ad 82 ($27.00) for the single allowed reservation.\",\n      \"source_id\": \"case_626\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_626\",\n      \"detail\": \"Request parameters: $160 budget, $1.25 incentive, 10% substitution limit.\"\n    },\n    {\n      \"source_id\": \"ad_limit_758\",\n      \"detail\": \"Ad 81 contribution terms: $11.60 per order.\"\n    },\n    {\n      \"source_id\": \"ad_limit_760\",\n      \"detail\": \"Ad 82 contribution terms: $6.75 per order.\"\n    },\n    {\n      \"source_id\": \"delivery_1304\",\n      \"detail\": \"Ad 81 historical performance: 96 outcomes per $589.6 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_1305\",\n      \"detail\": \"Ad 82 historical performance: 128 outcomes per $589.6 spend.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Ad 81 substitution rate: 8.0% (meets <=10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1374\",\n      \"detail\": \"Ad 82 substitution rate: 7.23% (meets <=10%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope_id\": \"scope_649\",\n      \"projected_outcomes\": 26,\n      \"net_value_usd\": 109.1\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope_id\": \"scope_649\",\n      \"projected_outcomes\": 34,\n      \"net_value_usd\": 27.0\n    }\n  ],\n  \"answers\": [\n    \"Ad 81 is the optimal booking, yielding a projected net value of $109.10 compared to $27.00 for Ad 82.\"\n  ],\n  \"rationale\": \"Ad 81 is selected because it generates a higher net value ($109.10) than Ad 82 ($27.00) for the $160 reservation, based on historical outcome rates and the provided contribution terms. Both ads meet the substitution rate limit of 10%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8416,
+  "output_tokens": 770,
+  "thinking_tokens": 1566,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

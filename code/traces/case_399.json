@@ -1,0 +1,153 @@
+{
+ "case_id": "case_399",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-20",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_233",
+     "eligible": 1,
+     "cap": 155.0
+    },
+    {
+     "scope_id": "scope_234",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_123",
+     "scope_233"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_399",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_233"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6579,
+   "output_tokens": 768,
+   "reading": "The request asks to validate a creative edit (ad_182) in New York based on an A/B test where the secondary metric is currently pending.",
+   "exclusions": [
+    {
+     "ad_id": "ad_182",
+     "scope_id": "scope_233",
+     "reason": "The secondary metric (return rate) is pending and will not settle until 2026-06-24; it cannot be validated against the <=8% limit today.",
+     "source_id": "secondary-report_781"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_123",
+     "scope": {
+      "scope_id": "scope_233"
+     },
+     "allocation_usd": 155
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_182",
+     "scope_233"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:27",
+ "packet_chars": 15330,
+ "llm_raw": "{\n  \"reading\": \"The request asks to validate a creative edit (ad_182) in New York based on an A/B test where the secondary metric is currently pending.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_182\",\n      \"scope_id\": \"scope_233\",\n      \"reason\": \"The secondary metric (return rate) is pending and will not settle until 2026-06-24; it cannot be validated against the <=8% limit today.\",\n      \"source_id\": \"secondary-report_781\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_399\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm 01 (ad_123) meets the secondary limit with a 6.61% return rate. Arm 02 (ad_182) has a pending secondary metric (reported 2026-06-19, settles 2026-06-24), preventing validation of the creative edit today.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_399\",\n      \"detail\": \"Request for net contribution evaluation and creative edit rollout.\"\n    },\n    {\n      \"source_id\": \"secondary-report_781\",\n      \"detail\": \"Secondary metric for ad_182 is pending; settles 2026-06-24.\"\n    },\n    {\n      \"source_id\": \"secondary-report_780\",\n      \"detail\": \"Secondary metric for ad_123 is 6.61%, meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_399\",\n      \"detail\": \"A/B test comparing ad_123 (control) and ad_182 (treatment).\"\n    },\n    {\n      \"source_id\": \"scope_233\",\n      \"detail\": \"Scope cap for New York is $155.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, the team cannot apply the creative edit in New York yet because the secondary metric (return rate) for the treatment ad (ad_182) is pending and will not settle until 2026-06-24.\"\n  ],\n  \"rationale\": \"Ad_123 is the only eligible ad in New York with a confirmed secondary metric meeting the 8% limit. Ad_182 (the creative edit) has a pending return rate report, preventing validation against the secondary limit. The plan funds ad_123 and holds on the edit until the pending report settles.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 13263,
+  "output_tokens": 1857,
+  "thinking_tokens": 1551,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

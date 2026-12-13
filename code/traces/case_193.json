@@ -1,0 +1,151 @@
+{
+ "case_id": "case_193",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-26",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_22",
+   "chars": 677
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1163",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1164",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1165",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_102",
+     "scope_1164"
+    ],
+    [
+     "ad_101",
+     "scope_1164"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 2
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ],
+   "described": [
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+    "media/chagee/tiramisu-teas-1-1714832280077078-03.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-01.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-02.jpg",
+    "media/chagee/tiramisu-teas-2-1891550318706123-03.jpg",
+    "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1164"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7954,
+   "output_tokens": 516,
+   "reading": "The question asks whether Gong cha Vietnam can set an engagement target for the next creative test and which client spend makes sense for fulfilled paid featured-drink orders. The trap is using an international peer ad running under different conditions as a valid target.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_102",
+     "scope": {
+      "scope_id": "scope_1164"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 19345,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether Gong cha Vietnam can set an engagement target for the next creative test and which client spend makes sense for fulfilled paid featured-drink orders. The trap is using an international peer ad running under different conditions as a valid target.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_193\", \"detail\": \"Request for case_193 with budget USD 135, success event fulfilled_paid_featured_tiramisu_drink_order, secondary metric paid_pickup_cancellation_rate <= 8%\"},\n    {\"source_id\": \"scope_1164\", \"detail\": \"Eligible scope with scope_cap $135\"},\n    {\"source_id\": \"delivery_2078\", \"detail\": \"Reference delivery extract for review in scope_1163 with spend $563.2\"},\n    {\"source_id\": \"outcome-report_4360\", \"detail\": \"Outcome report for ad_102 in scope_1164 showing 152 outcomes\"},\n    {\"source_id\": \"secondary-report_2128\", \"detail\": \"Secondary report for ad_102 in scope_1164 showing 4.35% cancellation rate\"},\n    {\"source_id\": \"delivery_740\", \"detail\": \"Peer ad delivery for Gong cha Vietnam in Ho Chi Minh City\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, Gong cha Vietnam cannot be used to set an engagement target for the next creative test because it operates in a different market, language, and placement.\",\n    \"Client spend of up to $135 makes sense for fulfilled paid featured-drink orders in scope_1164 using ad_102.\"\n  ],\n  \"rationale\": \"Ad_102 in scope_1164 qualifies with a confirmed primary outcome and secondary cancellation rate of 4.35%, meeting the budget of $135. The Gong cha Vietnam peer ad cannot set targets due to incompatible market and delivery conditions. Unsupported money remains unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7954,
+  "output_tokens": 516,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

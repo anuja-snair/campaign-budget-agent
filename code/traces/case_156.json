@@ -1,0 +1,163 @@
+{
+ "case_id": "case_156",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_725",
+     "eligible": 1,
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_726",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_09",
+     "scope_725"
+    ],
+    [
+     "ad_11",
+     "scope_725"
+    ],
+    [
+     "ad_11",
+     "scope_726"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_186",
+    "ad-limit_187"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_725"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_726"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5837,
+   "output_tokens": 623,
+   "reading": "The question asks which creative to fund, where, and how much based on net fulfilled featured Apple units. The default plan correctly allocates the $125 budget across eligible scopes based on performance.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_09",
+     "scope": {
+      "scope_id": "scope_725"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_726"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:38",
+ "packet_chars": 12979,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative to fund, where, and how much based on net fulfilled featured Apple units. The default plan correctly allocates the $125 budget across eligible scopes based on performance.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_156\", \"detail\": \"Request for budget allocation with $125 budget and success event net_fulfilled_featured_apple_unit.\"},\n    {\"source_id\": \"scope_725\", \"detail\": \"Eligible scope in Twin Cities with scope cap $62, containing ad_09 and ad_11.\"},\n    {\"source_id\": \"scope_726\", \"detail\": \"Eligible scope in Chicago with scope cap $35, containing ad_11.\"},\n    {\"source_id\": \"ad-limit_186\", \"detail\": \"Active ad limit for ad_09 in scope_725 capping spend at $62.\"},\n    {\"source_id\": \"ad-limit_187\", \"detail\": \"Active ad limit for ad_11 in scope_725 capping spend at $62.\"},\n    {\"source_id\": \"delivery_1417\", \"detail\": \"ad_09 delivery in scope_725 showing spend $1090.65, 187 outcomes, and secondary rate 2.41%.\"},\n    {\"source_id\": \"delivery_1418\", \"detail\": \"ad_11 delivery in scope_725 showing spend $1090.65, 121 outcomes, and secondary rate 3.7%.\"},\n    {\"source_id\": \"delivery_1419\", \"detail\": \"ad_11 delivery in scope_726 showing spend $1158.85, 88 outcomes, and secondary rate 3.45%.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_09 in scope_725 (Twin Cities) with $62 and ad_11 in scope_726 (Chicago) with $35, leaving $28 unallocated.\"\n  ],\n    \"rationale\": \"Fund ad_09 in scope_725 up to its $62 cap and ad_11 in scope_726 up to $35 based on confirmed primary outcomes and meeting the secondary rate limit. Ad_09 in scope_725 is prioritized due to a higher outcomes-per-$100 ratio. Remaining budget stays unallocated due to scope caps.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5837,
+  "output_tokens": 623,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

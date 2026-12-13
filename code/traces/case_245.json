@@ -1,0 +1,127 @@
+{
+ "case_id": "case_245",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-15",
+   "budget": 150.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_449",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_450",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_743",
+    "ad-limit_745"
+   ],
+   "ignored": [
+    "ad-limit_744"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 150
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12319,
+   "output_tokens": 891,
+   "reading": "DailyObjects wants to determine whether ad_33 or ad_34 in Mumbai (scope_449) can generate positive net value using their respective reservation prices, historical outcomes per dollar, contribution terms, and the $0.75 per-order incentive.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [],
+   "unallocated": 150,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:40",
+ "packet_chars": 34825,
+ "llm_raw": "{\n  \"reading\": \"DailyObjects wants to determine whether ad_33 or ad_34 in Mumbai (scope_449) can generate positive net value using their respective reservation prices, historical outcomes per dollar, contribution terms, and the $0.75 per-order incentive.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_245\", \"detail\": \"Request budget is $150, objective is net_value, success event is retained_eligible_stack_case_order, incentive cost is $0.75, secondary metric is eligible_case_return_rate <= 10%\"},\n    {\"source_id\": \"scope_449\", \"detail\": \"Mumbai scope is eligible with scope_cap $150\"},\n    {\"source_id\": \"ad-limit_743\", \"detail\": \"ad_33 max $150, contribution $10.50 per qualifying order before incentive\"},\n    {\"source_id\": \"ad-limit_745\", \"detail\": \"ad_34 max $150, contribution $7.40 per qualifying order before incentive\"},\n    {\"source_id\": \"delivery_997\", \"detail\": \"ad_33 historical spend $661.25, outcomes = 90 (outcome-report_2052)\"},\n    {\"source_id\": \"delivery_998\", \"detail\": \"ad_34 historical spend $661.25, outcomes = 110 (outcome-report_2051)\"},\n    {\"source_id\": \"secondary-report_1066\", \"detail\": \"ad_33 secondary return rate 7.63% (36/472), meets <=10%\"},\n    {\"source_id\": \"secondary-report_1067\", \"detail\": \"ad_34 secondary return rate 7.25% (25/345), meets <=10%\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_449\", \"projected_outcomes\": 20, \"net_value_usd\": 185.00},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_449\", \"projected_outcomes\": 24, \"net_value_usd\": 147.60}\n  ],\n  \"answers\": [\n    \"Ad_33 projects 20 whole qualifying outcomes for $150 spend, yielding $190.00 total contribution minus $15.00 incentives ($175.00 net contribution) minus $150 reservation price, leaving a net value of $25.00.\",\n    \"Ad_34 projects 24 whole qualifying outcomes for $150 spend, yielding $177.60 total contribution minus $18.00 incentives ($159.60 net contribution) minus $150 reservation price, leaving a net value of $9.60.\",\n    \"Both ads can pay for themselves and contribute positive net value, with ad_33 offering the higher net value of $25.00.\"\n  ],\n  \"rationale\": \"Ad_33 and ad_34 both meet the secondary return rate limit and have valid finance terms in scope_449. Projecting outcomes at $150 spend gives 20 outcomes for ad_33 ($25.00 net value) and 24 outcomes for ad_34 ($9.60 net value). Ad_33 is funded up to the $150 budget as it provides the highest net value.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12319,
+  "output_tokens": 891,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

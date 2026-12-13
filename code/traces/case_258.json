@@ -1,0 +1,161 @@
+{
+ "case_id": "case_258",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-22",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_802",
+     "eligible": 1,
+     "cap": 70.0
+    },
+    {
+     "scope_id": "scope_803",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_802"
+    ],
+    [
+     "ad_108",
+     "scope_802"
+    ],
+    [
+     "ad_108",
+     "scope_803"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_232",
+    "ad-limit_233"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_802"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_803"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12908,
+   "output_tokens": 437,
+   "reading": "The request asks to fund the creative credited for first completed test-mode checkouts. We fund eligible scopes following the default plan while adhering to the budget of $140.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_802"
+     },
+     "allocation_usd": 70
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_803"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 35,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:45",
+ "packet_chars": 37555,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the creative credited for first completed test-mode checkouts. We fund eligible scopes following the default plan while adhering to the budget of $140.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_258\", \"detail\": \"Request budget of $140 and objective cost_per_outcome with success_event first_completed_assigned_test_mode_checkout.\"},\n    {\"source_id\": \"scope_802\", \"detail\": \"Scope cap $70, ad_107 and ad_108 eligible with active limits and confirmed delivery reports delivery_1548 and delivery_1549.\"},\n    {\"source_id\": \"scope_803\", \"detail\": \"Scope cap $35, ad_108 eligible with confirmed delivery delivery_1550.\"},\n    {\"source_id\": \"ad-limit_232\", \"detail\": \"Active ad limit for ad_107 in scope_802 is max $70.\"},\n    {\"source_id\": \"ad-limit_233\", \"detail\": \"Active ad limit for ad_108 in scope_802 is max $70.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_108 in scope_802 for $70 and scope_803 for $35, leaving $35 unallocated from the $140 budget.\"\n  ],\n  \"rationale\": \"We fund ad_108 in scope_802 ($70) and scope_803 ($35) based on confirmed primary outcomes and meeting secondary thresholds, per the default plan and available budget.\"\n}",
+ "seconds": 0.1,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12908,
+  "output_tokens": 437,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

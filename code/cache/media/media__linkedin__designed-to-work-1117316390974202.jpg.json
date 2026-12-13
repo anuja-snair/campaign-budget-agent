@@ -1,0 +1,34 @@
+{
+ "summary": "An ad image showing a man relaxing in a modern green armchair while using a laptop, with text promoting spending efficiency on LinkedIn.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent role": "professional worker",
+   "action": "lying back in an armchair with feet up, looking at a laptop"
+  }
+ ],
+ "objects": [
+  "one laptop",
+  "one large green armchair",
+  "one watch"
+ ],
+ "setting": "modern indoor office space with wooden flooring and neutral walls",
+ "text_in_creative": [
+  "Cut the bull$pend.",
+  "Linked in"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Vertical framing, featuring a humorous take on business spending with the word 'bull$pend'.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1518,
+  "output_tokens": 221,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/linkedin/designed-to-work-1117316390974202.jpg",
+ "kind": "image",
+ "duration_s": null
+}

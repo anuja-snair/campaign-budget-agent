@@ -1,0 +1,23 @@
+{
+ "summary": "A promotional image for New Balance announcing up to 40% off select styles, featuring three gift bags against a beige background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "three New Balance gift bags"
+ ],
+ "setting": "Minimalist beige studio background",
+ "text_in_creative": "Up to 40% off select styles\nnew balance\nOffer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer.",
+ "cta_on_screen": null,
+ "notable_details": "Clean, holiday-themed promotional layout with New Balance branding on the bags and top center.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1513,
+  "output_tokens": 223,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+ "kind": "image",
+ "duration_s": null
+}

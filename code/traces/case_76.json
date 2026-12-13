@@ -1,0 +1,133 @@
+{
+ "case_id": "case_76",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-11",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_353",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_354",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_23",
+     "scope_353"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_353"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8147,
+   "output_tokens": 519,
+   "reading": "Cadbury wants to fund the London budget for participating Secret Santa posters, verifying that the audited secondary metric meets the >=88% threshold before comparing cost per confirmed gift claim.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_23",
+     "scope": {
+      "scope_id": "scope_353"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 21128,
+ "llm_raw": "{\n  \"reading\": \"Cadbury wants to fund the London budget for participating Secret Santa posters, verifying that the audited secondary metric meets the >=88% threshold before comparing cost per confirmed gift claim.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_76\", \"detail\": \"Request for Cadbury London budget supporting Secret Santa poster network with $135 budget and >=88% secondary metric limit.\"},\n    {\"source_id\": \"scope_353\", \"detail\": \"Eligible scope in Greater London with $135 scope cap.\"},\n    {\"source_id\": \"secondary-report_2511\", \"detail\": \"ad_21 secondary metric is 83.33% (90/108), failing the >=88% limit.\"},\n    {\"source_id\": \"secondary-report_2512\", \"detail\": \"ad_23 secondary metric is 88.18% (97/110), meeting the >=88% limit.\"},\n    {\"source_id\": \"outcome-report_1710\", \"detail\": \"ad_21 outcomes in scope_353: 288 confirmed claims.\"},\n    {\"source_id\": \"outcome-report_1712\", \"detail\": \"ad_23 outcomes in scope_353: 192 confirmed claims.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The audited secondary rate for ad_23 is 88.18%, which meets the 88% requirement, whereas ad_21 fails with 83.33%.\",\n    \"Ad_23 is funded for the full $135 London budget, achieving a cost per confirmed gift claim of $6.43.\"\n  ],\n  \"rationale\": \"Ad_23 qualifies in scope_353 with a confirmed secondary rate of 88.18% meeting the >=88% threshold and is funded for the full $135 budget. Ad_21 is excluded because its secondary rate of 83.33% fails the limit.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8147,
+  "output_tokens": 519,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

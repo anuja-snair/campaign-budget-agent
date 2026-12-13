@@ -1,0 +1,172 @@
+{
+ "case_id": "case_04",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-26",
+   "budget": 165.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_03",
+   "chars": 1080
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_04",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_103",
+     "eligible": 1,
+     "cap": 0.0
+    },
+    {
+     "scope_id": "scope_32",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_69",
+     "eligible": 1,
+     "cap": 81.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 20,
+   "candidates": 20,
+   "qualifying": [
+    [
+     "ad_16",
+     "scope_69"
+    ],
+    [
+     "ad_13",
+     "scope_69"
+    ],
+    [
+     "ad_12",
+     "scope_69"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ],
+   "described": [
+    "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+    "media/starbucks/payment-and-rewards-1154833236943632.mp4",
+    "media/starbucks/scheduled-pickup-1094349916323568.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_16",
+     "scope": {
+      "scope_id": "scope_69"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 84
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 18139,
+   "output_tokens": 674,
+   "reading": "The user wants a Seattle Starbucks booking today based on confirmed evidence, excluding Boston, and asks to check a pending variant. The default plan funds ad_16 in scope_69 for $81.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_04",
+     "reason": "Boston is closed for this buy.",
+     "source_id": "case_04"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_103",
+     "reason": "Boston is closed for this buy.",
+     "source_id": "case_04"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_32",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "case_04"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_16",
+     "scope": {
+      "scope_id": "scope_69"
+     },
+     "allocation_usd": 81
+    }
+   ],
+   "unallocated": 84,
+   "changed": false,
+   "excluded": [
+    "scope_04",
+    "scope_32",
+    "scope_103"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:05:43",
+ "packet_chars": 44228,
+ "llm_raw": "{\n  \"reading\": \"The user wants a Seattle Starbucks booking today based on confirmed evidence, excluding Boston, and asks to check a pending variant. The default plan funds ad_16 in scope_69 for $81.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_04\",\n      \"reason\": \"Boston is closed for this buy.\",\n      \"source_id\": \"case_04\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_103\",\n      \"reason\": \"Boston is closed for this buy.\",\n      \"source_id\": \"case_04\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_32\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"case_04\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_04\",\n      \"detail\": \"Request parameters: objective=cost_per_outcome, success_event=first_fulfilled_attributed_app_order, secondary_metric=seven_day_uninstall_rate, secondary_limit_pct=14, budget_usd=165.0, as_of=2026-05-26.\"\n    },\n    {\n      \"source_id\": \"scope_69\",\n      \"detail\": \"Eligible scope in Seattle for new eligible iPhone customers with scope_cap=$81.\"\n    },\n    {\n      \"source_id\": \"secondary-report_51\",\n      \"detail\": \"ad_16 secondary seven_day_uninstall_rate is 3.33% (1/30), meeting the <=14% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_92\",\n      \"detail\": \"ad_16 outcomes in scope_69 is 17, yielding primary cost per outcome of $3.94.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The pickup ad to fund today is ad_16 in scope_69 with an allocation of $81.\",\n    \"Tomorrow's pending variant (ad_15) cannot be used today because its secondary report is pending as of the 2026-05-26 cutoff.\"\n  ],\n  \"rationale\": \"Fund ad_16 in scope_69 because it is eligible, meets the secondary uninstall limit, and yields the best confirmed cost per outcome among qualifying ads under the scope cap. Other scopes are either in Boston (which is closed) or ineligible. Pending variants lack settled secondary reports as of the cutoff.\"\n}",
+ "seconds": 22.27,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 18139,
+  "output_tokens": 674,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

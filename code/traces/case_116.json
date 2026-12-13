@@ -1,0 +1,140 @@
+{
+ "case_id": "case_116",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-23",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_373",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_374",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_375",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_72",
+     "scope_373"
+    ],
+    [
+     "ad_71",
+     "scope_374"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_373"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5695,
+   "output_tokens": 493,
+   "reading": "The request asks which creative earns the next $150 optimizing for receipt-verified eligible in-store purchases with an invalid code rate <=10%. The default plan allocates $150 to ad_72 in scope_373.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_72",
+     "scope": {
+      "scope_id": "scope_373"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:04",
+ "packet_chars": 12051,
+ "llm_raw": "{\n  \"reading\": \"The request asks which creative earns the next $150 optimizing for receipt-verified eligible in-store purchases with an invalid code rate <=10%. The default plan allocates $150 to ad_72 in scope_373.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_116\", \"detail\": \"Request for case_116 with budget USD 150, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10%\"},\n    {\"source_id\": \"scope_373\", \"detail\": \"Eligible scope in Parbhani for ad_72 with primary cost 6.52 and secondary 10.0% meeting limit\"},\n    {\"source_id\": \"delivery_882\", \"detail\": \"Delivery report for ad_72 on scope_373 showing spend $586.98 and outcome-report_1785 = 90\"},\n    {\"source_id\": \"outcome-report_1785\", \"detail\": \"90 outcomes reported on 2026-04-05 for ad_72 in scope_373\"},\n    {\"source_id\": \"secondary-report_951\", \"detail\": \"Secondary metric 60/600 = 10.0% reported on 2026-04-08 for ad_72 in scope_373\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Creative ad_72 earns the next $150 in scope_373.\"\n  ],\n  \"rationale\": \"Ad_72 in scope_373 qualifies with a confirmed cost per outcome of $6.52 and a confirmed secondary invalid campaign code rate of 10.0%, which meets the <=10% limit. The default plan allocates the full $150 budget to ad_72.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5695,
+  "output_tokens": 493,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

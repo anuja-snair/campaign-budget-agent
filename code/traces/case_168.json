@@ -1,0 +1,139 @@
+{
+ "case_id": "case_168",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-11",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_404",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_405",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_29",
+     "scope_404"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_87"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_404"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8196,
+   "output_tokens": 511,
+   "reading": "The client asks whether to revise the creative after ad_28 had zero outcomes in scope_404, and what to do with the test per the account note (recommend a follow-up test for ad_28 only if the settled outcome count is zero).",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_29",
+     "scope": {
+      "scope_id": "scope_404"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:55",
+ "packet_chars": 22219,
+ "llm_raw": "{\n  \"reading\": \"The client asks whether to revise the creative after ad_28 had zero outcomes in scope_404, and what to do with the test per the account note (recommend a follow-up test for ad_28 only if the settled outcome count is zero).\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_168\", \"detail\": \"Request for case_168 with budget $145, objective cost_per_outcome, success_event four_distinct_lines_active_and_ports_complete, secondary metric number_transfer_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_404\", \"detail\": \"Eligible scope in Dallas-Fort Worth with ad_28 (outcomes=0) and ad_29 (outcomes=60, primary 9.32, active limit $72)\"},\n    {\"source_id\": \"outcome-report_1895\", \"detail\": \"ad_28 outcome count is 0 reported on 2026-03-10\"},\n    {\"source_id\": \"outcome-report_1893\", \"detail\": \"ad_29 outcome count is 60 reported on 2026-03-08\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can commit $72 to ad_29 in scope_404, leaving $73 unallocated.\",\n    \"Since ad_28 has a settled outcome count of zero in scope_404, we recommend a follow-up creative test for ad_28 as noted.\"\n  ],\n  \"rationale\": \"Fund ad_29 in scope_404 up to its $72 active limit since it has a confirmed primary of 9.32 and meets the secondary transfer failure rate limit. Ad_28 is rejected due to zero outcomes. Since ad_28's settled outcome count is zero, the account note triggers a recommendation for a follow-up creative test for ad_28.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 16496,
+  "output_tokens": 1116,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

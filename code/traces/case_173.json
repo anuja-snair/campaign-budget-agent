@@ -1,0 +1,138 @@
+{
+ "case_id": "case_173",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-19",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_735",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_736",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_737",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 6,
+   "candidates": 6,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_736"
+    ],
+    [
+     "ad_68",
+     "scope_736"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_736"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 6747,
+   "output_tokens": 589,
+   "reading": "The question asks where to fund the next spend for fulfilled featured multipack orders and which breakdown matters. The trap is to look at ineligible scopes or incorrect metrics like clicks or installs instead of the primary metric (cost per verified multipack order) on eligible scopes.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_736"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:58",
+ "packet_chars": 14641,
+ "llm_raw": "{\n  \"reading\": \"The question asks where to fund the next spend for fulfilled featured multipack orders and which breakdown matters. The trap is to look at ineligible scopes or incorrect metrics like clicks or installs instead of the primary metric (cost per verified multipack order) on eligible scopes.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_173\", \"detail\": \"Request for case_173 with budget $145, objective cost_per_outcome, success_event fulfilled_featured_multipack_order, secondary_metric stock_related_cancellation_rate <= 8%\"},\n    {\"source_id\": \"scope_736\", \"detail\": \"Eligible scope in Greater London (desktop web) with scope_cap $145\"},\n    {\"source_id\": \"scope_735\", \"detail\": \"Ineligible scope in Greater London (mobile iOS) with eligible=False\"},\n    {\"source_id\": \"scope_737\", \"detail\": \"Ineligible scope in West Midlands (mobile Android) with eligible=False\"},\n    {\"source_id\": \"delivery_1436\", \"detail\": \"Ad 67 delivery on scope_736 with spend $929.6, outcomes 80, primary 11.62, secondary 5.56%\"},\n    {\"source_id\": \"delivery_1437\", \"detail\": \"Ad 68 delivery on scope_736 with spend $929.6, outcomes 210, primary 4.43, secondary 5.38%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The next spend should be backed by scope_736 (Greater London, desktop, web) using ad_68, which yields the most efficient qualified delivery at $4.43 per fulfilled featured multipack order.\",\n    \"The placement and device breakdown matters because only scope_736 is eligible and meets the criteria among the tested scopes.\"\n  ],\n  \"rationale\": \"Fund ad_68 on scope_736 with the $145 budget because it achieves the lowest cost per verified multipack order ($4.43) while meeting the secondary cancellation rate limit of <=8%. Other scopes like scope_735 and scope_737 are ineligible. Ad_67 on scope_736 is rejected due to a higher cost per outcome ($11.62).\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 6747,
+  "output_tokens": 589,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

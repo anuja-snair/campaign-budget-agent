@@ -1,0 +1,154 @@
+{
+ "case_id": "case_597",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "max_confirmed_outcomes"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_642",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_11",
+     "scope_642"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_125"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_642"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5395,
+   "output_tokens": 686,
+   "reading": "The request asks to allocate the remaining $125 budget to maximize net fulfilled Apple units, subject to a 6% late fulfillment rate limit and a requirement for 10 confirmed outcomes before funding unproven options.",
+   "exclusions": [
+    {
+     "ad_id": "ad_09",
+     "scope_id": "scope_642",
+     "reason": "Ad has zero confirmed outcomes; fails the requirement of at least 10 confirmed outcomes for unproven options.",
+     "source_id": "delivery_1293"
+    }
+   ],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_11",
+     "scope_id": "scope_642",
+     "max_usd": 62,
+     "reason": "Active ad limit restricts spend to $62.",
+     "source_id": "ad-limit_125"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_642"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_09",
+     "scope_642"
+    ]
+   ],
+   "cap_overrides": {
+    "ad_11|scope_642": 62.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:39",
+ "packet_chars": 11961,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate the remaining $125 budget to maximize net fulfilled Apple units, subject to a 6% late fulfillment rate limit and a requirement for 10 confirmed outcomes before funding unproven options.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_09\",\n      \"scope_id\": \"scope_642\",\n      \"reason\": \"Ad has zero confirmed outcomes; fails the requirement of at least 10 confirmed outcomes for unproven options.\",\n      \"source_id\": \"delivery_1293\"\n    }\n  ],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_11\",\n      \"scope_id\": \"scope_642\",\n      \"max_usd\": 62,\n      \"reason\": \"Active ad limit restricts spend to $62.\",\n      \"source_id\": \"ad-limit_125\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_597\",\n      \"detail\": \"Request budget is $125; objective is max_confirmed_outcomes; secondary limit is <= 6%.\"\n    },\n    {\n      \"source_id\": \"scope_642\",\n      \"detail\": \"Scope cap is $125; ad_11 has an active limit of $62.\"\n    },\n    {\n      \"source_id\": \"delivery_1294\",\n      \"detail\": \"ad_11 has 12 confirmed outcomes and a secondary rate of 3.54% (4/113), meeting the <= 6% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1293\",\n      \"detail\": \"ad_09 has 0 confirmed outcomes; fails the 10-outcome requirement for unproven options.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_642\",\n      \"outcomes_per_100_usd\": 13.67\n    }\n  ],\n  \"answers\": [\n    \"We cannot commit the full $125 because ad_11 is capped at $62 and ad_09 does not meet the 10-outcome requirement for unproven options.\",\n    \"The plan allocates $62 to ad_11, leaving $63 unallocated.\"\n  ],\n  \"rationale\": \"Ad_11 is the only qualified ad, but it is restricted by a $62 active limit. Ad_09 is rejected because it lacks the 10 confirmed outcomes required for unproven options. Consequently, only $62 of the $125 can be allocated, leaving $63 unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5395,
+  "output_tokens": 686,
+  "thinking_tokens": 123,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

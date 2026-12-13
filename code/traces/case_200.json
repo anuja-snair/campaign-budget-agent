@@ -1,0 +1,141 @@
+{
+ "case_id": "case_200",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-04",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_200",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_201",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_200"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_200",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_200"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8893,
+   "output_tokens": 803,
+   "reading": "The question asks whether the team can apply the proposed creative edit (ad_170) in Atlanta before the next flight based on the A/B report. The secondary metric report for ad_170 (arm_02) is PENDING until 2026-07-09, which is past the cutoff (2026-07-04) and decision deadline (2026-07-08), so it cannot be funded today.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_200"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 24074,
+ "llm_raw": "{\n  \"reading\": \"The question asks whether the team can apply the proposed creative edit (ad_170) in Atlanta before the next flight based on the A/B report. The secondary metric report for ad_170 (arm_02) is PENDING until 2026-07-09, which is past the cutoff (2026-07-04) and decision deadline (2026-07-08), so it cannot be funded today.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_200\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"ad copy opening line\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm 01 (ad_81) spent $790.32, achieved 78 outcomes, primary value 10.13, secondary rate 8.85% (60/678, confirmed), which meets the <=10% limit. Arm 02 (ad_170) spent $790.32, achieved 132 outcomes, primary value 5.99, but its secondary rate report (secondary-report_728) is pending settlement until 2026-07-09, making it ineligible for immediate deployment.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_200\", \"detail\": \"Request for case_200 with as_of 2026-07-04, budget $160, and secondary limit <=10%\"},\n    {\"source_id\": \"scope_200\", \"detail\": \"Atlanta scope cap $160, eligible=True, containing delivery_634 (ad_81) and delivery_635 (ad_170)\"},\n    {\"source_id\": \"secondary-report_727\", \"detail\": \"ad_81 secondary rate 8.85% (60/678), confirmed, meeting <=10%\"},\n    {\"source_id\": \"secondary-report_728\", \"detail\": \"ad_170 secondary rate pending settlement until 2026-07-09, unusable at cutoff 2026-07-04\"},\n    {\"source_id\": \"ab-test_200\", \"detail\": \"Completed A/B comparison between arm_01 (ad_81) and arm_02 (ad_170)\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, the team cannot apply the proposed creative edit in Atlanta before the next flight because the secondary metric report for ad_170 is pending until July 9, 2026, which is past the cutoff and decision deadline.\"\n  ],\n  \"rationale\": \"Ad_81 is funded in scope_200 up to the $160 cap because its primary and secondary metrics are confirmed and meet requirements. Ad_170 is rejected because its secondary metric report is pending settlement beyond the cutoff date. Therefore, the creative edit cannot be approved today.\"\n}",
+ "seconds": 0.06,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 17890,
+  "output_tokens": 1574,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_380",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-11",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_04",
+   "chars": 1057
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_521",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_522",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_21",
+     "scope_521"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ],
+   "described": [
+    "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4",
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+    "media/lindt/christmas-gifts-delivered-1155160400293009.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_521"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8116,
+   "output_tokens": 806,
+   "reading": "The question asks to fund the lowest-cost eligible cut (ad) in Greater London where the secondary metric (approved poster share of QR entries) meets or exceeds 85%. Ad 21 in scope_521 meets all criteria with an 88.33% audited rate, whereas ad 23 fails the secondary rate (81.67%).",
+   "exclusions": [
+    {
+     "ad_id": "ad_23",
+     "scope_id": "scope_521",
+     "reason": "Secondary metric 81.67% is below the required 85% limit.",
+     "source_id": "secondary-report_2514"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_21",
+     "scope": {
+      "scope_id": "scope_521"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_23",
+     "scope_521"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:52",
+ "packet_chars": 21172,
+ "llm_raw": "{\n  \"reading\": \"The question asks to fund the lowest-cost eligible cut (ad) in Greater London where the secondary metric (approved poster share of QR entries) meets or exceeds 85%. Ad 21 in scope_521 meets all criteria with an 88.33% audited rate, whereas ad 23 fails the secondary rate (81.67%).\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_23\",\n      \"scope_id\": \"scope_521\",\n      \"reason\": \"Secondary metric 81.67% is below the required 85% limit.\",\n      \"source_id\": \"secondary-report_2514\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_380\",\n      \"detail\": \"Request parameters: budget $135, success event confirmed_eligible_gift_claim, secondary metric approved_poster_share_of_qr_entries >= 85%.\"\n    },\n    {\n      \"source_id\": \"scope_521\",\n      \"detail\": \"Eligible scope in Greater London with scope cap $135.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2513\",\n      \"detail\": \"Ad 21 secondary metric is 106/120 = 88.33%, meeting the >=85% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2306\",\n      \"detail\": \"Ad 21 confirmed primary outcomes: 56.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2514\",\n      \"detail\": \"Ad 23 secondary metric is 98/120 = 81.67%, failing the >=85% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1107\",\n      \"detail\": \"Ad 21 delivery in scope_521 with spend $538.79.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_521\",\n      \"cushion_to_limit_pp\": 3.33\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_521\",\n      \"cushion_to_limit_pp\": -3.33\n    }\n  ],\n  \"answers\": [\n    \"Ad 21 is funded in scope_521 up to the $135 budget cap because it meets both the primary outcome and the 85% secondary threshold.\",\n    \"Ad 23 is excluded because its secondary rate of 81.67% falls below the 85% requirement.\"\n  ],\n  \"rationale\": \"Ad 21 in Greater London (scope_521) qualifies with a confirmed primary outcome and an 88.33% secondary rate, meeting the 85% threshold. Ad 23 is rejected due to a failing secondary rate of 81.67%. The entire $135 budget is allocated to ad 21.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8116,
+  "output_tokens": 806,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

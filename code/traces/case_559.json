@@ -1,0 +1,140 @@
+{
+ "case_id": "case_559",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_622",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_51",
+     "scope_622"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_121"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_622"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7963,
+   "output_tokens": 561,
+   "reading": "The request asks to commit $125, but only $62 can be allocated to the single eligible, proven ad (ad_51) due to its active limit, while ad_50 remains ineligible due to pending outcomes.",
+   "exclusions": [
+    {
+     "ad_id": "ad_50",
+     "scope_id": "scope_622",
+     "reason": "Pending outcomes; fails the requirement of 11 confirmed outcomes for unproven options.",
+     "source_id": "delivery_1262"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_622"
+     },
+     "allocation_usd": 62
+    }
+   ],
+   "unallocated": 63,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_50",
+     "scope_622"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "ad_limit_121"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:29:26",
+ "packet_chars": 21622,
+ "llm_raw": "{\n  \"reading\": \"The request asks to commit $125, but only $62 can be allocated to the single eligible, proven ad (ad_51) due to its active limit, while ad_50 remains ineligible due to pending outcomes.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_50\",\n      \"scope_id\": \"scope_622\",\n      \"reason\": \"Pending outcomes; fails the requirement of 11 confirmed outcomes for unproven options.\",\n      \"source_id\": \"delivery_1262\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_559\",\n      \"detail\": \"Request for $125 allocation.\"\n    },\n    {\n      \"source_id\": \"delivery_1263\",\n      \"detail\": \"ad_51 has 13 confirmed outcomes and 5.68% secondary rate, meeting the <=8% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1262\",\n      \"detail\": \"ad_50 has pending outcomes (reported 2026-12-13, settles 2026-12-20).\"\n    },\n    {\n      \"source_id\": \"ad_limit_121\",\n      \"detail\": \"ad_51 active limit is $62.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_622\",\n      \"outcomes_per_100_usd\": 11.3\n    }\n  ],\n  \"answers\": [\n    \"We can commit $62 to ad_51, but the remaining $63 cannot be allocated because ad_50 lacks the required 11 confirmed outcomes and ad_51 has reached its active limit.\"\n  ],\n  \"rationale\": \"ad_51 is the only ad with confirmed outcomes (13) meeting the secondary metric limit, but it is capped at $62. ad_50 is excluded because its outcomes are pending, failing the requirement for 11 confirmed outcomes. No other eligible ads exist in this scope.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7963,
+  "output_tokens": 561,
+  "thinking_tokens": 1519,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

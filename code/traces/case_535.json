@@ -1,0 +1,140 @@
+{
+ "case_id": "case_535",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-15",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_14",
+   "chars": 667
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_605",
+     "eligible": 1,
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_63",
+     "scope_605"
+    ],
+    [
+     "ad_64",
+     "scope_605"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_118"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ],
+   "described": [
+    "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "media/draftkings/football-season-app-1321092556798997.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_605"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5458,
+   "output_tokens": 680,
+   "reading": "The request asks to allocate $140 to the best-performing ad in scope_605, respecting the active ad limit on ad_64 and the secondary metric constraint.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_64",
+     "scope_id": "scope_605",
+     "max_usd": 70,
+     "reason": "Active ad limit of $70 per delivery line effective 2026-09-14.",
+     "source_id": "delivery_1236"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_63",
+     "scope": {
+      "scope_id": "scope_605"
+     },
+     "allocation_usd": 140
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_64|scope_605": 70.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:10",
+ "packet_chars": 11949,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $140 to the best-performing ad in scope_605, respecting the active ad limit on ad_64 and the secondary metric constraint.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_64\",\n      \"scope_id\": \"scope_605\",\n      \"max_usd\": 70,\n      \"reason\": \"Active ad limit of $70 per delivery line effective 2026-09-14.\",\n      \"source_id\": \"delivery_1236\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_535\",\n      \"detail\": \"Request for $140 allocation with success_event=eligible_attributed_first_app_open and secondary_metric=install_eligibility_rejection_rate <= 5%.\"\n    },\n    {\n      \"source_id\": \"scope_605\",\n      \"detail\": \"Scope cap is $140; ad_64 has an active limit of $70.\"\n    },\n    {\n      \"source_id\": \"delivery_1235\",\n      \"detail\": \"ad_63 performance: 21 outcomes, primary cost 4.72, secondary 2.31% (meets <=5%).\"\n    },\n    {\n      \"source_id\": \"delivery_1236\",\n      \"detail\": \"ad_64 performance: 12 outcomes, primary cost 8.26, secondary 2.0% (meets <=5%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope_id\": \"scope_605\",\n      \"cost_per_outcome_usd\": 4.72\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope_id\": \"scope_605\",\n      \"cost_per_outcome_usd\": 8.26\n    }\n  ],\n  \"answers\": [\n    \"Yes, we can commit the $140 budget by allocating $70 to ad_64 (the limit) and the remaining $70 to ad_63, which is the more efficient performer.\"\n  ],\n  \"rationale\": \"ad_63 is the most efficient ad with a cost per outcome of $4.72, while ad_64 is limited to $70 by an active ad limit. We fund ad_64 up to its $70 cap and allocate the remaining $70 of the $140 budget to ad_63. Both ads meet the secondary metric requirement of <=5% rejection rate.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5458,
+  "output_tokens": 680,
+  "thinking_tokens": 126,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

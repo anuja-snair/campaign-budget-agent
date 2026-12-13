@@ -1,0 +1,38 @@
+{
+ "summary": "An ad creative showing two models posing in a retro-styled room wearing Puma apparel and sneakers, with the Puma logo in the top left corner.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "model",
+   "action": "standing in the background wearing a dark top and red plaid skirt"
+  },
+  {
+   "count": 1,
+   "apparent_role": "model",
+   "action": "sitting on a speaker in the foreground wearing a patterned tracksuit and red sneakers, wearing a cap"
+  }
+ ],
+ "objects": [
+  "one boombox",
+  "one electric fan",
+  "one metal utility cart",
+  "two framed posters",
+  "two small wall art prints"
+ ],
+ "setting": "A vintage-looking room with textured beige walls, wooden table, and concrete floor.",
+ "text_in_creative": [],
+ "cta_on_screen": null,
+ "notable_details": "Puma logo is visible in the top left corner. The image features a retro lifestyle aesthetic with two models showcasing clothing and footwear.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1522,
+  "output_tokens": 287,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/puma/app-early-access-1829335934289583.jpg",
+ "kind": "image",
+ "duration_s": null
+}

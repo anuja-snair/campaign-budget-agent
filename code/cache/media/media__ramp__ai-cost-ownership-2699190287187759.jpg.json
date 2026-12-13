@@ -1,0 +1,35 @@
+{
+ "summary": "An ad image for Ramp featuring software UI elements displaying AI costs, spend analytics, and token consumption.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one main UI card showing '$884K spent this week'",
+  "two smaller UI overlay cards showing 'Opus 4.6 Highest spend' and '984M Total tokens consumed'"
+ ],
+ "setting": "Blurred green gradient background.",
+ "text_in_creative": [
+  "ramp",
+  "AI costs. Clearer ownership.",
+  "See spend by team, project or key where available.",
+  "$884K spent this week",
+  "Claude Opus 4.6",
+  "$598,400",
+  "Opus 4.6",
+  "Highest spend",
+  "984M",
+  "Total tokens consumed"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Clean B2B SaaS aesthetic with a minimalist dark green and white color scheme. Highlights AI spending metrics like 'Claude Opus 4.6' and token usage.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1491,
+  "output_tokens": 281,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+ "kind": "image",
+ "duration_s": null
+}

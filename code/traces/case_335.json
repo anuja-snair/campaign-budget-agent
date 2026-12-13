@@ -1,0 +1,161 @@
+{
+ "case_id": "case_335",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-14",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_852",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_853",
+     "eligible": 1,
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_34",
+     "scope_853"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_283",
+    "ad-limit_285"
+   ],
+   "ignored": [
+    "ad-limit_282",
+    "ad-limit_284"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_853"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11898,
+   "output_tokens": 644,
+   "reading": "The question asks for the additional spend we can use for retained eligible case orders before the next operating cutoff, respecting the budget of $150 and success criteria.",
+   "exclusions": [
+    {
+     "ad_id": "ad_33",
+     "scope_id": "scope_852",
+     "reason": "Active ad limit caps spend at $0 with 0 remaining capacity.",
+     "source_id": "ad-limit_283"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_853"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_33",
+     "scope_852"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 33316,
+ "llm_raw": "{\n  \"reading\": \"The question asks for the additional spend we can use for retained eligible case orders before the next operating cutoff, respecting the budget of $150 and success criteria.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_33\",\n      \"scope_id\": \"scope_852\",\n      \"reason\": \"Active ad limit caps spend at $0 with 0 remaining capacity.\",\n      \"source_id\": \"ad-limit_283\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_335\",\n      \"detail\": \"Request budget of $150 and success criteria for retained eligible Stack Leatherette case orders with return rate <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_852\",\n      \"detail\": \"Scope 852 in Mumbai has an active ad limit of $0 for ad_33.\"\n    },\n    {\n      \"source_id\": \"ad-limit_283\",\n      \"detail\": \"Ad limit for ad_33 at scope_852 sets max spend to $0 (effective 2026-05-13).\"\n    },\n    {\n      \"source_id\": \"scope_853\",\n      \"detail\": \"Scope 853 in Delhi NCR has an active ad limit of $75 for ad_34.\"\n    },\n    {\n      \"source_id\": \"ad-limit_285\",\n      \"detail\": \"Ad limit for ad_34 at scope_853 sets max spend to $75 (effective 2026-05-13).\"\n    },\n    {\n      \"source_id\": \"delivery_1620\",\n      \"detail\": \"Ad 34 delivery report shows spend of $530.74, outcomes of 77, and secondary return rate of 7.14% (35/490), meeting the <=10% limit.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can fund an additional $75 for ad_34 in scope_853 before the next operating cutoff.\"\n  ],\n  \"rationale\": \"We fund ad_34 in scope_853 up to its active limit of $75, which meets the secondary return rate limit of 7.14% against the 10% threshold. Ad_33 in scope_852 is excluded due to an active ad limit cap of $0. The remaining budget of $75 stays unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11898,
+  "output_tokens": 644,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

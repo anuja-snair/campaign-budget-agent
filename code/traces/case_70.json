@@ -1,0 +1,132 @@
+{
+ "case_id": "case_70",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-09-23",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_20",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_351",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_92",
+     "scope_351"
+    ],
+    [
+     "ad_93",
+     "scope_351"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_73"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ],
+   "described": [
+    "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "media/nike/air-monarch-work-3422506447952881.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_351"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5079,
+   "output_tokens": 613,
+   "reading": "The user asks whether we can commit the remaining $125 budget today for retained eligible Air Monarch IV orders. We fund the best performing eligible ad (ad_92) in scope_351 up to the budget limit.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_92",
+     "scope": {
+      "scope_id": "scope_351"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 10428,
+ "llm_raw": "{\n  \"reading\": \"The user asks whether we can commit the remaining $125 budget today for retained eligible Air Monarch IV orders. We fund the best performing eligible ad (ad_92) in scope_351 up to the budget limit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_70\", \"detail\": \"Request for committing the last $125 budget for retained eligible Air Monarch IV orders under case_70.\"},\n    {\"source_id\": \"scope_351\", \"detail\": \"Eligible scope in US California for Air Monarch IV visitors opening size guide, supporting ad_92 and ad_93.\"},\n    {\"source_id\": \"delivery_846\", \"detail\": \"ad_92 delivery on 2026-09-12 with spend $79.45, 19 outcomes (outcome-report_1703), and secondary return rate 7.89% (secondary-report_915).\"},\n    {\"source_id\": \"delivery_847\", \"detail\": \"ad_93 delivery on 2026-09-12 with spend $79.45, 10 outcomes (outcome-report_1701), and secondary return rate 7.69% (secondary-report_916).\"},\n    {\"source_id\": \"ad_92\", \"detail\": \"Ad variant 92 confirmed primary cost per outcome 4.18 and secondary return rate 7.89% meeting <=10% limit.\"},\n    {\"source_id\": \"ad_93\", \"detail\": \"Ad variant 93 confirmed primary cost per outcome 7.95 and secondary return rate 7.69% meeting <=10% limit with active cap $62.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Yes, we can commit the $125 budget today to ad_92 in scope_351, which has a confirmed cost per retained order of $4.18 and a 7.89% return rate.\"\n  ],\n  \"rationale\": \"We fund ad_92 in scope_351 with the full $125 budget because it has a lower cost per outcome ($4.18) than ad_93 and fully meets the secondary return rate limit of 10% (at 7.89%). ad_93 is restricted by its $62 active cap and higher cost per outcome ($7.95).\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5079,
+  "output_tokens": 613,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

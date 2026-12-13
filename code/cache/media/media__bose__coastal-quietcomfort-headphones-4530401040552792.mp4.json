@@ -1,0 +1,75 @@
+{
+ "summary": "This video ad introduces the Bose Coastal Limited-Edition Collection, highlighting the QuietComfort Headphones (2nd Gen) in a light blue colorway worn by a model in denim against a blue studio background.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "A studio product display showing the light blue QuietComfort headphones resting next to a stack of earbud cases from the Coastal Limited-Edition Collection on a reflective surface.",
+   "on_screen_text": "BOSE\nCOASTAL\nLIMITED-EDITION COLLECTION"
+  },
+  {
+   "start": "00:02",
+   "end": "00:06",
+   "visual": "A young woman wearing full denim and the light blue Bose headphones dances playfully against a solid blue background.",
+   "on_screen_text": "BOSE\nSoak up epic sound"
+  },
+  {
+   "start": "00:06",
+   "end": "00:08",
+   "visual": "Close-up of the woman adjusting her denim jacket collar while looking at the camera wearing the headphones.",
+   "on_screen_text": "BOSE\nQuietComfort\nHeadphones (2nd Gen)"
+  },
+  {
+   "start": "00:08",
+   "end": "00:09",
+   "visual": "Still product shot of the light blue QuietComfort headphones placed over folded blue denim jeans.",
+   "on_screen_text": "BOSE"
+  },
+  {
+   "start": "00:09",
+   "end": "00:13",
+   "visual": "Profile close-up of the woman enjoying music with her eyes closed, hair blowing slightly, with the Bose logo animating across the center.",
+   "on_screen_text": "BOSE"
+  }
+ ],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "Model",
+   "action": "Wearing the light blue Bose headphones, dancing and posing in a denim outfit against a blue backdrop."
+  }
+ ],
+ "objects": [
+  {
+   "name": "Bose QuietComfort Headphones (2nd Gen)",
+   "count": 1
+  },
+  {
+   "name": "Bose earbud cases",
+   "count": 3
+  },
+  {
+   "name": "Bose open earbuds",
+   "count": 2
+  },
+  {
+   "name": "Denim jeans",
+   "count": 1
+  }
+ ],
+ "setting": "Studio setting with a light-to-medium blue gradient and solid blue backdrop.",
+ "text_in_creative": "BOSE\nCOASTAL\nLIMITED-EDITION COLLECTION\nSoak up epic sound\nQuietComfort\nHeadphones (2nd Gen)",
+ "cta_on_screen": null,
+ "notable_details": "Features the 'Coastal' limited-edition colorway (light sky blue with subtle orange/cream accents on the earbuds). All styling matches the denim/blue aesthetic.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 14480,
+  "output_tokens": 736,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+ "kind": "video",
+ "duration_s": 13.14
+}

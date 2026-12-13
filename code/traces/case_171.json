@@ -1,0 +1,165 @@
+{
+ "case_id": "case_171",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1151",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_1152",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_67",
+     "scope_1151"
+    ],
+    [
+     "ad_68",
+     "scope_1151"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1151"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5742,
+   "output_tokens": 614,
+   "reading": "The question asks which existing ad to fund under the placement review and whether retailer availability should appear before the festive montage. Placement approval requires the shipped creative to use weekend retailer availability multipack video.",
+   "exclusions": [
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1151",
+     "reason": "Does not meet the placement requirement to show weekend retailer availability before the festive montage; copy and timeline lack retailer availability focus.",
+     "source_id": "case_171"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:exclusion_review",
+   "reviewed": 1,
+   "overturned": [
+    [
+     "ad_68",
+     "scope_1151"
+    ]
+   ],
+   "reviews": [
+    {
+     "ad_id": "ad_68",
+     "scope_id": "scope_1151",
+     "verdict": "reject",
+     "evidence": "The ad copy explicitly mentions 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer', which satisfies the requirement for weekend retailer availability. The video content aligns with the festive theme required.",
+     "required_change": ""
+    }
+   ]
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_67",
+     "scope": {
+      "scope_id": "scope_1151"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:55",
+ "packet_chars": 12426,
+ "llm_raw": "{\n  \"reading\": \"The question asks which existing ad to fund under the placement review and whether retailer availability should appear before the festive montage. Placement approval requires the shipped creative to use weekend retailer availability multipack video.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_68\",\n      \"scope_id\": \"scope_1151\",\n      \"reason\": \"Does not meet the placement requirement to show weekend retailer availability before the festive montage; copy and timeline lack retailer availability focus.\",\n      \"source_id\": \"case_171\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"timeline\",\n      \"proposed_change\": \"Place weekend retailer availability before the festive montage.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"Placement approval requires the shipped creative to use weekend retailer availability multipack video first.\",\n      \"source_id\": \"case_171\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_171\",\n      \"detail\": \"Request for case_171, budget $145, success_event fulfilled_featured_multipack_order, secondary_metric stock_related_cancellation_rate <= 8%\"\n    },\n    {\n      \"source_id\": \"scope_1151\",\n      \"detail\": \"Eligible scope with scope_cap $145\"\n    },\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"ad_67 in scope_1151 has spend $546.98, outcomes 119, primary 4.6, secondary 5.0%\"\n    },\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"ad_68 in scope_1151 has spend $546.98, outcomes 119, primary 4.6, secondary 6.0%\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Fund ad_67 in scope_1151.\",\n    \"Retailer availability should appear before the festive montage.\"\n  ],\n  \"rationale\": \"Fund ad_67 in scope_1151 because it meets eligibility, primary, and secondary criteria within the budget cap. Ad_68 is excluded due to failing the creative placement requirement regarding retailer availability timing.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to fund ads in the Greater London placement, specifically addressing a requirement for weekend retailer availability and the sequencing of the festive montage.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update to include 'weekend' availability: 'Picking up drinks for the weekend? Look for the featured Red Bull multipack at a participating retailer.'\",\n      \"reference\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\n      \"reason\": \"Placement approval requires explicit mention of weekend retailer availability.\",\n      \"source_id\": \"case_171\"\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"timeline\",\n      \"proposed_change\": \"Move retailer availability text/visual to the start (00:00–00:03) before the festive montage.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Prioritizing retailer availability ensures the core requirement is communicated immediately.\",\n      \"source_id\": \"ad_67\"\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"timeline\",\n      \"proposed_change\": \"Move retailer availability text/visual to the start (00:00–00:03) before the festive montage.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Prioritizing retailer availability ensures the core requirement is communicated immediately.\",\n      \"source_id\": \"ad_68\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_171\",\n      \"detail\": \"Budget of $145 for scope_1151; success event is fulfilled_featured_multipack_order; secondary metric is stock_related_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"delivery_2058\",\n      \"detail\": \"ad_67 in scope_1151: 119 outcomes, 5.0% cancellation rate (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"delivery_2059\",\n      \"detail\": \"ad_68 in scope_1151: 119 outcomes, 6.0% cancellation rate (meets <=8%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4325\",\n      \"detail\": \"Confirmed 119 outcomes for ad_67.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2113\",\n      \"detail\": \"Confirmed 5.0% cancellation rate for ad_67.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4327\",\n      \"detail\": \"Confirmed 119 outcomes for ad_68.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2114\",\n      \"detail\": \"Confirmed 6.0% cancellation rate for ad_68.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1151\",\n      \"cancellation_rate_pct\": 5.0,\n      \"cushion_to_limit_pp\": 3.0\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_1151\",\n      \"cancellation_rate_pct\": 6.0,\n      \"cushion_to_limit_pp\": 2.0\n    }\n  ],\n  \"answers\": [\n    \"Both ad_67 and ad_68 are eligible for funding in scope_1151 as they meet the secondary metric limit of <=8%.\",\n    \"Retailer availability should appear before the festive montage to ensure the required information is prioritized for the viewer.\"\n  ],\n  \"rationale\": \"Both ad_67 and ad_68 are funded as they meet all eligibility and secondary metric requirements. While ad_68 already satisfies the weekend availability requirement, ad_67 requires a copy update to include 'weekend'. Moving the retailer availability information to the start of both videos ensures compliance with placement approval requirements and improves clarity for the viewer.\"\n}",
+ "seconds": 44.9,
+ "used_model": true,
+ "usage": {
+  "calls": 3,
+  "input_tokens": 25912,
+  "output_tokens": 1793,
+  "thinking_tokens": 2577,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

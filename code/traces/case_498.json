@@ -1,0 +1,138 @@
+{
+ "case_id": "case_498",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_15",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_583",
+     "eligible": 1,
+     "cap": 145.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_68",
+     "scope_583"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_115"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ],
+   "described": [
+    "media/red-bull/festive-plans-1-1141689365129194.mp4",
+    "media/red-bull/festive-plans-2-4732549503647523.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_583"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5442,
+   "output_tokens": 601,
+   "reading": "The request asks to allocate $145, but the only eligible scope (scope_583) has an active ad limit of $72 on the only qualifying ad (ad_68), and no other ads qualify.",
+   "exclusions": [
+    {
+     "ad_id": "ad_67",
+     "scope_id": "scope_583",
+     "reason": "Primary outcome report is pending; cannot confirm performance.",
+     "source_id": "delivery_1201"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_68",
+     "scope": {
+      "scope_id": "scope_583"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_67",
+     "scope_583"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:46",
+ "packet_chars": 11773,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $145, but the only eligible scope (scope_583) has an active ad limit of $72 on the only qualifying ad (ad_68), and no other ads qualify.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_67\",\n      \"scope_id\": \"scope_583\",\n      \"reason\": \"Primary outcome report is pending; cannot confirm performance.\",\n      \"source_id\": \"delivery_1201\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_498\",\n      \"detail\": \"Request for $145 budget allocation with success_event=fulfilled_featured_multipack_order and secondary_metric=stock_related_cancellation_rate <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_583\",\n      \"detail\": \"Scope cap is $145; ad_68 has an active limit of $72 (effective 2026-12-15).\"\n    },\n    {\n      \"source_id\": \"delivery_1201\",\n      \"detail\": \"ad_67 outcome report is PENDING (reported 2026-12-13, settles 2026-12-20), preventing qualification.\"\n    },\n    {\n      \"source_id\": \"delivery_1202\",\n      \"detail\": \"ad_68 has 13 confirmed outcomes and 5.41% cancellation rate, meeting the <=8% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_583\",\n      \"outcomes_per_100_usd\": 11.63\n    }\n  ],\n  \"answers\": [\n    \"We cannot commit the full $145 because the only qualified ad (ad_68) is capped at $72, and ad_67 lacks confirmed outcomes.\"\n  ],\n  \"rationale\": \"Only ad_68 qualifies for funding as it has confirmed outcomes and meets the secondary metric limit. Ad_67 is excluded because its outcome report is pending. The active ad limit of $72 on ad_68 prevents further spending in this scope, leaving $73 unallocated.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5442,
+  "output_tokens": 601,
+  "thinking_tokens": 116,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

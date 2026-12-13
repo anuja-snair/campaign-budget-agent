@@ -1,0 +1,157 @@
+{
+ "case_id": "case_11",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-07",
+   "budget": 200.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_10",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_17",
+     "eligible": 1,
+     "cap": 78.0
+    },
+    {
+     "scope_id": "scope_21",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_44",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_96",
+     "eligible": 1,
+     "cap": 66.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 16,
+   "candidates": 16,
+   "qualifying": [
+    [
+     "ad_47",
+     "scope_17"
+    ],
+    [
+     "ad_48",
+     "scope_96"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ],
+   "described": [
+    "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "media/nvidia/ai-factory-roi-1124811817134233.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_17"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_48",
+     "scope": {
+      "scope_id": "scope_96"
+     },
+     "allocation_usd": 66
+    }
+   ],
+   "unallocated": 56
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 8147,
+   "output_tokens": 561,
+   "reading": "The request asks to compute the percentage-point gap for the volume leader in the Northeast lead brief, and then fund qualifying Northeast and West Coast placements with the strongest cost evidence. The trap is to use pending or after-cutoff delivery reports.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_47",
+     "scope": {
+      "scope_id": "scope_17"
+     },
+     "allocation_usd": 78
+    },
+    {
+     "ad_variant_id": "ad_48",
+     "scope": {
+      "scope_id": "scope_96"
+     },
+     "allocation_usd": 66
+    }
+   ],
+   "unallocated": 56,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:06:43",
+ "packet_chars": 17249,
+ "llm_raw": "{\n  \"reading\": \"The request asks to compute the percentage-point gap for the volume leader in the Northeast lead brief, and then fund qualifying Northeast and West Coast placements with the strongest cost evidence. The trap is to use pending or after-cutoff delivery reports.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_11\", \"detail\": \"Request for NVIDIA campaign 10 with budget $200.0, success_event=unique_confirmed_ai_factory_guide_download, secondary_metric=ai_factory_guide_delivery_success_rate >= 92%\"},\n    {\"source_id\": \"scope_17\", \"detail\": \"Northeast scope cap is $78; ad_47 qualifies with 93.75% delivery success rate (15/16), ad_46 is pending secondary report\"},\n    {\"source_id\": \"scope_96\", \"detail\": \"West Coast scope cap is $66; ad_48 qualifies with 94.12% delivery success rate (16/17)\"},\n    {\"source_id\": \"secondary-report_189\", \"detail\": \"ad_47 in scope_17 secondary success rate is 15/16 = 93.75%\"},\n    {\"source_id\": \"secondary-report_198\", \"detail\": \"ad_48 in scope_96 secondary success rate is 16/17 = 94.12%\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"The Northeast volume leader is ad_48 with 20 outcomes, whose secondary delivery success rate is 80.0%, creating a 12.0 percentage-point gap below the 92% floor.\",\n    \"Fund ad_47 in scope_17 with $78 and ad_48 in scope_96 with $66, leaving $56 unallocated.\"\n  ],\n  \"rationale\": \"Funded the qualifying ads meeting the >=92% delivery success floor in the eligible Northeast (ad_47 at $78) and West Coast (ad_48 at $66) scopes. Ad_48 in the Northeast and ad_49 in both scopes failed the secondary delivery success rate or had pending reports.\"\n}",
+ "seconds": 21.92,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8147,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

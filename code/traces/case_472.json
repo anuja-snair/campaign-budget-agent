@@ -1,0 +1,157 @@
+{
+ "case_id": "case_472",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-17",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_949",
+     "eligible": 1,
+     "cap": 62.0
+    },
+    {
+     "scope_id": "scope_950",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_949"
+    ],
+    [
+     "ad_51",
+     "scope_949"
+    ],
+    [
+     "ad_51",
+     "scope_950"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_368",
+    "ad-limit_369"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_949"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_950"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8419,
+   "output_tokens": 856,
+   "reading": "The request asks to fund the best-performing creative based on net contribution from retained playset orders, respecting the secondary metric limit of 8% late gift delivery rate. The default plan already correctly identifies the top-performing ad (ad_51) and allocates the available budget within the scope caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_949"
+     },
+     "allocation_usd": 62
+    },
+    {
+     "ad_variant_id": "ad_51",
+     "scope": {
+      "scope_id": "scope_950"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 28,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:27:37",
+ "packet_chars": 22637,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the best-performing creative based on net contribution from retained playset orders, respecting the secondary metric limit of 8% late gift delivery rate. The default plan already correctly identifies the top-performing ad (ad_51) and allocates the available budget within the scope caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_472\", \"detail\": \"Request for net contribution optimization with secondary metric limit of 8% late gift delivery rate.\"},\n    {\"source_id\": \"scope_949\", \"detail\": \"Scope cap is $62. Ad_51 qualifies with 5.45% late delivery rate (<=8%) and $4230.4 primary value.\"},\n    {\"source_id\": \"scope_950\", \"detail\": \"Scope cap is $35. Ad_51 qualifies with 5.43% late delivery rate (<=8%) and $2323.84 primary value.\"},\n    {\"source_id\": \"delivery_1766\", \"detail\": \"Ad_50 in scope_949: 5.88% late delivery rate, 136 outcomes.\"},\n    {\"source_id\": \"delivery_1767\", \"detail\": \"Ad_51 in scope_949: 5.45% late delivery rate, 184 outcomes.\"},\n    {\"source_id\": \"delivery_1768\", \"detail\": \"Ad_51 in scope_950: 5.43% late delivery rate, 112 outcomes.\"},\n    {\"source_id\": \"ad-limit_368\", \"detail\": \"Ad_50 capped at $62 in scope_949.\"},\n    {\"source_id\": \"ad-limit_369\", \"detail\": \"Ad_51 capped at $62 in scope_949.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_949\", \"outcomes_per_100_usd\": 33.24},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_950\", \"outcomes_per_100_usd\": 19.04},\n    {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_949\", \"outcomes_per_100_usd\": 24.57}\n  ],\n  \"answers\": [\n    \"Fund ad_51 in scope_949 with $62 and in scope_950 with $35, totaling $97 of the $125 budget.\",\n    \"Ad_51 is the preferred creative as it delivers higher outcomes per $100 (33.24 in scope_949) compared to ad_50 (24.57 in scope_949) while maintaining a safe late gift delivery rate.\"\n  ],\n  \"rationale\": \"Ad_51 is the top performer across all eligible scopes, delivering more outcomes per dollar than ad_50 while remaining well under the 8% late gift delivery limit. We allocate the full scope caps for ad_51 in both scope_949 and scope_950. Ad_50 is excluded from further funding because it is less efficient than ad_51 in the same scope. The remaining $28 of the budget is unallocated as no other eligible, high-performing opportunities exist.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8419,
+  "output_tokens": 856,
+  "thinking_tokens": 105,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_317",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-03-14",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_06",
+   "chars": 1081
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_148",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_149",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_28",
+     "scope_148"
+    ],
+    [
+     "ad_151",
+     "scope_148"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_317",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ],
+   "described": [
+    "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "media/att/bring-your-phone-video-1001434886017838.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_151",
+     "scope": {
+      "scope_id": "scope_148"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 9035,
+   "output_tokens": 1073,
+   "reading": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. We evaluate ad_151 and ad_28 in scope_148, respecting eligibility and secondary metric thresholds.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_151",
+     "scope": {
+      "scope_id": "scope_148"
+     },
+     "allocation_usd": 145
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:35",
+ "packet_chars": 24584,
+ "llm_raw": "{\n  \"reading\": \"The account team credits a single creative edit for the improvement in households with four active lines and completed ports. We evaluate ad_151 and ad_28 in scope_148, respecting eligibility and secondary metric thresholds.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Use the opening line 'Check all four devices before you start switching your household.' across eligible placements.\",\n      \"reference\": \"Check all four devices before you start switching your household.\",\n      \"reason\": \"This edit correlates with a significantly lower cost per outcome ($4.40 vs $9.15 for control ad_28) while meeting the secondary failure rate limit.\",\n      \"source_id\": \"ab-test_317\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_317\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening line of ad copy\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform\", \"placement\", \"delivery dates\", \"media asset\", \"offer\", \"CTA label\", \"total arm spend\"],\n      \"finding\": \"Arm A (ad_28) spent $475.56, achieved 52 outcomes at primary value 9.15, secondary rate 8.57% (24/280, confirmed, meets <=10.0). Arm B (ad_151) spent $475.56, achieved 108 outcomes at primary value 4.40, secondary rate 8.73% (44/504, confirmed, meets <=10.0). Both arms meet the limit; Arm B isolates the copy change and substantially improves primary performance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_317\", \"detail\": \"Request parameters for case_317 with budget $145, success event four_distinct_lines_active_and_ports_complete, secondary metric number_transfer_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_148\", \"detail\": \"Eligible scope in Dallas-Fort Worth with scope_cap=$145\"},\n    {\"source_id\": \"delivery_555\", \"detail\": \"ad_28 spend $475.56, outcomes=52, primary=9.15, secondary=8.57%\"},\n    {\"source_id\": \"delivery_556\", \"detail\": \"ad_151 spend $475.56, outcomes=108, primary=4.40, secondary=8.73%\"},\n    {\"source_id\": \"secondary-report_645\", \"detail\": \"ad_28 secondary failure rate 24/280=8.57%\"},\n    {\"source_id\": \"secondary-report_646\", \"detail\": \"ad_151 secondary failure rate 44/504=8.73%\"},\n    {\"source_id\": \"ab-test_317\", \"detail\": \"Completed A/B test isolating the copy change between ad_28 and ad_151\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_151\", \"scope_id\": \"scope_148\", \"outcomes_per_100_usd\": 22.71},\n    {\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_148\", \"outcomes_per_100_usd\": 10.93}\n  ],\n  \"answers\": [\n    \"We can claim 108 qualifying households from the test delivery of ad_151 in scope_148 at a primary cost of $4.40 per outcome.\",\n    \"We can repeat the winning creative edit ('Check all four devices before you start switching your household.') in eligible mobile placements targeting households with four unlocked phones.\"\n  ],\n  \"rationale\": \"Ad_151 is funded in scope_148 up to the scope cap of $145 because it meets eligibility and secondary rate limits with a superior cost per outcome of $4.40. Ad_28 is rejected due to a higher cost per outcome of $9.15. Unsupported scopes and ineligible ads remain unfunded.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 9035,
+  "output_tokens": 1073,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

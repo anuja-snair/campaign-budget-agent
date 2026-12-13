@@ -1,0 +1,129 @@
+{
+ "case_id": "case_532",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-16",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_02",
+   "chars": 904
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1441",
+     "eligible": 1,
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": []
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 4
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ],
+   "described": [
+    "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+    "media/target/airpods-max-product-still-1136690552479592.jpg",
+    "media/target/airpods-max-sound-waves-3648227128660176.jpg",
+    "media/target/apple-holiday-assortment-1332346628909092.jpg",
+    "media/target/apple-watch-series-12-1413050974101019.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [],
+   "unallocated": 125
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5340,
+   "output_tokens": 631,
+   "reading": "The request asks to allocate a $125 budget to maximize net value, using specific contribution values per unit for ad_09 and ad_11 to determine the lead product.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {
+    "ad_09": 18,
+    "ad_11": 25
+   }
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_11",
+     "scope": {
+      "scope_id": "scope_1441"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {
+    "ad_09": 18.0,
+    "ad_11": 25.0
+   }
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:29:09",
+ "packet_chars": 11869,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate a $125 budget to maximize net value, using specific contribution values per unit for ad_09 and ad_11 to determine the lead product.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_09\": 18,\n    \"ad_11\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_532\",\n      \"detail\": \"Request for $125 budget allocation to maximize net value with specific contribution values of $18 for ad_09 and $25 for ad_11.\"\n    },\n    {\n      \"source_id\": \"scope_1441\",\n      \"detail\": \"Scope cap is $125; both ad_09 and ad_11 are eligible.\"\n    },\n    {\n      \"source_id\": \"delivery_2449\",\n      \"detail\": \"Ad 09 performance: 240 outcomes, 3.61% secondary rate (meets <=6% limit).\"\n    },\n    {\n      \"source_id\": \"delivery_2450\",\n      \"detail\": \"Ad 11 performance: 192 outcomes, 3.85% secondary rate (meets <=6% limit).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1441\",\n      \"net_value_per_100_usd\": 342.36\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1441\",\n      \"net_value_per_100_usd\": 380.50\n    }\n  ],\n  \"answers\": [\n    \"Ad 11 should lead the allocation because it generates a higher net value per dollar spent ($380.50 per $100) compared to Ad 09 ($342.36 per $100).\"\n  ],\n  \"rationale\": \"Ad 11 is selected because it yields a higher net value per dollar spent ($380.50 per $100) compared to Ad 09 ($342.36 per $100). Both ads meet the secondary metric requirement of a late fulfillment rate <= 6%. The $125 budget will be allocated to Ad 11 in scope_1441 to maximize the campaign's net contribution.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The request asks to allocate a $125 budget to maximize net value, using specific signed contribution values per unit for ad_09 and ad_11. The trap is to ensure the secondary metric (late fulfillment rate) remains within the 6% limit while ranking by the provided net value per unit.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {\n    \"ad_09\": 18,\n    \"ad_11\": 25\n  },\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_532\",\n      \"detail\": \"Request for $125 budget allocation to maximize net value with success event net_fulfilled_featured_apple_unit and secondary metric late_gift_fulfillment_rate <= 6%.\"\n    },\n    {\n      \"source_id\": \"scope_1441\",\n      \"detail\": \"Scope cap is $125. Both ad_09 and ad_11 are eligible.\"\n    },\n    {\n      \"source_id\": \"delivery_2449\",\n      \"detail\": \"ad_09 performance: 240 outcomes, 3.61% late fulfillment rate (33/913), meets <=6% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_2450\",\n      \"detail\": \"ad_11 performance: 192 outcomes, 3.85% late fulfillment rate (24/624), meets <=6% limit.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1441\",\n      \"net_value_per_unit_usd\": 18,\n      \"total_net_value_potential\": 4320\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1441\",\n      \"net_value_per_unit_usd\": 25,\n      \"total_net_value_potential\": 4800\n    }\n  ],\n  \"answers\": [\n    \"ad_11 should lead the allocation because it offers a higher signed contribution of $25 per unit compared to $18 for ad_09.\",\n    \"The $125 block is fully allocated to ad_11 in scope_1441, as it provides the highest potential net value while maintaining a late fulfillment rate of 3.85%, well within the 6% limit.\"\n  ],\n  \"rationale\": \"Both ads are eligible and meet the secondary metric limit. ad_11 is selected because its signed contribution of $25 per unit exceeds ad_09's $18, maximizing the net value for the $125 budget. ad_09 is rejected for this specific block as it is less efficient under the provided net value criteria.\"\n}",
+ "seconds": 16.97,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 10849,
+  "output_tokens": 1344,
+  "thinking_tokens": 1241,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

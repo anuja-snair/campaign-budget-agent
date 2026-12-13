@@ -1,0 +1,140 @@
+{
+ "case_id": "case_298",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-13",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_477",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_34",
+     "scope_477"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_101"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_477"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11701,
+   "output_tokens": 514,
+   "reading": "The question asks if we can commit the remaining $75 of the $150 budget today. Only ad_34 qualifies because ad_33's primary outcome report is pending settlement.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_477"
+     },
+     "allocation_usd": 75
+    }
+   ],
+   "unallocated": 75,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:34",
+ "packet_chars": 32770,
+ "llm_raw": "{\n  \"reading\": \"The question asks if we can commit the remaining $75 of the $150 budget today. Only ad_34 qualifies because ad_33's primary outcome report is pending settlement.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_298\", \"detail\": \"Budget is $150, success event is retained_eligible_stack_case_order, secondary metric is eligible_case_return_rate <= 10%\"},\n    {\"source_id\": \"scope_477\", \"detail\": \"Eligible scope with ad_34 active limit $75\"},\n    {\"source_id\": \"ad-limit_101\", \"detail\": \"ad_34 max $75 limit in scope_477\"},\n    {\"source_id\": \"outcome-report_2151\", \"detail\": \"ad_34 has 13 confirmed outcomes\"},\n    {\"source_id\": \"secondary-report_1110\", \"detail\": \"ad_34 secondary return rate is 8.0% (8/100)\"},\n    {\"source_id\": \"outcome-report_2152\", \"detail\": \"ad_33 outcome report is PENDING, settling on 2026-05-16\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_477\", \"outcomes_per_100_usd\": 11.24}\n  ],\n  \"answers\": [\n    \"Yes, we can commit the remaining $75 to ad_34 in scope_477.\"\n  ],\n  \"rationale\": \"We fund ad_34 in scope_477 with $75 because it has a confirmed primary outcome count of 13 and a confirmed secondary return rate of 8.0%, which satisfies the <=10% limit. Ad_33 is rejected because its primary outcome report is pending until May 16, violating the requirement for confirmed outcomes.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 11701,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

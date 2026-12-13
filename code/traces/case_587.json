@@ -1,0 +1,148 @@
+{
+ "case_id": "case_587",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-11",
+   "budget": 135.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_13",
+   "chars": 703
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1350",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1351",
+     "eligible": 1,
+     "cap": 135.0
+    },
+    {
+     "scope_id": "scope_1352",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_58",
+     "scope_1351"
+    ],
+    [
+     "ad_61",
+     "scope_1351"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [],
+   "described": []
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1351"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4058,
+   "output_tokens": 694,
+   "reading": "The user asks if delivery_2335 is a usable benchmark, but that delivery has no outcome or secondary metric data, making it ineligible and unusable for benchmarking.",
+   "exclusions": [
+    {
+     "ad_id": null,
+     "scope_id": "scope_1350",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1350"
+    },
+    {
+     "ad_id": null,
+     "scope_id": "scope_1352",
+     "reason": "Scope is ineligible for this campaign.",
+     "source_id": "scope_1352"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_58",
+     "scope": {
+      "scope_id": "scope_1351"
+     },
+     "allocation_usd": 135
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    "scope_1352",
+    "scope_1350"
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:31:22",
+ "packet_chars": 6484,
+ "llm_raw": "{\n  \"reading\": \"The user asks if delivery_2335 is a usable benchmark, but that delivery has no outcome or secondary metric data, making it ineligible and unusable for benchmarking.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1350\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1350\"\n    },\n    {\n      \"ad_id\": null,\n      \"scope_id\": \"scope_1352\",\n      \"reason\": \"Scope is ineligible for this campaign.\",\n      \"source_id\": \"scope_1352\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_587\",\n      \"detail\": \"Request budget of $135 and success criteria.\"\n    },\n    {\n      \"source_id\": \"scope_1351\",\n      \"detail\": \"Eligible scope with $135 cap.\"\n    },\n    {\n      \"source_id\": \"delivery_2335\",\n      \"detail\": \"Ineligible delivery with no outcome or secondary metric reports.\"\n    },\n    {\n      \"source_id\": \"delivery_2332\",\n      \"detail\": \"ad_58 in scope_1351: cost $3.77 per outcome, secondary 10.42%.\"\n    },\n    {\n      \"source_id\": \"delivery_2333\",\n      \"detail\": \"ad_61 in scope_1351: cost $5.14 per outcome, secondary 9.8%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1351\",\n      \"cost_per_outcome_usd\": 3.77\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_1351\",\n      \"cost_per_outcome_usd\": 5.14\n    }\n  ],\n  \"answers\": [\n    \"Delivery 2335 is not a usable benchmark because it lacks outcome and secondary metric reports.\",\n    \"Spend the full $135 budget on ad_58 in scope_1351, as it is the most efficient eligible option.\"\n  ],\n  \"rationale\": \"ad_58 in scope_1351 is the most cost-efficient eligible option at $3.77 per outcome. delivery_2335 is ineligible and lacks performance data, so it cannot serve as a benchmark. ad_61 is also eligible but less cost-efficient at $5.14 per outcome.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4058,
+  "output_tokens": 694,
+  "thinking_tokens": 1054,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

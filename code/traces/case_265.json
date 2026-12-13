@@ -1,0 +1,171 @@
+{
+ "case_id": "case_265",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-14",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_07",
+   "chars": 681
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_808",
+     "eligible": 1,
+     "cap": 75.0
+    },
+    {
+     "scope_id": "scope_809",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_34",
+     "scope_808"
+    ],
+    [
+     "ad_33",
+     "scope_808"
+    ],
+    [
+     "ad_34",
+     "scope_809"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_239",
+    "ad-limit_238"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ],
+   "described": [
+    "media/dailyobjects/stack-leatherette-camera-control-1737526587462512.mp4",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg",
+    "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_808"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_809"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12154,
+   "output_tokens": 966,
+   "reading": "The question asks which creative version to fund, where, and how much, based on the performance deck and delivery results. The trap is relying on unverified deck rankings or ignoring scope caps and secondary metrics.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_33",
+     "scope": {
+      "scope_id": "scope_808"
+     },
+     "allocation_usd": 75
+    },
+    {
+     "ad_variant_id": "ad_34",
+     "scope": {
+      "scope_id": "scope_809"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 40,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:46",
+ "packet_chars": 33786,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative version to fund, where, and how much, based on the performance deck and delivery results. The trap is relying on unverified deck rankings or ignoring scope caps and secondary metrics.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_265\", \"detail\": \"Request for case_265 with $150 budget and success event retained_eligible_stack_case_order.\"},\n    {\"source_id\": \"scope_808\", \"detail\": \"Scope 808 in Mumbai with scope cap $75, eligible=True.\"},\n    {\"source_id\": \"scope_809\", \"detail\": \"Scope 809 in Delhi NCR with scope cap $35, eligible=True.\"},\n    {\"source_id\": \"delivery_1557\", \"detail\": \"Ad 34 in scope 808 on 2025-11-20: spend $554.58, outcomes 126, secondary 8.51%.\"},\n    {\"source_id\": \"delivery_1558\", \"detail\": \"Ad 33 in scope 808 on 2020-11-20 (2025-11-20): spend $554.58, outcomes 180, secondary 7.55%.\"},\n    {\"source_id\": \"delivery_1559\", \"detail\": \"Ad 34 in scope 809 on 2025-11-20: spend $589.23, outcomes 99, secondary 7.76%.\"},\n    {\"source_id\": \"outcome-report_3276\", \"detail\": \"Outcome report for ad 34 in scope 808 showing 126 outcomes.\"},\n    {\"source_id\": \"outcome-report_3278\", \"detail\": \"Outcome report for ad 33 in scope 808 showing 180 outcomes.\"},\n    {\"source_id\": \"outcome-report_3280\", \"detail\": \"Outcome report for ad 34 in scope 809 showing 99 outcomes.\"},\n    {\"source_id\": \"secondary-report_1626\", \"detail\": \"Secondary report for ad 34 in scope 808 showing 8.51% return rate.\"},\n    {\"source_id\": \"secondary-report_1627\", \"detail\": \"Secondary report for ad 33 in scope 808 showing 7.55% return rate.\"},\n    {\"source_id\": \"secondary-report_1628\", \"detail\": \"Secondary report for ad 34 in scope 809 showing 7.76% return rate.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_808\", \"outcomes_per_100_usd\": 32.46},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_808\", \"outcomes_per_100_usd\": 22.72},\n    {\"ad_variant_id\": \"ad_34\", \"scope_id\": \"scope_809\", \"outcomes_per_100_usd\": 16.8}\n  ],\n  \"answers\": [\n    \"Fund ad_33 in scope_808 with $75 and ad_34 in scope_809 with $35, leaving $40 unallocated.\"\n  ],\n  \"rationale\": \"Funded ad_33 in scope_808 ($75) and ad_34 in scope_809 ($35) because they meet all eligibility, primary, and secondary criteria within scope caps. Ad_34 in scope_808 was rejected due to lower cost-efficiency compared to ad_33. Remaining $40 stays unallocated as per budget limits.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 12154,
+  "output_tokens": 966,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

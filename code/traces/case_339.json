@@ -1,0 +1,135 @@
+{
+ "case_id": "case_339",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-12-18",
+   "budget": 125.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_11",
+   "chars": 810
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_498",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_499",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_50",
+     "scope_498"
+    ],
+    [
+     "ad_51",
+     "scope_498"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ],
+   "described": [
+    "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+    "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_498"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8342,
+   "output_tokens": 775,
+   "reading": "The client asks why playset carts/orders placed and the final result disagree. The discrepancy is due to returns and the return window, which reduces initial orders to retained eligible playset orders after cutoff. The next $125 should go to ad_50 in scope_498.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_50",
+     "scope": {
+      "scope_id": "scope_498"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": [
+    "candidate_metrics_ad_50"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:23:36",
+ "packet_chars": 22363,
+ "llm_raw": "{\n  \"reading\": \"The client asks why playset carts/orders placed and the final result disagree. The discrepancy is due to returns and the return window, which reduces initial orders to retained eligible playset orders after cutoff. The next $125 should go to ad_50 in scope_498.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_339\", \"detail\": \"Request for budget $125, objective net_value, success event retained_eligible_playset_order, secondary metric late_gift_delivery_rate <= 8%.\"},\n    {\"source_id\": \"scope_498\", \"detail\": \"Eligible scope with scope cap $125 containing ad_50 and ad_51.\"},\n    {\"source_id\": \"delivery_1072\", \"detail\": \"ad_50 on scope_498: spend $1368.15, 1703 orders placed, 390 outcomes (retained orders), secondary rate 5.34%.\"},\n    {\"source_id\": \"delivery_1073\", \"detail\": \"ad_51 on scope_498: spend $1368.15, 1125 orders placed, 300 outcomes (retained orders), secondary rate 5.33%.\"},\n    {\"source_id\": \"outcome-report_2223\", \"detail\": \"390 outcomes for ad_50 reported on 2026-12-14.\"},\n    {\"source_id\": \"secondary-report_1141\", \"detail\": \"91/1703 = 5.34% secondary rate for ad_50.\"},\n    {\"source_id\": \"candidate_metrics_ad_50\", \"detail\": \"ad_50 @ scope_498 qualifies with primary $8771.85 and secondary 5.34% meeting <=8% limit, outcomes per $100 = 28.51.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_498\", \"outcomes_per_100_usd\": 28.51},\n    {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_498\", \"outcomes_per_100_usd\": 21.93}\n  ],\n  \"answers\": [\n    \"Playset carts and initial orders placed differ from the final result because initial checkouts undergo returns and verification over the return window to become retained eligible orders.\",\n    \"The next $125 should go to ad_50 in scope_498.\"\n  ],\n  \"rationale\": \"Initial orders placed exceed final retained orders due to returns and the return window, explaining the discrepancy. Ad_50 in scope_498 qualifies with a higher net value and more outcomes per dollar ($28.51 per $100 vs $21.93 for ad_51) while meeting the secondary delivery rate limit. The entire $125 budget is allocated to ad_50 in scope_498.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8342,
+  "output_tokens": 775,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

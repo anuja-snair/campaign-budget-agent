@@ -1,0 +1,27 @@
+{
+ "summary": "An e-commerce product image showing a traditional South Indian style children's lehenga set (skirt, blouse, and dupatta) laid out flat against a plain white background.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [],
+ "objects": [
+  "one red blouse with gold embroidery",
+  "one white and gold lehenga skirt with red accents and tassels",
+  "one white and gold dupatta"
+ ],
+ "setting": "Plain white background",
+ "text_in_creative": [
+  "s-10022668"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "Flat lay product shot, clean white background, product code visible in the bottom left corner.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 1520,
+  "output_tokens": 192,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/meesho/first-order-offer-953573607005202.jpg",
+ "kind": "image",
+ "duration_s": null
+}

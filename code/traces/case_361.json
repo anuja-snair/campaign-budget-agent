@@ -1,0 +1,139 @@
+{
+ "case_id": "case_361",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-11-21",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_19",
+   "chars": 653
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_513",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_514",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_85",
+     "scope_513"
+    ],
+    [
+     "ad_86",
+     "scope_513"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ],
+   "described": [
+    "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "media/flipkart/pet-accessory-first-order-4829636330599991.jpg",
+    "media/meesho/first-order-offer-953573607005202.jpg",
+    "media/meesho/returning-shopper-offer-1452758810354364.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_513"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7050,
+   "output_tokens": 662,
+   "reading": "The question asks which creative earns the next $120 when optimizing for first paid delivered eligible app orders under a 10% delivery failure rate cap. Ad 85 in scope_513 qualifies with a primary cost of $3.79 per outcome and a secondary failure rate of 10.0%, while ad 86 is more expensive at $5.37.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_85",
+     "scope": {
+      "scope_id": "scope_513"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:23:48",
+ "packet_chars": 16510,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $120 when optimizing for first paid delivered eligible app orders under a 10% delivery failure rate cap. Ad 85 in scope_513 qualifies with a primary cost of $3.79 per outcome and a secondary failure rate of 10.0%, while ad 86 is more expensive at $5.37.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_361\", \"detail\": \"Request for case_361 with $120 budget and success event first_paid_delivered_eligible_app_order.\"},\n    {\"source_id\": \"scope_513\", \"detail\": \"Scope 513 in Hyderabad is eligible with a scope cap of $120.\"},\n    {\"source_id\": \"delivery_1095\", \"detail\": \"ad_85 delivery in scope_513 with spend $708.62, 187 outcomes, and 10.0% secondary failure rate.\"},\n    {\"source_id\": \"delivery_1096\", \"detail\": \"ad_86 delivery in scope_513 with spend $708.62, 132 outcomes, and 8.0% secondary failure rate.\"},\n    {\"source_id\": \"outcome-report_2276\", \"detail\": \"Confirmed outcome report for ad_85 in scope_513 showing 187 outcomes.\"},\n    {\"source_id\": \"secondary-report_1164\", \"detail\": \"Confirmed secondary report for ad_85 in scope_513 showing 10.0% failure rate.\"},\n    {\"source_id\": \"outcome-report_2278\", \"detail\": \"Confirmed outcome report for ad_86 in scope_513 showing 132 outcomes.\"},\n    {\"source_id\": \"secondary-report_1165\", \"detail\": \"Confirmed secondary report for ad_86 in scope_513 showing 8.0% failure rate.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 85 earns the next $120 in scope_513 with a cost per outcome of $3.79 and a delivery failure rate of 10.0%.\"\n  ],\n  \"rationale\": \"Ad 85 gets funded in scope_513 because it meets the eligibility criteria and the secondary failure rate cap of 10% while delivering a lower cost per outcome ($3.79) than ad 86 ($5.37). Pune (scope_514) is ineligible. The $120 budget fully exhausts the scope cap for scope_513.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7050,
+  "output_tokens": 662,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

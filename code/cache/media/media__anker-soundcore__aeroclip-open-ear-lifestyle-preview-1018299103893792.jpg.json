@@ -1,0 +1,37 @@
+{
+ "summary": "An extreme close-up of a person's hand holding a decorative clip-on accessory adorned with sparkling gems near an open-ear purple earbud worn on the ear, branded with the Anker logo.",
+ "timeline": [],
+ "product_first_visible": "00:00",
+ "people": [
+  {
+   "count": 1,
+   "apparent_role": "Model",
+   "action": "Wearing an earbud while holding a jeweled accessory next to the ear"
+  }
+ ],
+ "objects": [
+  "one open-ear purple clip earbud",
+  "one jeweled floral-style accessory attachment"
+ ],
+ "setting": "Indoors, soft-focus portrait close-up",
+ "text_in_creative": [
+  "ANKER"
+ ],
+ "cta_on_screen": null,
+ "notable_details": {
+  "framing": "extreme close-up on ear and hand, side-profile",
+  "focus": "shallow depth of field with focus primarily on the earbud body and fingers holding the crystal clip",
+  "branding": "black 'ANKER' logo in top left corner",
+  "color_palette": "skin tones, soft pinks, deep purple earbud, glittering white crystals"
+ },
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "input_tokens": 1526,
+  "output_tokens": 306,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/anker-soundcore/aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg",
+ "kind": "image",
+ "duration_s": null
+}

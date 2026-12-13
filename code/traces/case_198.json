@@ -1,0 +1,138 @@
+{
+ "case_id": "case_198",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-07-05",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_18",
+   "chars": 637
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1166",
+     "eligible": 0,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1167",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_1168",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 4,
+   "candidates": 4,
+   "qualifying": [
+    [
+     "ad_81",
+     "scope_1167"
+    ],
+    [
+     "ad_82",
+     "scope_1167"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ],
+   "described": [
+    "media/amazon/grocery-feeding-a-household-1075967455322605.mp4",
+    "media/amazon/grocery-fiber-staples-1651592216504856.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1167"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 8342,
+   "output_tokens": 686,
+   "reading": "The past campaign report (`delivery_2082`) has no visible outcome or secondary report, so it cannot serve as a valid benchmark. For fulfilled first grocery orders, we should fund eligible scope_1167 up to its $160 cap.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_81",
+     "scope": {
+      "scope_id": "scope_1167"
+     },
+     "allocation_usd": 160
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 22220,
+ "llm_raw": "{\n  \"reading\": \"The past campaign report (`delivery_2082`) has no visible outcome or secondary report, so it cannot serve as a valid benchmark. For fulfilled first grocery orders, we should fund eligible scope_1167 up to its $160 cap.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_198\", \"detail\": \"Request for review using delivery_2082 reference extract and determining spend for fulfilled first grocery orders with <=10% substitution rate.\"},\n    {\"source_id\": \"delivery_2082\", \"detail\": \"Past campaign report for ad_81 on scope_1166 showing no visible outcome or secondary report, rendering it unusable as a benchmark.\"},\n    {\"source_id\": \"scope_1167\", \"detail\": \"Eligible scope with $160 cap containing ad_81 and ad_82.\"},\n    {\"source_id\": \"delivery_2079\", \"detail\": \"ad_81 delivery report showing spend $1255.65, 315 outcomes, and 6.25% substitution rate.\"},\n    {\"source_id\": \"delivery_2080\", \"detail\": \"ad_82 delivery report showing spend $1255.65, 255 outcomes, and 7.94% substitution rate.\"},\n    {\"source_id\": \"outcome-report_4368\", \"detail\": \"Outcome report confirming 315 outcomes for ad_81 on scope_1167.\"},\n    {\"source_id\": \"secondary-report_2131\", \"detail\": \"Secondary report confirming 6.25% substitution rate for ad_81 on scope_1167.\"},\n    {\"source_id\": \"outcome-report_4370\", \"detail\": \"Outcome report confirming 255 outcomes for ad_82 on scope_1167.\"},\n    {\"source_id\": \"secondary-report_2132\", \"detail\": \"Secondary report confirming 7.94% substitution rate for ad_82 on scope_1167.\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"No, delivery_2082 lacks visible outcome and secondary reports, so it is not a usable benchmark.\",\n    \"We should spend the $160 budget on ad_81 in scope_1167.\"\n  ],\n  \"rationale\": \"The reference extract delivery_2082 has no visible outcome or secondary reports, so it cannot be used as a benchmark. Within eligible scope_1167, ad_81 qualifies with a lower cost per outcome ($3.99 vs $4.92) and meets the substitution rate limit (6.25% <= 10%), taking the full $160 budget.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 8342,
+  "output_tokens": 686,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "case_id": "case_591",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-06-18",
+   "budget": 155.0,
+   "objective": "net_value"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_26",
+   "chars": 707
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1039",
+     "eligible": 1,
+     "cap": 77.0
+    },
+    {
+     "scope_id": "scope_1040",
+     "eligible": 1,
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_124",
+     "scope_1039"
+    ],
+    [
+     "ad_123",
+     "scope_1039"
+    ],
+    [
+     "ad_124",
+     "scope_1040"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_465",
+    "ad-limit_464"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ],
+   "described": [
+    "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+    "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1039"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1040"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5949,
+   "output_tokens": 755,
+   "reading": "The request asks to fund the creative with the best net contribution from retained orders, while respecting the return rate limit of 8% and available scope caps.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1039"
+     },
+     "allocation_usd": 77
+    },
+    {
+     "ad_variant_id": "ad_124",
+     "scope": {
+      "scope_id": "scope_1040"
+     },
+     "allocation_usd": 35
+    }
+   ],
+   "unallocated": 43,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": [
+    "candidate_metrics"
+   ]
+  }
+ ],
+ "started": "2026-12-12T21:31:30",
+ "packet_chars": 13254,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the creative with the best net contribution from retained orders, while respecting the return rate limit of 8% and available scope caps.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_591\", \"detail\": \"Request for net contribution optimization with secondary limit of <=8% return rate.\"},\n    {\"source_id\": \"scope_1039\", \"detail\": \"Scope cap is $77; ad_124 (176 outcomes) and ad_123 (110 outcomes) are eligible.\"},\n    {\"source_id\": \"scope_1040\", \"detail\": \"Scope cap is $35; ad_124 (77 outcomes) is eligible.\"},\n    {\"source_id\": \"delivery_1890\", \"detail\": \"ad_124 in scope_1039: 176 outcomes, 5.56% return rate (meets <=8%).\"},\n    {\"source_id\": \"delivery_1891\", \"detail\": \"ad_123 in scope_1039: 110 outcomes, 6.25% return rate (meets <=8%).\"},\n    {\"source_id\": \"delivery_1892\", \"detail\": \"ad_124 in scope_1040: 77 outcomes, 4.55% return rate (meets <=8%).\"},\n    {\"source_id\": \"candidate_metrics\", \"detail\": \"ad_124 outperforms ad_123 in outcomes per $100 (13.74 vs 8.59) in scope_1039.\"}\n  ],\n  \"metric_notes\": [\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1039\", \"outcomes_per_100_usd\": 13.74},\n    {\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_1039\", \"outcomes_per_100_usd\": 8.59},\n    {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1040\", \"outcomes_per_100_usd\": 5.66}\n  ],\n  \"answers\": [\n    \"Fund ad_124 in scope_1039 ($77) and scope_1040 ($35) as it demonstrates higher efficiency in outcomes per dollar compared to ad_123.\",\n    \"The total allocation is $112, leaving $43 unallocated.\"\n  ],\n  \"rationale\": \"Ad_124 is the top performer in scope_1039 with 13.74 outcomes per $100 compared to 8.59 for ad_123, and it also qualifies in scope_1040. Both ads meet the secondary return rate limit of <=8%. We prioritize ad_124 in both eligible scopes to maximize net contribution within the $155 budget and scope caps.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5949,
+  "output_tokens": 755,
+  "thinking_tokens": 109,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

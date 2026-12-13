@@ -1,0 +1,150 @@
+{
+ "case_id": "case_503",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-09",
+   "budget": 125.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_29",
+   "chars": 699
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_246",
+     "eligible": 1,
+     "cap": 125.0
+    },
+    {
+     "scope_id": "scope_247",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_135",
+     "scope_246"
+    ],
+    [
+     "ad_186",
+     "scope_246"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": [
+    [
+     "ab-test_503",
+     true
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ],
+   "described": [
+    "media/cursor/demo-first-review-1533986461599660.mp4",
+    "media/cursor/review-agent-work-faster-1594766782215046.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_186",
+     "scope": {
+      "scope_id": "scope_246"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7679,
+   "output_tokens": 1075,
+   "reading": "The account team attributes performance gains to a specific creative edit (adding an opening line and changing the CTA). We can confirm this improvement in the Northeast scope and recommend repeating the treatment in other eligible scopes.",
+   "exclusions": [
+    {
+     "ad_id": "ad_136",
+     "scope_id": "scope_247",
+     "reason": "Scope is ineligible for this buy.",
+     "source_id": "scope_247"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_186",
+     "scope": {
+      "scope_id": "scope_246"
+     },
+     "allocation_usd": 125
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_136",
+     "scope_247"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:28:10",
+ "packet_chars": 18278,
+ "llm_raw": "{\n  \"reading\": \"The account team attributes performance gains to a specific creative edit (adding an opening line and changing the CTA). We can confirm this improvement in the Northeast scope and recommend repeating the treatment in other eligible scopes.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_136\",\n      \"scope_id\": \"scope_247\",\n      \"reason\": \"Scope is ineligible for this buy.\",\n      \"source_id\": \"scope_247\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Copy and CTA\",\n      \"proposed_change\": \"Add the opening line 'Run the starter tests before submitting your first agent-change review.' and update the CTA to 'Learn More'.\",\n      \"reference\": \"ad_186 copy and CTA\",\n      \"reason\": \"This combination (Arm B in ab-test_503) significantly improved outcomes per $ compared to the control (Arm A/ad_135) while maintaining a secondary metric (test failure rate) within the 12% limit.\",\n      \"source_id\": \"ab-test_503\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_503\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"spend\"\n      ],\n      \"finding\": \"Arm B (ad_186) achieved 104 outcomes at a cost of $3.12 per outcome, compared to 48 outcomes at $6.76 for Arm A (ad_135). Both arms met the secondary metric limit of <=12% (10.68% vs 11.46%). The change successfully isolates the impact of the new opening line and CTA.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_503\",\n      \"detail\": \"Request budget of $125 and success event 'first_submitted_review_of_passing_agent_change'.\"\n    },\n    {\n      \"source_id\": \"scope_246\",\n      \"detail\": \"Scope cap is $125; ad_186 qualifies with confirmed primary $3.12 and secondary 11.46%.\"\n    },\n    {\n      \"source_id\": \"ab-test_503\",\n      \"detail\": \"Comparison confirms ad_186 (Arm B) outperformed ad_135 (Arm A) in outcomes (104 vs 48) while meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_705\",\n      \"detail\": \"Report for ad_186 showing 104 outcomes and 11.46% failure rate.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_186\",\n      \"scope_id\": \"scope_246\",\n      \"outcomes_per_100_usd\": 32.03\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_246\",\n      \"outcomes_per_100_usd\": 14.78\n    }\n  ],\n  \"answers\": [\n    \"The creative edit (adding the opening line and changing the CTA to 'Learn More') improved outcomes per dollar from 14.78 to 32.03 in the Northeast scope.\",\n    \"We can claim this edit is effective for driving reviews while keeping test failure rates under the 12% limit.\",\n    \"We recommend repeating this treatment in any future eligible developer scopes.\"\n  ],\n  \"rationale\": \"We are funding ad_186 in scope_246 because it is the top-performing ad, delivering 32.03 outcomes per $100 compared to 14.78 for ad_135. The A/B test confirms the creative edit in ad_186 is the driver of this performance. Other scopes are ineligible, and we have exhausted the $125 budget.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7679,
+  "output_tokens": 1075,
+  "thinking_tokens": 106,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

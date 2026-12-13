@@ -1,0 +1,181 @@
+{
+ "case_id": "case_416",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-10-21",
+   "budget": 140.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_23",
+   "chars": 692
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1429",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_1430",
+     "eligible": 1,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_107",
+     "scope_1429"
+    ],
+    [
+     "ad_108",
+     "scope_1430"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_582",
+    "ad-limit_583"
+   ],
+   "ignored": [
+    "ad-limit_581",
+    "ad-limit_584"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 6
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ],
+   "described": [
+    "media/square/merchant-payment-setup-1430259711995845.jpg",
+    "media/square/stored-card-invoice-workflow-1035355455972728.jpg",
+    "media/stripe/get-paid-without-code-956203527035969.mp4",
+    "media/stripe/share-a-payment-link-1683921193299585.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1429"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_1430"
+     },
+     "allocation_usd": 60
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 12805,
+   "output_tokens": 904,
+   "reading": "The shared cap of $125 effective 2026-10-20 restricts the total allocation to $125, leaving $15 unallocated from the $140 budget.",
+   "exclusions": [],
+   "cap_overrides": [
+    {
+     "ad_id": "ad_107",
+     "scope_id": "scope_1429",
+     "max_usd": 80,
+     "reason": "Maximize efficient spend up to ad limit.",
+     "source_id": "ad-limit_582"
+    },
+    {
+     "ad_id": "ad_108",
+     "scope_id": "scope_1430",
+     "max_usd": 45,
+     "reason": "Remaining capacity under the $125 shared cap.",
+     "source_id": "case_416"
+    }
+   ],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_107",
+     "scope": {
+      "scope_id": "scope_1429"
+     },
+     "allocation_usd": 80
+    },
+    {
+     "ad_variant_id": "ad_108",
+     "scope": {
+      "scope_id": "scope_1430"
+     },
+     "allocation_usd": 45
+    }
+   ],
+   "unallocated": 15,
+   "changed": true,
+   "excluded": [],
+   "cap_overrides": {
+    "ad_107|scope_1429": 80.0,
+    "ad_108|scope_1430": 45.0
+   },
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:rewrite",
+   "provider": "gemini",
+   "from_cache": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:25:02",
+ "packet_chars": 37458,
+ "llm_raw": "{\n  \"reading\": \"The shared cap of $125 effective 2026-10-20 restricts the total allocation to $125, leaving $15 unallocated from the $140 budget.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_107\",\n      \"scope_id\": \"scope_1429\",\n      \"max_usd\": 80,\n      \"reason\": \"Maximize efficient spend up to ad limit.\",\n      \"source_id\": \"ad-limit_582\"\n    },\n    {\n      \"ad_id\": \"ad_108\",\n      \"scope_id\": \"scope_1430\",\n      \"max_usd\": 45,\n      \"reason\": \"Remaining capacity under the $125 shared cap.\",\n      \"source_id\": \"case_416\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"creative_flow\",\n      \"proposed_change\": \"Move the test-mode demonstration to the beginning of the video, before the first payment interaction.\",\n      \"reference\": \"00:00–00:06\",\n      \"reason\": \"Test the hypothesis that showing test mode earlier improves conversion.\",\n      \"source_id\": \"case_416\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current)\",\n        \"Test (Early Test Mode)\"\n      ],\n      \"varied\": [\n        \"creative_flow\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"copy\",\n        \"CTA\",\n        \"offer\",\n        \"spend_per_arm\"\n      ],\n      \"decision_rule\": \"Switch if primary metric (cost per outcome) improves and secondary metric (misrouting rate) remains <= 2% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_416\",\n      \"detail\": \"Shared cap of $125 effective 2026-10-20 limits total spend.\"\n    },\n    {\n      \"source_id\": \"ad-limit_582\",\n      \"detail\": \"ad_107 limit is $80.\"\n    },\n    {\n      \"source_id\": \"ad-limit_583\",\n      \"detail\": \"ad_108 limit is $60.\"\n    },\n    {\n      \"source_id\": \"delivery_2436\",\n      \"detail\": \"ad_107 primary metric 3.62.\"\n    },\n    {\n      \"source_id\": \"delivery_2437\",\n      \"detail\": \"ad_108 primary metric 4.76.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"You can allocate $125 to next week's budget, respecting the $125 shared cap.\",\n    \"Test the second variant by running an A/B test comparing the current creative flow against a new version that demonstrates test mode before the first payment interaction.\"\n  ],\n  \"rationale\": \"The shared cap of $125 is the binding constraint, overriding the $140 budget. We prioritize ad_107 (primary 3.62) up to its $80 limit, then allocate the remaining $45 to ad_108 (primary 4.76). The $15 difference remains unallocated. We propose an A/B test to validate if moving the test-mode demonstration earlier in the creative flow improves conversion rates.\"\n}",
+ "llm_raw_rewrite": "{\n  \"reading\": \"The client has a $140 budget but is constrained by a $125 shared cap across ad_107 and ad_108, leaving $15 unallocated for next week.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [\n    {\n      \"ad_id\": \"ad_108\",\n      \"scope_id\": \"scope_1430\",\n      \"max_usd\": 45,\n      \"reason\": \"Shared cap of $125 across ad_107 and ad_108 requires reducing ad_108 allocation to $45 after fully funding ad_107 at its $80 limit.\",\n      \"source_id\": \"case_416\"\n    }\n  ],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Test the explicit instruction to 'Open the assigned Payment Link in test mode before starting checkout' against the current ad_107 copy.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\",\n      \"reason\": \"Addresses the draft creative question regarding whether test mode instructions should be shown before the first payment interaction.\",\n      \"source_id\": \"ad_177\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_107\",\n        \"ad_177\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"CTA\",\n        \"offer\",\n        \"spend per arm\",\n        \"dates\"\n      ],\n      \"decision_rule\": \"Switch to ad_177 if cost_per_outcome is lower and secondary_metric remains <= 2% after both arms settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_416\",\n      \"detail\": \"Shared cap of $125 effective 2026-10-20 for ad_107 and ad_108.\"\n    },\n    {\n      \"source_id\": \"ad-limit_582\",\n      \"detail\": \"ad_107 active limit $80.\"\n    },\n    {\n      \"source_id\": \"ad-limit_583\",\n      \"detail\": \"ad_108 active limit $60.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5108\",\n      \"detail\": \"ad_107 primary outcome confirmed (100 outcomes).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5110\",\n      \"detail\": \"ad_108 primary outcome confirmed (76 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2447\",\n      \"detail\": \"ad_107 secondary metric 0.0% (meets <=2%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2448\",\n      \"detail\": \"ad_108 secondary metric 0.0% (meets <=2%).\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope_id\": \"scope_1429\",\n      \"cost_per_outcome_usd\": 3.62\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope_id\": \"scope_1430\",\n      \"cost_per_outcome_usd\": 4.76\n    }\n  ],\n  \"answers\": [\n    \"A total of $125 is allocated to the current rollout, leaving $15 available for next week's budget.\",\n    \"To test the second variant, run a comparison between ad_107 and ad_177 to isolate the impact of the explicit test-mode instruction in the copy.\"\n  ],\n  \"rationale\": \"We prioritized ad_107 due to its lower cost per outcome ($3.62 vs $4.76). We capped ad_108 at $45 to respect the $125 shared cap, ensuring the total spend does not exceed the limit. The remaining $15 is unallocated and available for future testing or budget adjustments.\"\n}",
+ "seconds": 28.04,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 25748,
+  "output_tokens": 1986,
+  "thinking_tokens": 3538,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "case_id": "case_209",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-01-15",
+   "budget": 130.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_12",
+   "chars": 733
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_425",
+     "eligible": 1,
+     "cap": 130.0
+    },
+    {
+     "scope_id": "scope_426",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_55",
+     "scope_425"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ],
+   "described": [
+    "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "media/ramp/ai-spend-visibility-29895819873336825.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_425"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5410,
+   "output_tokens": 494,
+   "reading": "The request asks to fund the ad that buys attended Token Spend Management demos most efficiently in Ramp's Northeast market (scope_425), ensuring the audited bookings rate meets the >=80% secondary metric.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_55",
+     "scope": {
+      "scope_id": "scope_425"
+     },
+     "allocation_usd": 130
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:21:59",
+ "packet_chars": 11599,
+ "llm_raw": "{\n  \"reading\": \"The request asks to fund the ad that buys attended Token Spend Management demos most efficiently in Ramp's Northeast market (scope_425), ensuring the audited bookings rate meets the >=80% secondary metric.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_209\",\n      \"detail\": \"Request for case_209 with $130 budget, success event attended_qualified_token_spend_demo, and secondary metric target_company_share_of_booked_demos >= 80%.\"\n    },\n    {\n      \"source_id\": \"scope_425\",\n      \"detail\": \"Scope 425 in Northeast is eligible with a $130 scope cap.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2506\",\n      \"detail\": \"Ad 54 secondary metric is 77.5% (93/120), failing the >=80% requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Ad 55 secondary metric is 82.5% (99/120), meeting the >=80% requirement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1968\",\n      \"detail\": \"Ad 55 achieved 114 outcomes in scope_425.\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 55 is funded as it meets the secondary audited rate of 82.5% (> 80%) in scope_425.\"\n  ],\n  \"rationale\": \"Ad 55 in scope_425 is funded with $130 because its secondary audited bookings rate is 82.5%, meeting the 80% requirement. Ad 54 fails the secondary metric at 77.5%.\"\n}",
+ "seconds": 0.04,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5410,
+  "output_tokens": 494,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

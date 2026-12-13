@@ -1,0 +1,147 @@
+{
+ "case_id": "case_290",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-06",
+   "budget": 160.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_27",
+   "chars": 688
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_824",
+     "eligible": 1,
+     "cap": 160.0
+    },
+    {
+     "scope_id": "scope_825",
+     "eligible": 1,
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_128",
+     "scope_825"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_253",
+    "ad-limit_255"
+   ],
+   "ignored": [
+    "ad-limit_252",
+    "ad-limit_254"
+   ]
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ],
+   "described": [
+    "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+    "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_825"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 7634,
+   "output_tokens": 614,
+   "reading": "The question asks which additional spend can be used for retained orders containing a featured Creme Bar before the next operating cutoff. Scope 824 has an active limit of $0 due to stock availability, while scope 825 allows up to $80.",
+   "exclusions": [
+    {
+     "ad_id": "ad_127",
+     "scope_id": "scope_824",
+     "reason": "Active ad limit of $0 due to participating retailer stock restrictions.",
+     "source_id": "ad-limit_253"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_128",
+     "scope": {
+      "scope_id": "scope_825"
+     },
+     "allocation_usd": 80
+    }
+   ],
+   "unallocated": 80,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_127",
+     "scope_824"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:22:55",
+ "packet_chars": 18508,
+ "llm_raw": "{\n  \"reading\": \"The question asks which additional spend can be used for retained orders containing a featured Creme Bar before the next operating cutoff. Scope 824 has an active limit of $0 due to stock availability, while scope 825 allows up to $80.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_127\",\n      \"scope_id\": \"scope_824\",\n      \"reason\": \"Active ad limit of $0 due to participating retailer stock restrictions.\",\n      \"source_id\": \"ad-limit_253\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_290\",\n      \"detail\": \"Request case_290 with budget $160, objective cost_per_outcome, success event retained_order_with_featured_creme_bar, and secondary metric featured_bar_substitution_rate <= 10%\"\n    },\n    {\n      \"source_id\": \"scope_824\",\n      \"detail\": \"Scope 824 has a scope cap of $160 and active ad limit ad-limit_253 of $0 for ad_127\"\n    },\n    {\n      \"source_id\": \"scope_825\",\n      \"detail\": \"Scope 825 has a scope cap of $160 and active ad limit ad-limit_255 of $80 for ad_128\"\n    },\n    {\n      \"source_id\": \"ad-limit_253\",\n      \"detail\": \"Active ad limit for ad_127 sets max spend to $0 effective 2026-05-05 due to retailer stock\"\n    },\n    {\n      \"source_id\": \"ad-limit_255\",\n      \"detail\": \"Active ad limit for ad_128 sets max spend to $80 effective 2026-05-05\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can use $80 in additional spend for scope 825 before the next operating cutoff.\"\n  ],\n  \"rationale\": \"Scope 825 is funded up to its active ad limit of $80 for ad_128, meeting the secondary substitution rate limit of 7.59%. Scope 824 is excluded due to an active ad limit of $0 for ad_127 resulting from local stock availability.\"\n}",
+ "seconds": 0.02,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 7634,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}

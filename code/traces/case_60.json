@@ -1,0 +1,136 @@
+{
+ "case_id": "case_60",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-05-23",
+   "budget": 150.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_16",
+   "chars": 638
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_342",
+     "eligible": 1,
+     "cap": null
+    },
+    {
+     "scope_id": "scope_343",
+     "eligible": 1,
+     "cap": 150.0
+    },
+    {
+     "scope_id": "scope_344",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_71",
+     "scope_343"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ],
+   "described": [
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "media/amul/parbhani-parlour-1705825387657865.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_343"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 5691,
+   "output_tokens": 492,
+   "reading": "The question asks which creative earns the next $150 when optimizing for verified in-store purchases with a maximum invalid campaign-code rate of 10%. Ad 71 in scope_343 qualifies and is funded by the default plan.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_71",
+     "scope": {
+      "scope_id": "scope_343"
+     },
+     "allocation_usd": 150
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:19:55",
+ "packet_chars": 12055,
+ "llm_raw": "{\n  \"reading\": \"The question asks which creative earns the next $150 when optimizing for verified in-store purchases with a maximum invalid campaign-code rate of 10%. Ad 71 in scope_343 qualifies and is funded by the default plan.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_60\", \"detail\": \"Request for budget $150 optimizing for verified_eligible_in_store_purchase with secondary metric invalid_campaign_code_rate <= 10%\"},\n    {\"source_id\": \"scope_343\", \"detail\": \"Eligible scope in Nashik with scope_cap $150 funded by ad_71\"},\n    {\"source_id\": \"scope_342\", \"detail\": \"Scope in Parbhani with secondary rate 11.0% failing the <=10% limit\"},\n    {\"source_id\": \"scope_344\", \"detail\": \"Ineligible scope (eligible=False)\"},\n    {\"source_id\": \"secondary-report_904\", \"detail\": \"Ad 71 secondary rate 8.0% (32/400), meeting the <=10% limit\"},\n    {\"source_id\": \"outcome-report_1675\", \"detail\": \"Ad 71 primary outcomes 40 in scope_343\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"Ad 71 earns the next $150 in scope_343 with a cost per outcome of $9.34 and a valid secondary rate of 8.0%.\"\n  ],\n  \"rationale\": \"Ad 71 in scope_343 is fully eligible, meets the secondary limit of 8.0% against the 10% cap, and operates within the $150 scope cap. Ad 72 in scope_342 fails the secondary rate at 11.0%, and scope_344 is ineligible.\"\n}",
+ "seconds": 0.03,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5691,
+  "output_tokens": 492,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

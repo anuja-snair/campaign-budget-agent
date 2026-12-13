@@ -1,0 +1,190 @@
+{
+ "summary": "Two sisters go on a trip together, using JBL Soundgear open-ear headphones during various activities like traveling, running, and at a music festival, demonstrating how the product stays securely in place.",
+ "timeline": [
+  {
+   "start": "00:00",
+   "end": "00:02",
+   "visual": "Two women laughing indoors, looking at each other.",
+   "on_screen_text": "distance sister is"
+  },
+  {
+   "start": "00:02",
+   "end": "00:04",
+   "visual": "Car driving through a tunnel at night.",
+   "on_screen_text": "actually be illegal"
+  },
+  {
+   "start": "00:04",
+   "end": "00:06",
+   "visual": "View from an airport window at sunrise.",
+   "on_screen_text": "the most random"
+  },
+  {
+   "start": "00:06",
+   "end": "00:08",
+   "visual": "Close-up of a hand holding an open purple JBL headphone case.",
+   "on_screen_text": "my JBL"
+  },
+  {
+   "start": "00:08",
+   "end": "00:10",
+   "visual": "Two women meeting and hugging in a shop.",
+   "on_screen_text": "with the sis time"
+  },
+  {
+   "start": "00:10",
+   "end": "00:12",
+   "visual": "Two women running on a sunny suburban street.",
+   "on_screen_text": "and do a 5K"
+  },
+  {
+   "start": "00:12",
+   "end": "00:14",
+   "visual": "Woman smiling in a crowded music festival with green lighting.",
+   "on_screen_text": "music festival after"
+  },
+  {
+   "start": "00:14",
+   "end": "00:16",
+   "visual": "Woman sitting on a hotel bed celebrating.",
+   "on_screen_text": "She also cooked"
+  },
+  {
+   "start": "00:16",
+   "end": "00:18",
+   "visual": "Two women holding open JBL headphone cases.",
+   "on_screen_text": "stuff like this more?"
+  },
+  {
+   "start": "00:18",
+   "end": "00:20",
+   "visual": "JBL display shelf showing various color options of Soundgear headphones.",
+   "on_screen_text": "with my hair"
+  },
+  {
+   "start": "00:20",
+   "end": "00:22",
+   "visual": "Tablet screen displaying a festival photo with a large number 3 and JBL logo.",
+   "on_screen_text": "at the festival"
+  },
+  {
+   "start": "00:22",
+   "end": "00:24",
+   "visual": "Two women outdoors at night, one adjusting her hair.",
+   "on_screen_text": "We literally just"
+  },
+  {
+   "start": "00:24",
+   "end": "00:26",
+   "visual": "Crowd at a concert with stage lights and smoke.",
+   "on_screen_text": "which I feel"
+  },
+  {
+   "start": "00:26",
+   "end": "00:28",
+   "visual": "Two women smiling indoors, one holding a blue headphone case.",
+   "on_screen_text": "it was the 5K"
+  },
+  {
+   "start": "00:28",
+   "end": "00:30",
+   "visual": "Woman standing outdoors near a tent, putting in an earbud.",
+   "on_screen_text": "because my sister is"
+  },
+  {
+   "start": "00:30",
+   "end": "00:32",
+   "visual": "People running on a street with a dog on a leash.",
+   "on_screen_text": "a beginner"
+  },
+  {
+   "start": "00:32",
+   "end": "00:34",
+   "visual": "Woman holding a phone to her ear while walking outdoors.",
+   "on_screen_text": "listen to our music"
+  },
+  {
+   "start": "00:34",
+   "end": "00:36",
+   "visual": "Bins filled with small charms and accessories.",
+   "on_screen_text": "on these Soundgear Clips"
+  },
+  {
+   "start": "00:36",
+   "end": "00:38",
+   "visual": "Hands holding custom keychains with miniature sneakers.",
+   "on_screen_text": "I'm obsessed with them"
+  },
+  {
+   "start": "00:38",
+   "end": "00:40",
+   "visual": "Two women hugging and laughing outdoors.",
+   "on_screen_text": "to say goodbye"
+  },
+  {
+   "start": "00:40",
+   "end": "00:42",
+   "visual": "Two women hugging at an airport terminal.",
+   "on_screen_text": "the airport"
+  },
+  {
+   "start": "00:42",
+   "end": "00:43",
+   "visual": "Two women hugging at an airport terminal, close-up.",
+   "on_screen_text": "I have a yes sister"
+  }
+ ],
+ "product_first_visible": "00:06",
+ "people": [
+  {
+   "count": 2,
+   "apparent_role": "Sisters / Creators",
+   "action": "Traveling, running, attending a music festival, and trying on headphones."
+  }
+ ],
+ "objects": [
+  "JBL Soundgear headphones and charging cases",
+  "Smartphones",
+  "Suitcases",
+  "Running gear",
+  "Keychains and charms"
+ ],
+ "setting": "Various locations including an airport, car interior, hotel room, suburban streets, and a music festival.",
+ "text_in_creative": [
+  "distance sister is",
+  "actually be illegal",
+  "the most random",
+  "my JBL",
+  "with the sis time",
+  "and do a 5K",
+  "music festival after",
+  "She also cooked",
+  "stuff like this more?",
+  "with my hair",
+  "at the festival",
+  "We literally just",
+  "which I feel",
+  "it was the 5K",
+  "because my sister is",
+  "a beginner",
+  "listen to our music",
+  "on these Soundgear Clips",
+  "I'm obsessed with them",
+  "to say goodbye",
+  "the airport",
+  "I have a yes sister",
+  "JBL"
+ ],
+ "cta_on_screen": null,
+ "notable_details": "User-generated content style video featuring JBL Soundgear open-ear headphones with colored charging cases and custom accessories.",
+ "_usage": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 24795,
+  "output_tokens": 1773,
+  "thinking_tokens": 0
+ },
+ "media_path": "media/jbl/soundgear-sisters-getaway-1148597707925628.mp4",
+ "kind": "video",
+ "duration_s": 43.07
+}

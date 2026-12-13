@@ -1,0 +1,143 @@
+{
+ "case_id": "case_35",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-04-15",
+   "budget": 70.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_17",
+   "chars": 661
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_126",
+     "eligible": 1,
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 2,
+   "candidates": 2,
+   "qualifying": [
+    [
+     "ad_76",
+     "scope_126"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_07",
+    "ad-limit_08"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 3
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ],
+   "described": [
+    "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+    "media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg",
+    "media/renault/discover-kangoo-28046608111677272.jpg",
+    "media/renault/kangoo-electric-test-drive-958576530566999.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_126"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 20
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": false,
+   "input_tokens": 5242,
+   "output_tokens": 743,
+   "reading": "The request asks to allocate $70 using two signed ad limits, identify the cheaper dealer route, and recommend reopening it with historical cost-per-drive evidence.",
+   "exclusions": [
+    {
+     "ad_id": "ad_75",
+     "scope_id": "scope_126",
+     "reason": "The dealer on this route has no remaining eligible appointments (ad-limit_07).",
+     "source_id": "ad-limit_07"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_76",
+     "scope": {
+      "scope_id": "scope_126"
+     },
+     "allocation_usd": 50
+    }
+   ],
+   "unallocated": 20,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_75",
+     "scope_126"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T19:09:44",
+ "packet_chars": 11545,
+ "llm_raw": "{\n  \"reading\": \"The request asks to allocate $70 using two signed ad limits, identify the cheaper dealer route, and recommend reopening it with historical cost-per-drive evidence.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_75\",\n      \"scope_id\": \"scope_126\",\n      \"reason\": \"The dealer on this route has no remaining eligible appointments (ad-limit_07).\",\n      \"source_id\": \"ad-limit_07\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_35\",\n      \"detail\": \"Request for budget $70, success event attended_eligible_kangoo_e_tech_test_drive, secondary metric dealer_no_show_rate <= 18%.\"\n    },\n    {\n      \"source_id\": \"scope_126\",\n      \"detail\": \"Scope 126 scope cap is $70.\"\n    },\n    {\n      \"source_id\": \"ad-limit_07\",\n      \"detail\": \"Ad limit for ad_75 is max $0 due to no remaining eligible appointments.\"\n    },\n    {\n      \"source_id\": \"ad-limit_08\",\n      \"detail\": \"Ad limit for ad_76 is max $50.\"\n    },\n    {\n      \"source_id\": \"delivery_521\",\n      \"detail\": \"ad_75 spend $45, outcomes 15, secondary 10.0%.\"\n    },\n    {\n      \"source_id\": \"delivery_522\",\n      \"detail\": \"ad_76 spend $60, outcomes 12, secondary 10.0%.\"\n    }\n  ],\n  \"metric_notes\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_126\",\n      \"cost_per_attended_drive_usd\": 3.0\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_126\",\n      \"cost_per_attended_drive_usd\": 5.0\n    }\n  ],\n  \"answers\": [\n    \"We funded ad_76 with $50, leaving $20 unallocated due to the ad limit on ad_76.\",\n    \"We would ask the dealer on ad_75's route to reopen, as its historical cost per attended drive was cheaper at $3.00 compared to $5.00 for ad_76.\"\n  ],\n  \"rationale\": \"We funded ad_76 up to its $50 ad limit in scope_126. Ad_75 was excluded because its dealer has no remaining eligible appointments. The unused $20 remains unallocated. We recommend reopening the route for ad_75 to absorb the extra funds, supported by its lower historical cost per attended drive ($3.00 vs $5.00).\"\n}",
+ "seconds": 20.78,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 5242,
+  "output_tokens": 743,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

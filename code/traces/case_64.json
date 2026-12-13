@@ -1,0 +1,135 @@
+{
+ "case_id": "case_64",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-08-27",
+   "budget": 120.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_28",
+   "chars": 678
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_1089",
+     "eligible": 1,
+     "cap": 120.0
+    },
+    {
+     "scope_id": "scope_1090",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_131",
+     "scope_1089"
+    ],
+    [
+     "ad_132",
+     "scope_1089"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ],
+   "described": [
+    "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "media/linkedin/views-without-conversions-1132163459198338.jpg"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1089"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "from_cache": true,
+   "input_tokens": 4807,
+   "output_tokens": 498,
+   "reading": "The question asks which existing ad can be funded under the placement review, what to keep visible, and whether the draft-to-publish step should appear before the high-level benefit. Placement approval requires the shipped creative to use views-without-conversions creative and copy.",
+   "exclusions": [],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_132",
+     "scope": {
+      "scope_id": "scope_1089"
+     },
+     "allocation_usd": 120
+    }
+   ],
+   "unallocated": 0,
+   "changed": false,
+   "excluded": [],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:20:02",
+ "packet_chars": 9636,
+ "llm_raw": "{\n  \"reading\": \"The question asks which existing ad can be funded under the placement review, what to keep visible, and whether the draft-to-publish step should appear before the high-level benefit. Placement approval requires the shipped creative to use views-without-conversions creative and copy.\",\n  \"exclusions\": [],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\"source_id\": \"case_64\", \"detail\": \"Request for case_64 with budget $120, objective cost_per_outcome, success_event verified_first_sandbox_campaign_published, secondary_metric first_sandbox_publish_failure_rate <= 10%\"},\n    {\"source_id\": \"scope_1089\", \"detail\": \"Eligible scope in Texas with scope_cap $120\"},\n    {\"source_id\": \"scope_1090\", \"detail\": \"Ineligible scope in New York with eligible=False\"},\n    {\"source_id\": \"delivery_1972\", \"detail\": \"ad_132 delivery in scope_1089 with spend $294.12, 36 outcomes, secondary rate 6.35%\"},\n    {\"source_id\": \"ad_132\", \"detail\": \"ad_132 uses views-without-conversions creative media and matching copy\"}\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can fund ad_132 under scope_1089.\",\n    \"We should keep the views-without-conversions creative and copy visible.\",\n    \"No, the draft-to-publish step should not precede the high-level benefit as placement approval requires the specific views-without-conversions creative and copy.\"\n  ],\n  \"rationale\": \"Ad_132 is funded in scope_1089 up to the $120 scope cap because it meets all eligibility and secondary metric requirements using the required views-without-conversions creative and copy. Scope_1090 and ad_134 are excluded due to ineligibility.\"\n}",
+ "seconds": 0.01,
+ "used_model": true,
+ "usage": {
+  "calls": 1,
+  "input_tokens": 4807,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "models": [
+   "gemini:gemini-3.5-flash-lite"
+  ]
+ }
+}

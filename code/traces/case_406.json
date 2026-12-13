@@ -1,0 +1,161 @@
+{
+ "case_id": "case_406",
+ "steps": [
+  {
+   "step": "tool:get_request",
+   "as_of": "2026-02-04",
+   "budget": 145.0,
+   "objective": "cost_per_outcome"
+  },
+  {
+   "step": "tool:get_brief",
+   "campaign_id": "campaign_24",
+   "chars": 660
+  },
+  {
+   "step": "tool:get_scopes",
+   "scopes": [
+    {
+     "scope_id": "scope_534",
+     "eligible": 1,
+     "cap": 145.0
+    },
+    {
+     "scope_id": "scope_535",
+     "eligible": 0,
+     "cap": null
+    }
+   ]
+  },
+  {
+   "step": "tool:query_performance",
+   "deliveries": 3,
+   "candidates": 3,
+   "qualifying": [
+    [
+     "ad_114",
+     "scope_534"
+    ]
+   ]
+  },
+  {
+   "step": "tool:get_ad_limits",
+   "active": [
+    "ad-limit_108"
+   ],
+   "ignored": []
+  },
+  {
+   "step": "tool:get_comparisons",
+   "found": []
+  },
+  {
+   "step": "tool:get_peers",
+   "peer_deliveries": 0
+  },
+  {
+   "step": "tool:inspect_creatives",
+   "media": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ],
+   "described": [
+    "media/lovable/tools-that-fit-15s-2671352843267916.mp4",
+    "media/lovable/tools-that-fit-35s-1553684446562893.mp4"
+   ]
+  },
+  {
+   "step": "engine:default_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_534"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73
+  },
+  {
+   "step": "llm:plan",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "from_cache": true,
+   "input_tokens": 11064,
+   "output_tokens": 650,
+   "reading": "The client asks about revising creative after a disappointing launch and requests a test for ad_113, but ad_113's primary outcome is pending, making it ineligible for funding or testing recommendations at this time.",
+   "exclusions": [
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_534",
+     "reason": "Primary outcome is pending; cannot confirm eligibility.",
+     "source_id": "outcome-report_2350"
+    },
+    {
+     "ad_id": "ad_113",
+     "scope_id": "scope_535",
+     "reason": "Scope is ineligible.",
+     "source_id": "scope_535"
+    }
+   ],
+   "cap_overrides": [],
+   "value_overrides": {}
+  },
+  {
+   "step": "engine:final_plan",
+   "allocations": [
+    {
+     "ad_variant_id": "ad_114",
+     "scope": {
+      "scope_id": "scope_534"
+     },
+     "allocation_usd": 72
+    }
+   ],
+   "unallocated": 73,
+   "changed": false,
+   "excluded": [
+    [
+     "ad_113",
+     "scope_535"
+    ],
+    [
+     "ad_113",
+     "scope_534"
+    ]
+   ],
+   "cap_overrides": {},
+   "value_overrides": {}
+  },
+  {
+   "step": "llm:test_followup",
+   "provider": "gemini",
+   "ok": false
+  },
+  {
+   "step": "verify",
+   "passed": true,
+   "errors": [],
+   "warnings": [
+    "question mentions a test but comparisons_json is empty",
+    "question mentions creative but creative_recommendations_json is empty"
+   ],
+   "dropped_refs": []
+  }
+ ],
+ "started": "2026-12-12T21:24:27",
+ "packet_chars": 29197,
+ "llm_raw": "{\n  \"reading\": \"The client asks about revising creative after a disappointing launch and requests a test for ad_113, but ad_113's primary outcome is pending, making it ineligible for funding or testing recommendations at this time.\",\n  \"exclusions\": [\n    {\n      \"ad_id\": \"ad_113\",\n      \"scope_id\": \"scope_534\",\n      \"reason\": \"Primary outcome is pending; cannot confirm eligibility.\",\n      \"source_id\": \"outcome-report_2350\"\n    },\n    {\n      \"ad_id\": \"ad_113\",\n      \"scope_id\": \"scope_535\",\n      \"reason\": \"Scope is ineligible.\",\n      \"source_id\": \"scope_535\"\n    }\n  ],\n  \"cap_overrides\": [],\n  \"value_overrides\": {},\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"case_406\",\n      \"detail\": \"Request for budget allocation and test recommendation.\"\n    },\n    {\n      \"source_id\": \"scope_534\",\n      \"detail\": \"Eligible scope with $145 cap.\"\n    },\n    {\n      \"source_id\": \"ad_114\",\n      \"detail\": \"Active ad limit of $72.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2349\",\n      \"detail\": \"Ad 114 confirmed primary outcome count of 50.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1197\",\n      \"detail\": \"Ad 114 secondary metric 7.48% meets <=10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2350\",\n      \"detail\": \"Ad 113 primary outcome is pending (settles 2026-02-08).\"\n    }\n  ],\n  \"metric_notes\": [],\n  \"answers\": [\n    \"We can commit $72 to ad_114 in scope_534, which is the only ad with a confirmed primary outcome meeting the secondary metric limit.\",\n    \"We cannot recommend a test for ad_113 because its primary outcome is pending, preventing us from confirming a settled count of zero.\"\n  ],\n  \"rationale\": \"Ad 114 is funded up to its $72 limit in scope_534 as it is the only ad with confirmed primary and secondary metrics. Ad 113 is excluded from funding because its primary outcome is pending. We cannot recommend a creative test for ad_113 as the condition of a settled zero-count cohort is not met.\"\n}",
+ "seconds": 0.05,
+ "used_model": true,
+ "usage": {
+  "calls": 2,
+  "input_tokens": 22233,
+  "output_tokens": 1353,
+  "thinking_tokens": 3509,
+  "models": [
+   "gemini:gemini-3.1-flash-lite"
+  ]
+ }
+}
